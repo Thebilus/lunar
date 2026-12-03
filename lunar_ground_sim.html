@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An offline, single-file Monte Carlo model of electrostatic charging and discharge for a suited astronaut walking back to a lander at the lunar South Pole. Educational project; not affiliated with NASA.">
+<meta name="theme-color" content="#04060c">
+<!-- Original mission-patch artwork (a blue disc, a red ascent arc and a star).
+     Deliberately not the NASA insignia and not modelled on it. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230B3D91' stroke='%23FC3D21' stroke-width='3'/%3E%3Cpath d='M14 40 Q32 8 50 26' fill='none' stroke='%23FC3D21' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='30' r='9' fill='%23e9eef7'/%3E%3Cpath d='M46 40 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z' fill='%23FC3D21'/%3E%3C/svg%3E">
 <title>LunarGround-Sim — ESD risk for a suited astronaut returning to a lander</title>
 <style>
 :root{
@@ -185,14 +190,111 @@ details summary{cursor:pointer;color:var(--dim);font-size:11.5px;padding:4px 0}
   #hazardTable table,#compareTable table,#neutralTable table,#regTable table,#srcTable table,#testTable table,#morrisTable table,#auditTable table,#savedTable table{min-width:520px}
   .verdict{font-size:12.5px}
 }
+/* ==========================================================================
+   MISSION-CONTROL LAYER (immersive overhaul). The palette keeps the existing
+   custom-property names so every original rule inherits the new theme. Chart
+   colours stay cyan on purpose: the canvases draw with literal colours and
+   readability of the plots beats a full re-palette.
+   ========================================================================== */
+:root{
+  --bg:#04060c; --panel:#0a1017; --panel2:#0f1724; --line:#1e2c3d;
+  --ink:#e9eef7; --dim:#9aabc0; --accent:#7fb0ff; --accent2:#5ee0a0;
+  --nasa-red:#FC3D21; --nasa-blue:#0B3D91;
+}
+body{
+  background:
+    radial-gradient(1200px 620px at 82% -12%, rgba(11,61,145,.42), transparent 62%),
+    radial-gradient(900px 520px at -8% 0%, rgba(252,61,33,.10), transparent 58%),
+    var(--bg);
+  background-attachment:fixed;
+}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.8}
+header,main,.tabs,footer,.wrap{position:relative;z-index:1}
+header.mc-header{gap:12px;padding:12px 18px;background:linear-gradient(180deg,rgba(10,17,28,.94),rgba(6,10,17,.88));
+  border-bottom:1px solid rgba(80,120,170,.28);backdrop-filter:blur(12px) saturate(130%)}
+.mc-patch{width:46px;height:46px;flex:0 0 auto;filter:drop-shadow(0 0 12px rgba(252,61,33,.32))}
+.mc-title h1{font-size:18px;letter-spacing:.015em;color:#fff}
+.mc-clocks{display:flex;gap:16px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.mc-clock{display:flex;flex-direction:column;line-height:1.15}
+.mc-clock .k{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.mc-clock .v{font-family:var(--mono);font-size:15px;color:#fff;font-variant-numeric:tabular-nums}
+#mcTminus{color:#cfe0f7}
+#mcTminus.hot{color:var(--nasa-red)}
+.mc-status{font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:5px 10px;border-radius:6px;
+  border:1px solid var(--line);color:var(--dim);background:rgba(8,14,22,.7);white-space:nowrap}
+.mc-status.nominal{border-color:#1d6b45;color:#5ee0a0;background:rgba(14,46,31,.55)}
+.mc-status.warning{border-color:#7a5a12;color:#ffc861;background:rgba(52,38,8,.55)}
+.mc-status.critical{border-color:#7d2029;color:#ff7b88;background:rgba(58,12,17,.6)}
+.panel{background:linear-gradient(180deg,rgba(14,23,37,.84),rgba(8,14,23,.88));
+  border:1px solid rgba(80,120,170,.22);
+  box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.04);
+  backdrop-filter:blur(10px) saturate(120%)}
+button.primary{background:linear-gradient(180deg,#1655c0,#0B3D91);border-color:#2c6bd6}
+button.primary:hover{background:linear-gradient(180deg,#1c66dd,#0d47a8)}
+.tab[aria-selected="true"]{border-bottom-color:var(--nasa-red);color:#fff}
+.tab:hover{color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.telemetry{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin-top:10px}
+.tel{border:1px solid rgba(80,120,170,.24);border-radius:8px;padding:8px 10px;background:rgba(5,10,17,.62)}
+.tel .k{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.tel .v{font-family:var(--mono);font-size:17px;color:#fff;font-variant-numeric:tabular-nums;margin-top:2px}
+.tel .u{font-size:10px;color:var(--dim);margin-left:3px}
+.tel.hot .v{color:var(--nasa-red)}
+.learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.learn-card{border:1px solid rgba(80,120,170,.24);border-radius:9px;padding:11px 12px;background:rgba(8,14,23,.6)}
+.learn-card h3{font-size:12.5px;color:#fff;margin-bottom:5px}
+.learn-card p{margin:0;font-size:12px;color:var(--dim);line-height:1.5}
+.stepnum{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;
+  background:rgba(252,61,33,.16);border:1px solid rgba(252,61,33,.5);color:#ffb9ac;font-family:var(--mono);font-size:11px;margin-right:7px}
+.term{border-bottom:1px dotted #5c83b0;cursor:help}
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.glossary dt{font-weight:650;color:#fff;font-size:12px;margin-top:8px}
+.glossary dd{margin:1px 0 0;font-size:11.5px;color:var(--dim);line-height:1.45}
+.diagram{width:100%;height:auto;border-radius:8px;background:rgba(4,9,16,.7);border:1px solid rgba(80,120,170,.22)}
+.tour{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:rgba(2,5,10,.74);backdrop-filter:blur(3px)}
+.tour[hidden]{display:none}
+.tour-card{max-width:480px;width:100%;background:linear-gradient(180deg,#0c1626,#080f19);border:1px solid #2a4364;
+  border-radius:12px;padding:18px 18px 14px;box-shadow:0 24px 70px rgba(0,0,0,.75)}
+.tour-card h3{font-size:16px;color:#fff;margin-bottom:6px}
+.tour-card p{margin:0 0 10px;font-size:13px;color:var(--dim);line-height:1.5}
+.tour-foot{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap}
+.tour-dots{font-family:var(--mono);font-size:11px;color:var(--dim)}
+footer{border-top:1px solid rgba(80,120,170,.2);margin-top:20px;padding:18px 16px 26px;line-height:1.6}
+footer .disclaimer{color:#c3d2e6;font-size:11.5px}
+@media(max-width:768px){
+  .mc-clocks{margin-left:0;width:100%;gap:12px}
+  .mc-clock .v{font-size:14px}
+  .mc-status{margin-left:auto}
+}
+@media(max-width:480px){body{font-size:14px}.mc-patch{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+  #stars{opacity:.55}
+}
+@media print{.tabs,#stars,.mc-clocks,.tour,footer{display:none!important}body{background:#fff}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo"></div>
-  <div>
-    <h1>LunarGround-Sim</h1>
+<header class="mc-header">
+  <!-- Original patch artwork: a blue disc, a red ascent arc, a star. No NASA mark is used or imitated. -->
+  <svg class="mc-patch" viewBox="0 0 64 64" role="img" aria-label="LunarGround-Sim mission patch">
+    <circle cx="32" cy="32" r="29" fill="#0B3D91" stroke="#FC3D21" stroke-width="3"/>
+    <path d="M13 41 Q32 7 51 26" fill="none" stroke="#FC3D21" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="32" cy="31" r="9" fill="#e9eef7"/>
+    <path d="M46 41 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#FC3D21"/>
+    <text x="32" y="55" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8" fill="#cfe0f7" letter-spacing="1">LGS-01</text>
+  </svg>
+  <div class="mc-title">
+    <h1>LunarGround-Sim · Mission Control</h1>
     <div class="tiny muted">Suited-astronaut ESD risk on return to a lander — lunar South Pole</div>
+  </div>
+  <div class="mc-clocks" aria-label="Mission clocks">
+    <div class="mc-clock"><span class="k">UTC</span><span class="v" id="mcUtc">--:--:--</span></div>
+    <div class="mc-clock"><span class="k">Mission elapsed</span><span class="v" id="mcMet">T+00:00:00</span></div>
+    <div class="mc-clock"><span class="k">Contact</span><span class="v" id="mcTminus">T−STANDBY</span></div>
+    <div class="mc-status" id="mcStatus" role="status" aria-live="polite">STANDBY</div>
   </div>
   <div class="badges">
     <span class="badge warn">Engineering model — not flight-certified</span>
@@ -225,7 +327,8 @@ details summary{cursor:pointer;color:var(--dim);font-size:11.5px;padding:4px 0}
   </section>
 </div>
 
-<div class="tabs" role="tablist">
+<div class="tabs" role="tablist" aria-label="Sections">
+  <button class="tab" role="tab" aria-selected="false" data-tab="learn">Learn</button>
   <button class="tab" role="tab" aria-selected="true"  data-tab="run">Scenario &amp; Run</button>
   <button class="tab" role="tab" aria-selected="false" data-tab="results">Results</button>
   <button class="tab" role="tab" aria-selected="false" data-tab="sensitivity">Sweep &amp; Sensitivity</button>
@@ -323,6 +426,19 @@ details summary{cursor:pointer;color:var(--dim);font-size:11.5px;padding:4px 0}
     </div>
 
     <div class="tabpane" id="pane-results" hidden>
+      <!-- Mission-control telemetry: the same numbers as the KPI row, in a
+           monospace instrument strip fed by finishRun(). -->
+      <section class="panel">
+        <div class="row between"><h2 style="margin:0">Telemetry</h2><span class="pill" id="telStamp">no run yet</span></div>
+        <div class="telemetry" aria-label="Run telemetry">
+          <div class="tel"><div class="k">Suit potential</div><div class="v" id="telV">—<span class="u">V</span></div></div>
+          <div class="tel"><div class="k">Stored charge</div><div class="v" id="telQ">—<span class="u">nC</span></div></div>
+          <div class="tel"><div class="k">Discharge energy</div><div class="v" id="telE">—<span class="u">mJ</span></div></div>
+          <div class="tel"><div class="k">Distance to lander</div><div class="v" id="telD">—<span class="u">m</span></div></div>
+          <div class="tel"><div class="k">Time to contact</div><div class="v" id="telT">—<span class="u">s</span></div></div>
+        </div>
+        <div class="tiny muted" style="margin-top:8px">Median values of the ensemble just run. Stored charge is Q = C<sub>suit</sub>·V with the registry capacitance; distance and time interpolate the nominal approach at the sampled walking speed.</div>
+      </section>
       <!-- ADDED (change 2): verdict banner. -->
       <section class="panel" id="verdictPanel">
         <div class="verdict none" id="verdictBanner" role="status" aria-live="polite"><b>NO RUN YET</b><span id="verdictReason"> — the banner classifies the ensemble once a run has finished.</span></div>
@@ -383,12 +499,68 @@ details summary{cursor:pointer;color:var(--dim);font-size:11.5px;padding:4px 0}
           <button class="primary" id="buildReport">Build report</button>
           <button id="dlHtml" disabled>Download HTML</button>
           <button id="dlJson" disabled>Download JSON</button>
+          <button id="dlTxt" disabled>Download plain text</button>
           <button id="dlCsv" disabled>Download CSV</button>
           <button id="printPdf" disabled>Print → PDF</button>
         </div>
         <div class="tiny muted" style="margin-top:8px">The report embeds all seven required sections, the provenance table, the ASSUMPTION list, limitations and reproducibility metadata.</div>
       </section>
       <section class="panel" id="reportPreview"><div class="muted tiny">No report built yet.</div></section>
+    </div>
+
+    <div class="tabpane" id="pane-learn" hidden>
+      <section class="panel">
+        <h2>Start here — what this page does</h2>
+        <p style="margin:0 0 10px;font-size:13.5px;line-height:1.55">A suited astronaut walks back to the lander across the lunar South Pole, partly in permanent shadow. Walking rubs materials together and <span class="term tooltip" tabindex="0" data-tip="Triboelectric charging: contact between two different materials transfers electrons, so one surface becomes negative and the other positive.">triboelectric charging</span> builds up static electricity on the suit. In sunlight, ultraviolet light can also knock electrons off the surface (<span class="term tooltip" tabindex="0" data-tip="Photoelectrons are electrons released from a surface when a photon has more energy than the material's work function.">photoemission</span>). If the astronaut then touches the lander, the built-up charge can jump as a spark — an <span class="term tooltip" tabindex="0" data-tip="Electrostatic discharge (ESD): a sudden transfer of stored charge between two objects at different voltages.">ESD</span> event.</p>
+        <div class="learn-grid">
+          <div class="learn-card"><h3><span class="stepnum">1</span>Charge builds</h3><p>Each step deposits a small charge on the suit. The suit behaves like a <span class="term tooltip" tabindex="0" data-tip="Capacitance: how much charge an object holds per volt. 1 pF = 10⁻¹² farad.">capacitor</span>: voltage rises as charge accumulates, and it has nowhere to go in vacuum.</p></div>
+          <div class="learn-card"><h3><span class="stepnum">2</span>Sunlight can help</h3><p>On the lit part of the walk, UV light frees electrons from the surface and the suit slowly bleeds charge. In shadow there is no UV, so charge mostly stays.</p></div>
+          <div class="learn-card"><h3><span class="stepnum">3</span>Contact closes the circuit</h3><p>A gloved hand on a handrail can let the charge flow in microseconds. The energy is ½·C·V², so both a bigger capacitance and a bigger voltage make the spark stronger.</p></div>
+          <div class="learn-card"><h3><span class="stepnum">4</span>Why a spark matters</h3><p>The spark can startle the crew, upset electronics rated only to 100 V, and — near oxygen — provide ignition energy. The app compares each computed exposure with those limits.</p></div>
+        </div>
+        <svg class="diagram" viewBox="0 0 720 150" role="img" aria-label="Diagram: charge accumulates while walking, then discharges on contact with the lander">
+          <rect x="0" y="0" width="720" height="150" fill="none"/>
+          <path d="M20 118 H700" stroke="#1e2c3d" stroke-width="2"/>
+          <path d="M20 118 V96" stroke="#FC3D21" stroke-width="3"/>
+          <text x="24" y="140" fill="#ff8f7d" font-size="11" font-family="ui-monospace,monospace">T+0  walk starts (shadow)</text>
+          <path d="M250 118 V40" stroke="#1e2c3d" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="256" y="36" fill="#9aabc0" font-size="11" font-family="ui-monospace,monospace">sunlit approach</text>
+          <path d="M20 96 C 130 34, 230 40, 300 58 S 560 74, 700 74" fill="none" stroke="#FC3D21" stroke-width="2.5"/>
+          <text x="380" y="30" fill="#ffb9ac" font-size="11" font-family="ui-monospace,monospace">suit voltage builds, then partly bleeds in sunlight</text>
+          <circle cx="700" cy="74" r="4" fill="#FC3D21"/>
+          <text x="560" y="108" fill="#9aabc0" font-size="11" font-family="ui-monospace,monospace">touch lander → discharge ½CV²</text>
+        </svg>
+      </section>
+      <section class="panel">
+        <h2>The five mitigation concepts</h2>
+        <div class="learn-grid">
+          <div class="learn-card"><h3>UV / field-emission pre-neutralisation</h3><p>Shine UV (or use a strong electric field) on the suit before contact so electrons leave early and the suit arrives already near neutral.</p></div>
+          <div class="learn-card"><h3>Dissipative touch wand or tether</h3><p>A deliberately resistive path from glove or suit to the lander. The same charge flows, but slowly, so peak current and spark energy drop.</p></div>
+          <div class="learn-card"><h3>Conductive suit network + emitter</h3><p>Conductive threads gather charge from the whole suit to one collector, and an active emitter ejects it into space instead of letting it build.</p></div>
+          <div class="learn-card"><h3>UV LEDs at gloves, boots and joints</h3><p>Small local UV sources neutralise the places that rub and touch most, close to where the charge is created.</p></div>
+          <div class="learn-card"><h3>Push-to-close discharge contact</h3><p>A dedicated contact that closes only after the gap has been made safe, so any residual discharge happens away from the crew's hand.</p></div>
+          <div class="learn-card"><h3>Baseline (no mitigation)</h3><p>The comparison case: the suit as described, with no hardware added. Every result is reported against this baseline.</p></div>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Words used on this page</h2>
+        <dl class="glossary">
+          <dt>ESD — electrostatic discharge</dt><dd>A sudden flow of stored charge between two objects at different voltages. The spark you feel touching a door handle is a small ESD event.</dd>
+          <dt>Triboelectric charging</dt><dd>Charge separation caused by contact and rubbing of two different materials. Walking on regolith charges the boots and suit.</dd>
+          <dt>Photoelectron</dt><dd>An electron freed from a surface by a photon — on the Moon, mostly ultraviolet sunlight.</dd>
+          <dt>Capacitance (C)</dt><dd>Stored charge per volt, measured in farads (F). A suit is roughly 100 pF, so 1 kV means about 0.1 µC of charge.</dd>
+          <dt>Field emission</dt><dd>Electrons pulled off a sharp surface by a very strong electric field, without heat or light.</dd>
+          <dt>Dissipative</dt><dd>A material that conducts weakly on purpose, so charge drains in a controlled time instead of all at once.</dd>
+          <dt>Secondary electrons</dt><dd>Electrons knocked out of a surface when other electrons hit it. At some energies more than one electron leaves per incoming electron.</dd>
+          <dt>Monte Carlo</dt><dd>Running the model many times with inputs drawn from their uncertainty ranges, then reporting the spread of outcomes instead of a single number.</dd>
+          <dt>p50 / p95</dt><dd>The value half (or 95 %) of the runs stay below. p95 is the “one run in twenty is worse than this” number.</dd>
+          <dt>HBM 100 V</dt><dd>The human-body-model voltage class at which ordinary electronics can be damaged; used here as a hardware-safety screen.</dd>
+        </dl>
+      </section>
+      <section class="panel">
+        <div class="row between"><h2 style="margin:0">Guided tour</h2><button class="small" id="startTour">Start tour</button></div>
+        <div class="tiny muted" style="margin-top:6px">Six short steps around the screen. The tour can be skipped at any point and is remembered on this device.</div>
+      </section>
     </div>
 
     <div class="tabpane" id="pane-tests" hidden>
@@ -425,8 +597,24 @@ details summary{cursor:pointer;color:var(--dim);font-size:11.5px;padding:4px 0}
   </div>
 </main>
 <footer>
-  LunarGround-Sim · single file, no network, no dependencies · Engineering model, not flight-certified.
+  <div class="disclaimer"><b>Independent educational project. Not affiliated with or endorsed by NASA.</b></div>
+  <div class="tiny muted" style="margin-top:6px">LunarGround-Sim · single file, no network, no dependencies · Engineering model, not flight-certified. Every number is traced to a cited source, a user input or an explicit ASSUMPTION in the Registry &amp; Sources tab.</div>
 </footer>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourBody">
+  <div class="tour-card">
+    <h3 id="tourTitle">Welcome aboard</h3>
+    <p id="tourBody">Short steps.</p>
+    <div class="tour-foot">
+      <span class="tour-dots" id="tourDots">1 / 6</span>
+      <span class="row" style="gap:6px">
+        <button class="small ghost" id="tourSkip">Skip</button>
+        <button class="small" id="tourBack">Back</button>
+        <button class="small primary" id="tourNext">Next</button>
+      </span>
+    </div>
+  </div>
+</div>
 <div id="toast"></div>
 <script>
 /* ============================================================================
@@ -2723,6 +2911,10 @@ for (var ti = 0; ti < tabs.length; ti++){
     for (var j = 0; j < panes.length; j++){ panes[j].hidden = (panes[j].id !== 'pane-' + name); }
     if (name === 'tests' && !$('testTable').dataset.done){ runSelfTests(); }
     if (name === 'registry'){ renderRegistry(''); }
+    /* A canvas inside a hidden pane reports clientWidth 0, so it is drawn at the
+       frozen logical width and then stretched by CSS when the pane is shown.
+       Redraw whatever became visible on the next frame. */
+    if (window.requestAnimationFrame){ requestAnimationFrame(resizeCharts); }
   });
 }
 
@@ -3058,7 +3250,12 @@ function axes(ctx, w, h, pad, xlab, ylab){
   ctx.strokeStyle = '#1d2a38'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, h - pad.b); ctx.lineTo(w - pad.r, h - pad.b); ctx.stroke();
   ctx.fillStyle = '#7d8fa4'; ctx.font = '10px ui-monospace,monospace';
-  ctx.fillText(xlab, w - pad.r - 90, h - 4);
+  /* Centred: the old right-aligned label sat on top of the maximum tick label
+     printed by the histogram and the sweep at the same baseline. */
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.fillText(xlab, pad.l + (w - pad.l - pad.r) / 2, h - 3);
+  ctx.restore();
   ctx.save(); ctx.translate(10, pad.t + 80); ctx.rotate(-Math.PI / 2); ctx.fillText(ylab, 0, 0); ctx.restore();
 }
 
@@ -3299,6 +3496,8 @@ function showTab(name){
   }
   var panes = document.querySelectorAll('.tabpane');
   for (var j = 0; j < panes.length; j++){ panes[j].hidden = (panes[j].id !== 'pane-' + name); }
+  /* Same hidden-pane problem as the tab handler: draw after the pane is shown. */
+  if (window.requestAnimationFrame){ requestAnimationFrame(resizeCharts); }
 }
 
 /* --- results rendering --- */
@@ -3631,8 +3830,7 @@ function buildReport(){
   if (d.concept){ d.concept.hazards.forEach(function(y){ mhaz[y.id] = y; }); }
   var hazardRows = d.hazards.map(function(x){
     var c = d.concept ? mhaz[x.id] : null;
-    return '<tr><td>' + x.label + '</td><td>' + num(x.threshold, 4) + ' ' + x.unit + ' <span class="tag">' + x.thresholdTag + '</span></td><td>' +
-      '</td><td class="num">' + num(x.p50, 3) + '</td><td class="num">' + num(x.p95, 3) + '</td><td class="num">' + (x.prob * 100).toFixed(1) + '%' +
+    return '<tr><td>' + x.label + '</td><td>' + num(x.threshold, 4) + ' ' + x.unit + ' <span class="tag">' + x.thresholdTag + '</span></td><td class="num">' + num(x.p50, 3) + '</td><td class="num">' + num(x.p95, 3) + '</td><td class="num">' + (x.prob * 100).toFixed(1) + '%' +
       (x.ciLo !== undefined ? ' <span class="tiny">[' + (x.ciLo * 100).toFixed(1) + '–' + (x.ciHi * 100).toFixed(1) + ']</span>' : '') +
       '</td><td class="num">' + num(x.margin, 2) + '×</td><td class="' +
       (x.verdict === 'PASS' ? 'pass' : 'fail') + '">' + x.verdict + '</td>' +
@@ -3780,11 +3978,22 @@ function buildReport(){
         '<td>' + x.tag + '</td><td class="num">' + (x.checked ? 'YES' : 'no') + '</td><td class="tiny">' + (x.note || '') + '</td></tr>';
     }).join('') + '</table>';
 
+  html += '<h2>10 · Event timeline</h2>';
+  var tl = [];
+  tl.push(['T+0 s', 'EVA walk begins in shadow. No photoemission reaches the suit, so triboelectric charge accumulates step by step at the sampled cadence.']);
+  tl.push(['T+' + num(b.tDark, 0) + ' s', 'The astronaut reaches the lit part of the traverse. Photoemission and plasma collection start to compete with the triboelectric input, and the median suit voltage peaks near ' + num(b.stats.Vs.p50, 0) + ' V before contact.']);
+  tl.push(['T+' + num(b.tContact, 0) + ' s', 'Contact with the lander: the sampled gap closes and ' + d.discharge.regime + ' discharge flows through the contact resistance, peaking at ' + num(d.discharge.peak, 3) + ' A and releasing ' + num(d.discharge.energy * 1000, 3) + ' mJ.']);
+  tl.push(['T+' + num(b.tContact, 0) + ' s + ' + (isFinite(b.stats.tSafe.p50) ? num(b.stats.tSafe.p50 * 1e6, 2) + ' µs' : 'beyond the modelled window'), isFinite(b.stats.tSafe.p50) ? 'The discharge falls below the ' + L.REG.safe_voltage.value + ' V handling screen (median).' : 'The discharge never falls below the handling screen inside the modelled window; that is reported as a limitation, not as a pass.']);
+  html += '<table><tr><th>Time</th><th>What happens (median run)</th></tr>' + tl.map(function(r){
+    return '<tr><td class="num">' + r[0] + '</td><td>' + r[1] + '</td></tr>';
+  }).join('') + '</table>';
+  html += '<p class="tiny">Times are the nominal traverse schedule of this configuration; voltage, current and energy are medians over ' + b.runs.toLocaleString() + ' sampled runs, so any single run differs.</p>';
+
   html += '</body></html>';
 
   state.report = {html:html, data:d};
-  $('reportPreview').innerHTML = '<div class="okbox">Report built: ' + (html.length / 1024).toFixed(0) + ' kB, nine sections (seven required plus the saved-run comparison and the reviewer checklist), ' + d.assumptions.length + ' assumptions listed. Use the buttons above to export.</div>';
-  ['dlHtml','dlJson','dlCsv','printPdf'].forEach(function(id){ $(id).disabled = false; });
+  $('reportPreview').innerHTML = '<div class="okbox">Report built: ' + (html.length / 1024).toFixed(0) + ' kB, ten sections (seven required, the saved-run comparison, the reviewer checklist and the event timeline), ' + d.assumptions.length + ' assumptions listed. Use the buttons above to export, or print to PDF.</div>';
+  ['dlHtml','dlJson','dlTxt','dlCsv','printPdf'].forEach(function(id){ $(id).disabled = false; });
   toast('Report built');
 }
 function safeFraction(res){
@@ -4396,6 +4605,307 @@ window.addEventListener('resize', function(){
 });
 drawTrace($('traceCanvas'), null);
 drawScene($('sceneCanvas'), 0, 0);
+
+/* ==========================================================================
+   SECTION 14 — MISSION-CONTROL SHELL (immersive NASA-inspired layer)
+   Everything below is presentation only: it reads the same state and registry
+   values the model already computes and never changes a draw, a constant or a
+   hazard threshold. The only core function it wraps is finishRun, and the wrap
+   calls the original first and then updates the instrument strip.
+   ========================================================================== */
+(function(){
+  var byId = function(id){ return document.getElementById(id); };
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* --- performance-friendly starfield -----------------------------------
+     One canvas, a few hundred points, no shadows or gradients per star. The
+     animation stops entirely under prefers-reduced-motion, which leaves a
+     single static frame instead. */
+  (function initStars(){
+    var cv = byId('stars');
+    if (!cv || !cv.getContext){ return; }
+    var ctx = cv.getContext('2d'), stars = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function build(){
+      cv.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+      cv.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+      stars = [];
+      var n = Math.min(240, Math.round(window.innerWidth * window.innerHeight / 11000));
+      for (var i = 0; i < n; i++){
+        stars.push({x:Math.random() * cv.width, y:Math.random() * cv.height,
+          r:(Math.random() * 1.1 + 0.3) * dpr, a:Math.random() * 0.55 + 0.2,
+          s:Math.random() * 0.35 + 0.08});
+      }
+    }
+    function frame(t){
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      for (var i = 0; i < stars.length; i++){
+        var s = stars[i];
+        var tw = reduceMotion ? 1 : (0.72 + 0.28 * Math.sin(t * 0.0005 * s.s + i));
+        ctx.globalAlpha = Math.max(0.07, s.a * tw);
+        ctx.fillStyle = (i % 13 === 0) ? '#8fb6ff' : '#ffffff';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (!reduceMotion){ requestAnimationFrame(frame); }
+    }
+    build();
+    window.addEventListener('resize', function(){ build(); if (reduceMotion){ frame(0); } });
+    frame(0);
+  })();
+
+  /* --- mission clocks ---------------------------------------------------- */
+  var t0 = Date.now();
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function utcText(d){ return pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + ':' + pad2(d.getUTCSeconds()); }
+  function metText(ms){
+    var s = Math.max(0, Math.floor(ms / 1000));
+    return 'T+' + pad2(Math.floor(s / 3600)) + ':' + pad2(Math.floor((s % 3600) / 60)) + ':' + pad2(s % 60);
+  }
+  function countdownText(ms){
+    var s = Math.max(0, Math.ceil(ms / 1000));
+    return 'T−' + pad2(Math.floor(s / 60)) + ':' + pad2(s % 60);
+  }
+
+  /* --- systems status, tied to the computed verdict and solver health ---- */
+  function setSystems(level, note){
+    var e = byId('mcStatus');
+    if (!e){ return; }
+    var map = {nominal:'NOMINAL', warning:'WARNING', critical:'CRITICAL'};
+    e.className = 'mc-status' + (level ? ' ' + level : '');
+    e.textContent = map[level] || 'STANDBY';
+    e.title = note || '';
+  }
+
+  function setTel(id, value, unit, hot){
+    var box = byId(id);
+    if (!box){ return; }
+    var host = box.parentNode;
+    box.innerHTML = value + (unit ? '<span class="u">' + unit + '</span>' : '');
+    if (hot){ host.className = 'tel hot'; } else { host.className = 'tel'; }
+  }
+
+  /* --- telemetry from the last completed ensemble ------------------------ */
+  function updateTelemetry(){
+    /* The instrument strip follows whatever ensemble is on screen: the concept
+       when one was run, the baseline otherwise. Reading state.base here made the
+       status light disagree with the verdict banner after a concept run. */
+    var b = state.mine || state.base;
+    var stamp = byId('telStamp');
+    if (!b){
+      ['telV','telQ','telE','telD','telT'].forEach(function(id){ setTel(id, '—', '', false); });
+      if (stamp){ stamp.textContent = 'no run yet'; }
+      setSystems('', 'No ensemble computed in this session.');
+      return;
+    }
+    var v = (b.stats && b.stats.absdV) ? b.stats.absdV.p50 : NaN;
+    var eJ = (b.stats && b.stats.energy) ? b.stats.energy.p50 : NaN;
+    /* Q = C V, with C_suit taken from the registry (pF) and reported in nC. */
+    var cF = L.REG.C_suit.value * 1e-12;
+    var qnC = isFinite(v) ? cF * Math.abs(v) * 1e9 : NaN;
+    var rem = state.__contactAt ? (state.__contactAt - Date.now()) / 1000 : null;
+    var dTotal = L.REG.approach_d.value;
+    /* The ensemble object does not carry the nominal approach time, so derive it
+       exactly as the run did: distance / walking speed x concept time factor. */
+    var eff = L.combineConcept(state.concept.modules);
+    var scale = (eff && eff.approachScale) ? eff.approachScale : 1;
+    var walk = L.REG.walk_speed.value;
+    var tApproach = (isFinite(b.tApproach) && b.tApproach > 0) ? b.tApproach
+      : (walk > 0 ? (dTotal / walk) * scale : NaN);
+    var dNow = (rem !== null && state.__approachS > 0)
+      ? Math.max(0, dTotal * Math.min(1, rem / state.__approachS)) : 0;
+    setTel('telV', num(v, 0), 'V', isFinite(v) && Math.abs(v) >= L.REG.V_CDM.value);
+    setTel('telQ', num(qnC, 1), 'nC', false);
+    setTel('telE', num(eJ * 1000, 3), 'mJ', false);
+    setTel('telD', num(dNow, 1), 'm', false);
+    setTel('telT', (rem !== null ? num(Math.max(0, rem), 1) : num(0, 1)), 's', rem !== null && rem < 10);
+    if (stamp){ stamp.textContent = (state.mine ? 'concept · ' : 'baseline · ') + b.runs.toLocaleString() + ' runs · hash ' + b.hash; }
+
+    var vd = computeVerdict(b);
+    var level = vd && vd.level === 'unsafe' ? 'critical' : (vd && vd.level === 'marginal' ? 'warning' : 'nominal');
+    var note = (vd && vd.label ? vd.label + '. ' : '') +
+      (b.shellNonConverged ? 'Shell solves missed tolerance in ' + b.shellNonConverged + ' runs. ' : 'Shell solves converged. ') +
+      (b.preBreakdowns ? 'Pre-contact breakdowns: ' + b.preBreakdowns + '.' : 'No pre-contact breakdown in the ensemble.');
+    if (b.shellNonConverged && level === 'nominal'){ level = 'warning'; }
+    setSystems(level, note);
+  }
+
+  /* --- wrap finishRun so every completed run refreshes the instrument --- */
+  var coreFinishRun = finishRun;
+  finishRun = function(base, mine){
+    coreFinishRun(base, mine);
+    try {
+      var eff = L.combineConcept(state.concept.modules);
+      var scale = (eff && eff.approachScale) ? eff.approachScale : 1;
+      var walk = L.REG.walk_speed.value;
+      var tApp = (base && isFinite(base.tApproach) && base.tApproach > 0) ? base.tApproach
+        : (walk > 0 ? (L.REG.approach_d.value / walk) * scale : null);
+      state.__approachS = (isFinite(tApp) && tApp > 0) ? tApp : null;
+      state.__contactAt = state.__approachS ? Date.now() + state.__approachS * 1000 : null;
+      updateTelemetry();
+    } catch (err){ /* telemetry must never break a finished run */ }
+  };
+
+  /* One timer drives the clock, the elapsed time and the T-minus countdown. */
+  setInterval(function(){
+    var utc = byId('mcUtc'), met = byId('mcMet'), tm = byId('mcTminus');
+    if (utc){ utc.textContent = utcText(new Date()); }
+    if (met){ met.textContent = metText(Date.now() - t0); }
+    if (tm){
+      if (state.__contactAt){
+        var rem = state.__contactAt - Date.now();
+        tm.textContent = rem > 0 ? countdownText(rem) : 'CONTACT';
+        tm.className = rem > 0 && rem < 10000 ? 'v hot' : 'v';
+        if (rem <= 0){ state.__contactAt = null; updateTelemetry(); }
+      } else {
+        tm.textContent = state.base ? 'CONTACT' : 'T−STANDBY';
+        tm.className = 'v';
+      }
+    }
+  }, 500);
+
+  /* --- first-use validation with reasons -------------------------------- */
+  (function initValidation(){
+    var runs = byId('runs'), seed = byId('seed');
+    if (!runs || !seed){ return; }
+    var msg = document.createElement('div');
+    msg.id = 'inputMsg';
+    msg.className = 'tiny';
+    msg.setAttribute('role', 'status');
+    msg.setAttribute('aria-live', 'polite');
+    msg.style.marginTop = '6px';
+    runs.parentNode.insertBefore(msg, runs.nextSibling);
+    function check(){
+      var out = [], n = parseInt(runs.value, 10), s = parseFloat(seed.value);
+      var runsBad = false, seedBad = false;
+      if (!isFinite(n)){ out.push('Runs must be a whole number — it is how many sampled traverses are simulated.'); runsBad = true; }
+      else if (n < 200){ out.push('At least 200 runs are needed for a spread that means anything; the specification default is 10 000.'); runsBad = true; }
+      else if (n > 200000){ out.push('Above 200 000 runs the page will take minutes; 10 000 is the default.'); runsBad = true; }
+      if (!isFinite(s)){ out.push('The seed must be a number — it makes a run reproducible.'); seedBad = true; }
+      else if (Math.floor(s) !== s){ out.push('The seed is rounded to a whole number, because the sampler indexes random draws by integer.'); }
+      runs.setAttribute('aria-invalid', runsBad ? 'true' : 'false');
+      seed.setAttribute('aria-invalid', seedBad ? 'true' : 'false');
+      msg.style.color = out.length ? 'var(--warn)' : 'var(--dim)';
+      msg.textContent = out.length ? out[0] : 'Inputs look valid: ' + n + ' runs, seed ' + Math.floor(isFinite(s) ? s : 0) + '.';
+      msg.className = 'tiny' + (out.length ? ' warnbox' : '');
+    }
+    runs.addEventListener('input', check);
+    seed.addEventListener('input', check);
+    check();
+  })();
+
+  /* --- first-time onboarding tour --------------------------------------- */
+  var tourSteps = [
+    {sel:'.mc-clocks', title:'Mission clocks', body:'UTC is the real time; mission elapsed counts from page load. The contact countdown starts after a run and runs on the same nominal approach the model used. The status light is NOMINAL, WARNING or CRITICAL from the computed verdict.'},
+    {sel:'#scenario', title:'1 · Pick the place', body:'Each preset is a real plasma environment — a shadowed crater floor, a sunlit patch, the wake, the plasma sheet, a solar-particle event. Every value behind it is listed in Registry & Sources.'},
+    {sel:'#run', title:'2 · Run the baseline first', body:'Run with no concept selected. That is the suit without any mitigation, and every comparison uses the same sampled inputs so the difference is the hardware, not the dice.'},
+    {sel:'#modList', title:'3 · Add a concept', body:'Tick up to three mitigation modules, or press “Load example concept”. Each module changes a named, sourced parameter — see the report for which.'},
+    {sel:'[data-tab="results"]', title:'4 · Read the results', body:'The verdict banner follows only from computed numbers. Below it: the hazard table with pass/fail against sourced thresholds, and the time to reach a safe voltage.'},
+    {sel:'[data-tab="report"]', title:'5 · Take the evidence with you', body:'Build the report for the full parameter list, assumptions, charts, timeline and limitations — printable, downloadable as HTML, JSON or plain text.'}
+  ];
+  var tour = byId('tour'), tourIndex = 0;
+  function showStep(i){
+    if (!tour){ return; }
+    tourIndex = Math.max(0, Math.min(tourSteps.length - 1, i));
+    var s = tourSteps[tourIndex];
+    byId('tourTitle').textContent = s.title;
+    byId('tourBody').textContent = s.body;
+    byId('tourDots').textContent = (tourIndex + 1) + ' / ' + tourSteps.length;
+    byId('tourBack').disabled = tourIndex === 0;
+    byId('tourNext').textContent = tourIndex === tourSteps.length - 1 ? 'Finish' : 'Next';
+    var target = document.querySelector(s.sel);
+    if (target && target.scrollIntoView){ target.scrollIntoView({block:'center', behavior: reduceMotion ? 'auto' : 'smooth'}); }
+    byId('tourNext').focus();
+  }
+  function openTour(){ if (!tour){ return; } tour.hidden = false; showStep(0); }
+  function closeTour(){
+    if (!tour){ return; }
+    tour.hidden = true; lsSet('tourDone', true);
+  }
+  if (tour){
+    byId('tourNext').addEventListener('click', function(){
+      if (tourIndex >= tourSteps.length - 1){ closeTour(); toast('Tour complete. Press Run when ready.'); }
+      else { showStep(tourIndex + 1); }
+    });
+    byId('tourBack').addEventListener('click', function(){ showStep(tourIndex - 1); });
+    byId('tourSkip').addEventListener('click', closeTour);
+    tour.addEventListener('keydown', function(e){
+      if (e.key === 'Escape'){ closeTour(); }
+      if (e.key === 'Tab'){
+        var f = tour.querySelectorAll('button');
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+  var startTourBtn = byId('startTour');
+  if (startTourBtn){ startTourBtn.addEventListener('click', openTour); }
+  if (!lsGet('tourDone', false)){ setTimeout(openTour, 1200); }
+
+  /* --- plain-text report export ----------------------------------------- */
+  function reportPlainText(d){
+    var b = d.baseline, m = d.concept, out = [];
+    function line(s){ out.push(s === undefined ? '' : s); }
+    function row(k, v){ line('  ' + (k + ' ').padEnd(46, '.') + ' ' + v); }
+    line('LunarGround-Sim — ESD risk report');
+    line('='.repeat(64));
+    line('Generated: ' + d.generated);
+    line('Model v' + d.modelVersion + ' · physics_rev ' + d.physicsRev + ' · build ' + d.buildHash);
+    line('Parameter hash: ' + d.hash + ' · seed ' + d.seed + ' · runs ' + d.runs);
+    line('');
+    line('VERDICT: ' + (d.verdict.label || '').toUpperCase());
+    line(stripTags(d.verdict.reason || ''));
+    line('');
+    line('1 · SCENARIO AND ENVIRONMENT');
+    line('  ' + d.scenarioLabel);
+    line('  ' + stripTags(d.scenarioNote || ''));
+    row('Suit potential at contact, median [p5, p95]', num(b.stats.Vs.p50, 0) + ' V [' + num(b.stats.Vs.p05, 0) + ', ' + num(b.stats.Vs.p95, 0) + ']');
+    row('Touch voltage |dV|, median [p5, p95]', num(b.stats.absdV.p50, 0) + ' V [' + num(b.stats.absdV.p05, 0) + ', ' + num(b.stats.absdV.p95, 0) + ']');
+    row('Peak discharge current, median', num(b.stats.peakI.p50, 3) + ' A');
+    row('Discharge energy, median', num(b.stats.energy.p50 * 1000, 3) + ' mJ');
+    row('Discharge regime', d.discharge.regime + ', tau ' + num(d.discharge.tau, 3) + ' s');
+    row('Adaptive step', num(b.dt, 2) + ' s (step-doubling error ' + (b.dtErr * 100).toFixed(2) + ' %)');
+    line('');
+    line('2 · HAZARD ASSESSMENT (baseline' + (m ? ' vs concept' : '') + ')');
+    d.hazards.forEach(function(x){
+      line('  ' + x.label + ' — threshold ' + num(x.threshold, 4) + ' ' + x.unit + ' [' + x.thresholdTag + ']');
+      line('    baseline p50 ' + num(x.p50, 3) + ', p95 ' + num(x.p95, 3) + ', P(exceed) ' + (x.prob * 100).toFixed(1) + ' %, margin ' + num(x.margin, 2) + 'x -> ' + x.verdict);
+    });
+    line('');
+    line('3 · CONCEPT');
+    if (m){
+      line('  ' + (d.conceptSpec.eff.names.join(' + ') || 'none'));
+      row('Added mass', num(d.conceptSpec.eff.mass, 1) + ' kg');
+      row('Electrical power', num(d.conceptSpec.eff.power, 0) + ' W');
+      row('Crew workload', num(d.conceptSpec.eff.workload, 1) + ' / 5');
+      row('Declared failure probability', (d.conceptSpec.eff.failProb * 100).toFixed(1) + ' %');
+      row('Median touch voltage', num(b.stats.absdV.p50, 0) + ' V -> ' + num(m.stats.absdV.p50, 0) + ' V');
+    } else { line('  No mitigation modules selected: this is the baseline only.'); }
+    line('');
+    line('4 · TIMELINE (median run)');
+    line('  T+0 s              walk begins in shadow');
+    line('  T+' + num(b.tDark, 0) + ' s            lit approach begins');
+    line('  T+' + num(b.tContact, 0) + ' s            contact; ' + d.discharge.regime + ' discharge, peak ' + num(d.discharge.peak, 3) + ' A, ' + num(d.discharge.energy * 1000, 3) + ' mJ');
+    line('');
+    line('5 · PROVENANCE AND LIMITATIONS');
+    line('  ' + d.assumptions.length + ' of ' + Object.keys(L.REG).length + ' registry entries are ASSUMPTIONs (all swept, all red-flagged).');
+    line('  Known limitations: one-way timescale split (discharge does not feed back into charging); quasi-steady outer shell; lumped two-node circuit, not a plasma sheath simulation; no thermal, dust-transport, multipactor or radiation-conductivity model.');
+    line('  Every number traces to a cited source, a user input or an ASSUMPTION; see Registry & Sources in the app.');
+    line('');
+    line('Independent educational project. Not affiliated with or endorsed by NASA.');
+    return out.join('\n');
+  }
+  function stripTags(s){ return String(s).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); }
+  var dlTxt = byId('dlTxt');
+  if (dlTxt){
+    dlTxt.addEventListener('click', function(){
+      if (!state.report){ return; }
+      download('lunarground-report.txt', reportPlainText(state.report.data), 'text/plain');
+    });
+  }
+
+  updateTelemetry();
+})();
 })();
 </script>
 </body>
