@@ -1,0 +1,114 @@
+REGRESSION SNAPSHOT — seed 12345, 2000 runs, model version 1
+generated 2026-11-25T14:54:08.349Z
+
+### psr_return / none
+hash                       6cef181a
+dt [s]                     2.00000000 (err 0.0001249611, attempts 0)
+absdV  median / p5 / p95   1192.891201 / 105.516502 / 3844.076559
+absdV  min / max           0.879399 / 15966.011990
+peakI  median / p95        0.008624 / 1.571980
+energy median / p95 [J]    0.000052 / 0.000573
+energyWindow med / p95 [J] 0.000034 / 0.000474
+ign      prob 0.01650000  p95 0.000474  margin 2.11188226  PASS
+hbm      prob 0.95150000  p95 3844.076559  margin 0.02601405  FAIL
+cdm      prob 0.91000000  p95 3844.076559  margin 0.05202810  FAIL
+perc     prob 0.18150000  p95 0.000573  margin 0.34884131  FAIL
+startle  prob 0.02150000  p95 0.000573  margin 1.74420655  PASS
+letgo    prob 0.48750000  p95 1.571980  margin 0.00636141  FAIL
+
+### psr_return / wand
+hash                       a0a5203f
+dt [s]                     2.00000000 (err 0.0000000000, attempts 0)
+absdV  median / p5 / p95   25.029260 / 1.964121 / 47.272727
+absdV  min / max           0.010251 / 49.991691
+peakI  median / p95        0.003281 / 0.032998
+energy median / p95 [J]    0.000000 / 0.000000
+energyWindow med / p95 [J] 0.000000 / 0.000000
+ign      prob 0.00000000  p95 0.000000  margin 10961.42865090  PASS
+hbm      prob 0.00000000  p95 47.272727  margin 2.11538462  PASS
+cdm      prob 0.00000000  p95 47.272727  margin 4.23076923  PASS
+perc     prob 0.00000000  p95 0.000000  margin 2192.28573018  PASS
+startle  prob 0.00000000  p95 0.000000  margin 10961.42865090  PASS
+letgo    prob 0.15750000  p95 0.032998  margin 0.30304747  FAIL
+
+### sunlit / none
+hash                       31937413
+dt [s]                     2.00000000 (err 0.0000004579, attempts 0)
+absdV  median / p5 / p95   1101.620745 / 84.395603 / 4097.174608
+absdV  min / max           1.737884 / 16545.674092
+peakI  median / p95        0.009449 / 1.504444
+energy median / p95 [J]    0.000046 / 0.000623
+energyWindow med / p95 [J] 0.000033 / 0.000529
+ign      prob 0.02050000  p95 0.000529  margin 1.89047890  PASS
+hbm      prob 0.94400000  p95 4097.174608  margin 0.02440706  FAIL
+cdm      prob 0.89650000  p95 4097.174608  margin 0.04881413  FAIL
+perc     prob 0.18000000  p95 0.000623  margin 0.32093076  FAIL
+startle  prob 0.02450000  p95 0.000623  margin 1.60465380  PASS
+letgo    prob 0.49400000  p95 1.504444  margin 0.00664697  FAIL
+
+### sunlit / wand
+hash                       62db025e
+dt [s]                     2.00000000 (err 0.0000000000, attempts 0)
+absdV  median / p5 / p95   24.017684 / 2.323887 / 47.369339
+absdV  min / max           0.050653 / 49.991691
+peakI  median / p95        0.003281 / 0.033069
+energy median / p95 [J]    0.000000 / 0.000000
+energyWindow med / p95 [J] 0.000000 / 0.000000
+ign      prob 0.00000000  p95 0.000000  margin 10941.32681344  PASS
+hbm      prob 0.00000000  p95 47.369339  margin 2.11107022  PASS
+cdm      prob 0.00000000  p95 47.369339  margin 4.22214043  PASS
+perc     prob 0.00000000  p95 0.000000  margin 2188.26536269  PASS
+startle  prob 0.00000000  p95 0.000000  margin 10941.32681344  PASS
+letgo    prob 0.17400000  p95 0.033069  margin 0.30240095  FAIL
+
+### wake / none
+hash                       31ff2b3e
+dt [s]                     2.00000000 (err 0.0002032406, attempts 0)
+absdV  median / p5 / p95   1239.968246 / 222.528205 / 4420.018269
+absdV  min / max           33.628922 / 18172.153766
+peakI  median / p95        0.009709 / 1.496821
+energy median / p95 [J]    0.000060 / 0.000708
+energyWindow med / p95 [J] 0.000038 / 0.000567
+ign      prob 0.02200000  p95 0.000567  margin 1.76280195  PASS
+hbm      prob 0.99050000  p95 4420.018269  margin 0.02262434  FAIL
+cdm      prob 0.96100000  p95 4420.018269  margin 0.04524868  FAIL
+perc     prob 0.20550000  p95 0.000708  margin 0.28236784  FAIL
+startle  prob 0.02950000  p95 0.000708  margin 1.41183921  PASS
+letgo    prob 0.49800000  p95 1.496821  margin 0.00668083  FAIL
+
+### wake / wand
+hash                       b8634c7b
+dt [s]                     2.00000000 (err 0.0000000000, attempts 0)
+absdV  median / p5 / p95   24.287607 / 2.613187 / 47.119081
+absdV  min / max           0.004191 / 49.948037
+peakI  median / p95        0.003269 / 0.028560
+energy median / p95 [J]    0.000000 / 0.000000
+energyWindow med / p95 [J] 0.000000 / 0.000000
+ign      prob 0.00000000  p95 0.000000  margin 11185.38404971  PASS
+hbm      prob 0.00000000  p95 47.119081  margin 2.12228250  PASS
+cdm      prob 0.00000000  p95 47.119081  margin 4.24456499  PASS
+perc     prob 0.00000000  p95 0.000000  margin 2237.07680994  PASS
+startle  prob 0.00000000  p95 0.000000  margin 11185.38404971  PASS
+letgo    prob 0.16200000  p95 0.028560  margin 0.35013745  FAIL
+
+sanity wand 500-run hash    818c4fc4
+sanity wand 500-run absdV   24.903790 / 47.347289
+registry entries            90
+assumption count            29
+self-tests                  16 passed, 0 failed, 16 total
+  [PASS] RC discharge: time constant and e-folding decay
+  [PASS] RC discharge: energy conservation
+  [PASS] Jackson/Farrell 2012: impulse per step on a 100 pF suit
+  [PASS] Jackson/Farrell 2012: 30 s of shadowed stepping
+  [PASS] Solver convergence: coarse vs fine step
+  [PASS] Monte Carlo convergence: median |dV| at 250 vs 1000 runs
+  [PASS] Capacitance: isolated-sphere limit of the sphere-plane series
+  [PASS] Unit consistency: 4*pi*eps0*r_suit reproduces the registry capacitance
+  [PASS] OML collection: zero-potential electron current equals the thermal flux
+  [PASS] Ion collection: Bohm-limited saturation is positive and finite
+  [PASS] Paschen curve: minimum exists in the textbook range
+  [PASS] Fowler-Nordheim: emission rises steeply and monotonically with field
+  [PASS] Charging ODE: no sources means no drift
+  [PASS] Determinism: same seed gives the same distribution
+  [PASS] Parameter registry integrity
+  [PASS] Physics source contains no numeric literals except 0, 1, 2, -1

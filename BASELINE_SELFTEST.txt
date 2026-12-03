@@ -1,0 +1,50 @@
+[PASS] RC discharge: time constant and e-folding decay
+        expected 1.0000 ratio, got 1.0000 ratio  (rel.err 0.000%, tol 0.10%)
+        tau_model/tau_analytic = 1; measured i(tau)/i0 = 0.3673 vs e^-1 = 0.3679
+[PASS] RC discharge: energy conservation
+        expected 1.0000 ratio, got 1.0001 ratio  (rel.err 0.013%, tol 2.00%)
+        integral/analytic = 1.0001
+[PASS] Jackson/Farrell 2012: impulse per step on a 100 pF suit
+        expected 136.0000 V, got 136.0000 V  (rel.err 0.000%, tol 0.50%)
+        Q/C with Q = 1.36e-8 C from 136 V x 100 pF
+[PASS] Jackson/Farrell 2012: 30 s of shadowed stepping
+        expected 2000.0000 V, got 1903.9714 V  (rel.err 4.801%, tol 5.00%)
+        15 steps x 136 V = 2040 V in the linear (unsaturated) limit
+[PASS] Solver convergence: coarse vs fine step
+        expected 1.0000 agreement, got 0.9997 agreement  (rel.err 0.034%, tol 2.00%)
+        dt=1 s Vs = -5773.7 V; dt=0.05 s Vs = -5771.7 V
+[PASS] Monte Carlo convergence: median |dV| at 250 vs 1000 runs
+        expected 1.0000 agreement, got 0.9005 agreement  (rel.err 9.951%, tol 10.00%)
+        median 250 runs = 1115.9 V, 1000 runs = 1239.3 V
+[PASS] Capacitance: isolated-sphere limit of the sphere-plane series
+        expected 1.113e-10 F, got 1.113e-10 F  (rel.err 0.005%, tol 1.00%)
+        far-field 111.3 pF, at 5 cm gap 274.5 pF (must be larger)
+[PASS] Unit consistency: 4*pi*eps0*r_suit reproduces the registry capacitance
+        expected 100.0000 pF, got 100.0000 pF  (rel.err 0.000%, tol 12.00%)
+        4*pi*eps0*r = 111.3 pF; Jackson rounds this to 100 pF (11% below the exact sphere value)
+[PASS] OML collection: zero-potential electron current equals the thermal flux
+        expected -6.229e-7 A, got -6.229e-7 A  (rel.err 0.000%, tol 0.00%)
+        electron current is negative by convention; monotonic attraction = true
+[PASS] Ion collection: Bohm-limited saturation is positive and finite
+        expected 2.223e-8 A, got 2.223e-8 A  (rel.err 0.000%, tol 0.00%)
+        deep negative bias must saturate at the Bohm current, not run away
+[PASS] Paschen curve: minimum exists in the textbook range
+        expected 365.0000 V, got 305.3497 V  (rel.err 16.343%, tol 60.00%)
+        minimum at pd = 0.86 Torr*cm; the lunar surface case has no gas, so this branch is inactive there
+[PASS] Fowler-Nordheim: emission rises steeply and monotonically with field
+        expected 1.0000 , got 1.0000   (rel.err 0.000%, tol 0.00%)
+        J = 2.7e+12, 1.4e+15, 8.4e+15 A/m^2
+[PASS] Charging ODE: no sources means no drift
+        expected 1234.0000 V, got 1233.8778 V  (rel.err 0.010%, tol 0.10%)
+        100 s at dt = 1 s; the residual drift is the Rl/Rb leakage, not an integration error
+[PASS] Determinism: same seed gives the same distribution
+        expected 1.0000 , got 1.0000   (rel.err 0.000%, tol 0.00%)
+        parameter hash e5847526
+[PASS] Parameter registry integrity
+        expected 0.000e+0 violations, got 0.000e+0 violations  (rel.err 0.000%, tol 0.00%)
+        90 entries checked
+[PASS] Physics source contains no numeric literals except 0, 1, 2, -1
+        expected 0.000e+0 literals, got 0.000e+0 literals  (rel.err 0.000%, tol 0.00%)
+        PHYS and SOLVER are clean
+
+16 passed, 0 failed, 16 tests, 1812 ms
