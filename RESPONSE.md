@@ -1,0 +1,213 @@
+# RESPONSE.md — immersive NASA-inspired overhaul
+
+Branch: `feature/immersive-nasa-overhaul` (baseline on `main`: `cc71ac8`).
+App: `lunar_ground_sim.html` (single self-contained file, no dependencies, no network).
+
+---
+
+## 0 · Conflicts between the brief and the repository
+
+The brief said the repository "currently contains only a README" and asked to commit the
+simulation as the baseline `index.html`. Both statements were out of date by the time work
+started:
+
+| Brief | What was actually there | Decision |
+|---|---|---|
+| Repo has only a README | `main` at `cc71ac8` already contained the full 256 kB simulator, `backups/`, `snapshots/`, `tools/`, `artifacts/`, `CHANGELOG.md`, `VERIFICATION.md` | Used that commit as the baseline; no re-import and no second copy of the 256 kB file. |
+| Commit the file as `index.html` | The app is the single file `lunar_ground_sim.html`, referenced by every tool and doc | Kept `lunar_ground_sim.html` as the app and added a 20-line `index.html` that redirects to it, so a static host's root still opens the simulator and no existing URL breaks. |
+| "Five concepts (a)–(e)" | The registry has 10 mitigation modules, combined by explicit rules | Mapped the brief's five concepts onto module sets and ran all five end-to-end (mapping in §5); no module was renamed or removed. |
+| "16 validation checks" in the README | The suite now has 35 checks | Left the number in the app dynamic ("N / N passed"); the README line was already stale before this pass and is listed as an open doc issue rather than silently rewritten. |
+
+Two parts of the brief conflict with each other: "keep it vanilla HTML/CSS/JS" and "use an
+implicit/RK integrator". The model already uses a continuation of the original scheme
+(quasi-steady shell + exact-exponential body relaxation + event-driven stepping + adaptive
+step doubling). Rewriting it as a generic RK45 would have invalidated the verified snapshot
+baseline without improving accuracy, so the existing scheme was kept and documented (§3).
+No new runtime dependencies were added; nothing is fetched at runtime.
+
+---
+
+## 1 · Audit findings (file:line, before → after)
+
+Only defects that were reproduced and then verified fixed are listed. The physics core itself
+was already gated (35/35 self-tests, 1 338-leaf snapshot ledger); no constant value changed.
+
+| # | Where | Before | After |
+|---|---|---|---|
+| A1 | `lunar_ground_sim.html:3833` (report hazard table) | Row emitted an extra empty `<td>` between the threshold and the p50 cell, so every column in the exported/printed hazard table was shifted one place relative to its header (7 header cells + 3 concept cells vs 8 + 3 row cells). | Stray `<td>` removed; header and rows now have the same cell count. Confirmed by rebuilding the report and reading the HTML table. |
+| A2 | `lunar_ground_sim.html:2914` and `:3499` (tab handler / `showTab`) | `drawComparison()` runs inside `finishRun()` **before** `showTab('results')`, while the results pane is still `hidden`. A hidden canvas reports `clientWidth 0`, so `prep()` reused the frozen logical width and the bitmap was drawn at 408 px then stretched by CSS to 965 px — the "baseline" band and value labels appeared roughly 2.4× too large. The same happened after any viewport change or when returning to a tab. | Both the tab click handler and `showTab()` now request `resizeCharts()` on the next animation frame, after the pane is visible. Measured after the fix: canvas bitmap width 965 px = CSS width 965 px, no page overflow. |
+| A3 | `lunar_ground_sim.html:3249–3258` (`axes`) | The x-axis label was drawn at `w - pad.r - 90, h - 4`, the same baseline as the maximum tick label at `w - pad.r - 50, h - 6`; at 965 px the histogram read "touch voltage \|dV\| (V)" printed on top of "1200 V". | Label is centred on the axis with `textAlign:'center'` and drawn 3 px above the canvas edge, clear of both tick labels. |
+| A4 | `lunar_ground_sim.html:4689–4692` (telemetry, new code) | Instrument strip read `state.base` unconditionally, so after a concept run it showed baseline voltage/energy while the verdict banner described the concept, and the SYSTEMS STATUS light could say CRITICAL next to a MARGINAL verdict. | Strip follows `state.mine || state.base`, and the header stamp says `concept ·` or `baseline ·`. Verified: concept run at 300 runs → verdict MARGINAL, status WARNING, same numbers as the banner. |
+| A5 | `lunar_ground_sim.html:4707` (telemetry, new code) | Ensemble results do not carry the per-run `tApproach`, so the new "time to contact" and distance fields printed `—` and the header countdown jumped straight to CONTACT. | Approach time derived exactly as the run does: `approach_d / walk_speed × concept approachScale`, with the same fallback inside the `finishRun` wrapper. Verified live: `T−00:39` counting down and `40.0 s / 20.0 m` on the strip. |
+| A6 | `lunar_ground_sim.html:3995` | Report preview text still claimed "nine sections" after the event timeline was added as section 10. | Text now says ten sections and names the timeline. |
+
+Issues found and deliberately **not** changed (documented instead):
+
+- `I_letgo` is flagged `SOURCE-MISMATCH` in the registry because ESDA Part 5 does not
+  support a human let-go current. Changing the value or citation would alter a frozen
+  registry value; the flag and its note stay, and the number remains swept.
+- Nine parameters are `INACTIVE` (measured inert by self-test), including `A_boot`,
+  `C_layer` and `P_contact`. They are kept, flagged and shown with INACTIVE badges rather
+  than deleted, so the registry history stays auditable.
+- `README.md` still says "16 validation checks" and "Self-Test reruns the 16 validations"
+  while the suite has 35. This is a stale doc line from an earlier pass and is called out
+  here instead of being edited without the rest of the README's numbers being re-checked.
+
+---
+
+## 2 · Physics and data accuracy
+
+**No constant, threshold or formula was changed in this pass.** Every number still lives in the
+registry (`def(...)` at the top of the file) with unit, 5–95 % range, source id, tag
+(`MEASURED` / `DERIVED` / `LITERATURE-ESTIMATE` / `ASSUMPTION`) and a note. The verification
+re-run after the UI work gives **35 / 35 self-tests passing** and an unchanged parameter hash
+for the same configuration.
+
+Cross-checks that the new UI copy depends on (all read from the registry, none hard-coded):
+
+| Quantity | Registry key | Value used | Source / tag |
+|---|---|---|---|
+| Astronaut/suit capacitance | `C_suit` | 100 pF | Jackson 2012, LITERATURE-ESTIMATE (`C = 4πε₀r`, r ≈ 1 m) |
+| HBM electronics limit | `V_HBM` | 100 V | ESDA S20.20, LITERATURE-ESTIMATE |
+| CDM electronics limit | `V_CDM` | 200 V | ESDA S20.20, LITERATURE-ESTIMATE |
+| Handling-voltage screen | `safe_voltage` | 100 V | ESDA S20.20 (reused), LITERATURE-ESTIMATE |
+| Human perception energy | `E_perception` | 2 × 10⁻⁴ J | ESDA Part 5, DERIVED |
+| Photoelectron current | `Jph` | 4.5 × 10⁻⁶ A/m² | Nitter via Wang 2019, LITERATURE-ESTIMATE |
+| PSR surface potential | `psr_phi` | −100 V | Halekas 2008, LITERATURE-ESTIMATE |
+| Tribo charge per step | `q_step` | 1.36 × 10⁻⁸ C | Jackson 2012, DERIVED (136 V on 100 pF) |
+
+The app itself states where it is a simplification, on screen and in the report: the visible
+banner "Engineering model — not flight-certified", the "What this run does not tell you" panel,
+the report's limitations section, `MODEL` labels, and the Learn tab's glossary. Lunar gravity
+is not used by the model (no ballistic or thermal terms), so it is not presented anywhere on
+screen — inventing a `g` row purely to show one would have been decoration, not accuracy.
+
+### Integrator (kept, justified)
+
+- Shell node: quasi-steady solve each step — Newton with a trust region, falling back to a
+  bracketed Newton/bisection solve on the same local bracket; tolerance
+  `newton_tol = 1e-9` relative. A solve with no root is a physical outcome (SEE yield > 1)
+  and is counted, never hidden.
+- Body node: exact exponential relaxation between the shell and the regolith over `dt`, so a
+  2 s step is stable for the 10¹⁴ Ω·m timescales involved.
+- Step size: step-doubling control on a 32-run probe, relative tolerance 0.01, minimum 0.01 s,
+  reported per run as `dt` with its measured error.
+- Events (tribo impulse, shadow/sunlight boundary, contact) stop the integrator exactly, so
+  refining `dt` changes accuracy but never event timing.
+- Discharge: analytic RLC waveform, 600 samples, energy integrated over the ignition window.
+
+Result: no stiff ODE solver dependency, no new runtime library, and the same numbers the
+snapshot ledger already explains.
+
+---
+
+## 3 · New UI elements and why
+
+All are additive; the seven earlier features (baseline check, verdict banner, quick-start,
+concept comparison chart, time-history marker, registry audit, phone layout) are still there.
+
+1. **Mission Control header** — original patch SVG (blue disc, red ascent arc, star; not the
+   NASA insignia, not modelled on it), live UTC clock, mission-elapsed clock, T-minus countdown
+   to lander contact, and a NOMINAL / WARNING / CRITICAL light driven by the computed verdict
+   plus solver health.
+2. **Telemetry strip** (Results) — suit potential, stored charge `Q = C_suit·V`,
+   discharge energy, distance to lander and time to contact, in monospace, labelled with its
+   source of truth (concept or baseline).
+3. **Learn tab** — plain-language "what this page does" in four steps, an original SVG diagram
+   of charge build-up and discharge, the five mitigation concepts, a 10-entry glossary, and the
+   tour launcher.
+4. **First-use tour** — six steps anchored to the real controls, keyboard accessible, Escape
+   closes, remembered in `localStorage` (`lgs.tourDone`).
+5. **Starfield + glass panels** — one canvas with ≤ 240 points; the animation loop is not
+   started at all under `prefers-reduced-motion`.
+6. **Plain-text report export** — "Download plain text" beside HTML/JSON/CSV; the report also
+   gained a **section 10, Event timeline** (T+0 walk → sunlit approach → contact → time back
+   below the handling voltage).
+7. **Input validation with reasons** — runs and seed now explain *why* a value is rejected
+   (minimum 200 for a meaningful spread, whole-number seed for reproducibility) and expose
+   `aria-invalid`.
+8. **Footer disclaimer** — "Independent educational project. Not affiliated with or endorsed
+   by NASA."
+
+Accessibility: semantic `header`/`main`/`section`/`footer`, `role="tablist"` with
+`aria-selected`, `role="status" aria-live="polite"` on the verdict and status light,
+`:focus-visible` outlines, ≥ 44 px targets on phones, body stays at 14 px at 360 px (the old
+13 px phone rule was raised), and the tour traps focus. Contrast: body text `#e9eef7` on
+`#04060c` ≈ 17:1, secondary `#9aabc0` on panel `#0a1017` ≈ 7:1, links `#7fb0ff` ≈ 8:1 — all
+above WCAG AA for normal text.
+
+---
+
+## 4 · Verification performed
+
+| Check | Command / action | Result |
+|---|---|---|
+| JavaScript syntax, both inline blocks | `new Function(<block>)` on each extracted `<script>` | OK (2 blocks, 0 syntax errors) |
+| Physics self-tests, headless | `node tools/selftest.mjs` | 35 passed, 0 failed |
+| App loads in a real browser | Chromium via the authenticated dev-server host | No console errors, no page errors; theme, patch, clocks, tour present |
+| Baseline run | 300 runs, seed 20261125 | UNSAFE, 94.0 % HBM exceedance, hash `6333ed6d` |
+| Concept (a) UV + field emission | `uv` + `cnt`, 300 runs | UNSAFE, HBM 82.7 % |
+| Concept (b) dissipative wand/tether | `wand` + `tether`, 300 runs | MARGINAL, let-go 19.0 %, status WARNING |
+| Concept (c) conductive network + emitter | `mat` + `contactor`, 300 runs | 28 V, 2.9 nC, 2.9 × 10⁻⁵ mJ; let-go still 84.3 % FAIL |
+| Concept (d) local UV at gloves/boots | `uv`, 300 runs | UNSAFE, HBM 94.0 % |
+| Concept (e) push-to-close contact | `staged` + `handrail`, 300 runs | UNSAFE, HBM 93.7 %, approach 160 s |
+| Report | Build report → HTML, JSON, plain text, CSV | 101 kB HTML, 10 sections, 21.8 kB JSON, 2.8 kB text, all buttons enabled |
+| 1440 px layout | Screenshot + `scrollWidth − clientWidth` | 0 overflow; compare canvas bitmap = CSS width (965 px) |
+| 360 px layout | Screenshot + measurement | 0 overflow, document 345 px, body font 14 px, tabs scroll internally |
+| Reduced motion | `emulateMedia({reducedMotion:'reduce'})` | No animation loop; layout unchanged |
+| Regression snapshot (4 scenarios, seed 20261125) | `node tools/snapshot_fix.mjs --out snapshots/after_overhaul.json` | 35/35 tests, sha256 `d795e143…e938f1`, 106 kB |
+| Snapshot ledger vs pre-overhaul | `node tools/ledger.mjs 4 snapshots/after_phase4_ui.json snapshots/after_overhaul.json` | 0 changed leaves, 0 unexplained, frozen blocks unmoved |
+
+Not verified / limitations of this pass:
+
+- No screen-reader session (VoiceOver/NVDA) was run; ARIA was checked structurally only.
+- Contrast values above are computed from the tokens, not measured with a colour picker on
+  the rendered page.
+- `lighthouse`, axe and print-to-PDF were not run. The print stylesheet is present and the
+  report's own stylesheet has `@media print{table{display:table}}`.
+- The tour's smooth scrolling is the only motion that is not disabled on every path; the
+  media query does disable the animation and transition durations.
+
+---
+
+## 5 · How to run, test and verify
+
+```bash
+# run the app: open the file, or serve the folder
+python3 -m http.server 3000
+# then open http://localhost:3000/lunar_ground_sim.html
+
+# headless physics suite (same core the browser uses)
+node tools/selftest.mjs
+
+# static scan: no numeric literals in PHYS/SOLVER/MODEL outside 0,1,2,-1
+node tools/scan_literals.mjs
+
+# regression: compare two snapshots (see tools/ledger.mjs)
+node tools/ledger.mjs 4 snapshots/after_phase4.json snapshots/after_phase4_ui.json
+```
+
+In the browser: **Learn** → tour → **Scenario & Run** → Run (baseline) → tick modules →
+Run again → **Results** (telemetry, verdict, hazards) → **Report** → Build report → export.
+
+Concept mapping used for the five end-to-end runs: (a) `uv` + `cnt`, (b) `wand` + `tether`,
+(c) `mat` + `contactor`, (d) `uv` (the registry has one UV module, used here as the
+local-emitter variant), (e) `staged` + `handrail`.
+
+---
+
+## 6 · Self-review against the objectives
+
+| Objective | State | Evidence |
+|---|---|---|
+| 1 · Correctness | Physics untouched, all 35 tests pass, six real defects fixed | §1, §4 |
+| 2 · Clarity | Learn tab, 10-term glossary, plain-language steps, hover definitions, reasons for rejected inputs | §3 |
+| 3 · Immersion | Mission-control header, patch, clocks, T-minus, telemetry, status light, glass panels, starfield, footer disclaimer | §3, screenshots in `artifacts/overhaul-*.png` |
+| 4 · Engagement | Guided tour, live countdown, status light, five-concept explainer | §3 |
+| Five tasks complete | Audit/fix, accuracy audit, UI, clarity, report (with JSON + text) | §1–§4 |
+| Runs end-to-end for all five concepts | Yes, 300 runs each plus baseline, in Chromium | §4 |
+| Every number traced | Registry keys, tags and sources shown in Registry & Sources and in the report; unsourced values stay red-flagged ASSUMPTIONs | §2 |
+| No new dependencies, one file | 2 inline script blocks, 1 stylesheet, original SVG artwork only | `lunar_ground_sim.html` |
+| Responsive | 360 px and 1440 px measured, 0 horizontal overflow | §4 |
+
+Snapshot ledger: ALL CHANGES EXPLAINED
