@@ -312,10 +312,8 @@ measured. The charge model never reads it; only the dust integrator does. Becaus
 
 Stated plainly, so the checklist below is not read as a claim:
 
-- **Concept Showdown** (five lanes / ghost runs with a leaderboard) is not implemented. All
-  five concepts do run end-to-end in the app and in the report, and in `tests/golden.json`.
-- **Playback scrub / step-frame** is not implemented; the replay is play-only with a Replay
-  button and the time-history marker on the ensemble chart is unchanged.
+- **Concept Showdown** and **playback scrub / step-frame** were listed here as not built in
+  the previous pass. Both are now implemented; see §12.
 - **Share card export, synthesized audio, boot sequence, mission ranks/badges** are not
   implemented.
 - **Helmet HUD first person** is a camera position, not a visor-reflection shader or a HUD
@@ -338,5 +336,88 @@ Stated plainly, so the checklist below is not read as a claim:
 | Reduced motion | `emulateMedia({reducedMotion:'reduce'})` | one static frame, no flash overlay |
 | Phone layout, 390 × 844 | screenshot + measurement | scene 321 px wide, camera buttons move below the canvas, 0 horizontal overflow |
 | Scene GL health | `gl.getError()` after each replay | 0 |
+
+## 12 · Concept Showdown and scene playback (this pass)
+
+### Concept Showdown
+
+**What it does.** One button runs six complete ensembles: the baseline plus the five brief
+concepts, mapped to registry modules exactly as the golden harness maps them:
+
+| Lane | Modules |
+|---|---|
+| a · UV + field-emission wicks | `uv` + `cnt` |
+| b · Wand + dissipative tether | `wand` + `tether` |
+| c · Conductive mat + plasma contactor | `mat` + `contactor` |
+| d · UV LEDs at gloves and boots | `uv` |
+| e · Push-to-close contact + handrail | `staged` + `handrail` |
+
+**Identical initial conditions.** Every lane is built from the same scenario, seed, run count,
+overrides and optional dataset. `ENGINE.runEnsemble` draws the whole sample array from
+`RNG.mulberry32(cfg.seed)` *before* the concept is passed to `SOLVER.traverse`, so all six
+ensembles see the identical sampled parameters in the identical order. The concept changes the
+physics applied to those samples, never which samples are drawn. The showdown runs in the
+same Web Worker through the same `ENGINE.runEnsemble` call as a normal run; there is no
+parallel or approximate path, and no UI code writes to a sample, constant or result.
+
+**Ranking uses computed outcomes only**, in this fixed order:
+
+1. verdict (`SAFE` < `MARGINAL` < `UNSAFE`) from the existing `computeVerdict()`;
+2. fewest hazards whose p95 exceeds the threshold (`FAIL` count);
+3. lowest worst-case exceedance probability `max P(exceed)`;
+4. lowest 95th-percentile discharge energy;
+5. lowest 95th-percentile touch voltage;
+6. lowest 95th-percentile peak current.
+
+Added mass, electrical power and crew workload are printed after the outcome columns and are
+never consulted by the comparator. The baseline is shown as a dashed reference row with rank
+`ref`; it is not a contestant.
+
+**Runs.** Default 2 000 per lane, selectable 500 / 2 000 / 5 000 / 10 000. Fewer than 10 000 is
+explicitly labelled *below the 10 000-run specification — a quick look, not a headline result*;
+the number of runs actually used is printed in the panel stamp and stored in `state.showdownMeta`
+(including the no-Worker fallback, which caps at 2 000 and reports the cap).
+
+**Chart.** `drawShowdown()` draws two horizontal panels side by side (stacked below 620 px):
+p95 touch voltage against the 100 V HBM threshold, and p95 discharge energy against the oxygen
+MIE threshold. Bars are ordered by the leaderboard, the winner is green, the baseline grey and
+dashed, and the threshold is a red vertical line with its value printed.
+
+### Playback bar
+
+`#scenePlay`, `#sceneBack`, `#sceneFwd` and `#sceneScrub` drive a single playhead
+(`player` in the UI layer): 0–1 over a 3.2 s nominal walk, then a 1.5 s hold so the discharge
+arc and flash decay in real time. Play/pause resumes from the current position; the scrub range
+seeks continuously and pauses; step buttons move ±5 %; the readout prints progress and phase
+(`walking` / `contact`).
+
+Both views share the playhead: cinematic calls `Scene3D.frame(p, V, modules)`, Simple view calls
+`drawScene2D`. `frame()` starts no animation loop of its own, so Replay, the playback bar and
+window resize cannot run two animations over the same state. The playhead sets only the
+progress and the already-computed median contact potential; the contact instant is latched once
+per arrival so the arc is not restarted every frame. Under `prefers-reduced-motion` Play shows a
+single static frame at 68 % instead of animating; scrub and step still work by hand.
+
+**No feedback into results.** The scene is fed by `finishRun()`'s finished ensemble and the
+playhead only reads `stats.absdV.p50`; no scene function is reachable from `ENGINE`,
+`SOLVER` or `hazardTable`. The simulation core was not edited in this pass — the core build
+digest is unchanged (`f88e1992`) and all twelve golden cases are still identical.
+
+### Verification added this pass
+
+| Check | Action | Result |
+|---|---|---|
+| Both inline script blocks parse | `new Function` on each `<script>` | OK, 2 blocks |
+| Physics self-tests | `node tools/selftest.mjs` | 35 passed, 0 failed, build `f88e1992` |
+| Golden regression, 12 cases | `node tools/golden.mjs` | 12/12 identical, core `746239219579` |
+| Showdown, same sample set | browser, 500 runs × 6 lanes | six rows ranked from computed outcomes (MARGINAL wand+tether first, then mat+contactor, then three UNSAFE lanes) |
+| Showdown baseline = normal run | 500-run baseline lane vs Run button at 500 | parameter hash `9e57ee99` in both; identical seed, run count and sample stream |
+| Showdown repeatability | run twice with the same seed | identical row order, hashes, ranks and p95 values |
+| Playback transport | Play 0.7 s → Pause → scrub 50 % → +5 % → −10 % → seek 100 % → Replay | p 0.61 on pause, 0.50 → 0.55 → 0.45, 1.00 at contact, Replay restarts at 0.03; labels follow |
+| Playback drives the arc | seek to contact | scene received the computed 0.0595 mJ, `contactAt` latched, arc/flash active |
+| Playback cannot change a result | compare hash and telemetry before/after scrubbing | identical `9e57ee99`, same telemetry, no console or page errors |
+| Simple view shares the playhead | seek 42 % → Simple view → seek 73 % → Cinematic | returns at 73 %, same potential, same energy |
+| Scene GL health | `gl.getError()` after transport use | 0 |
+| Snapshot ledger | `node tools/ledger.mjs 4 <snapshot of 6f49b4f> snapshots/after_showdown.json` | 0 changed leaves, 0 unexplained, no frozen block moved |
 
 Snapshot ledger: ALL CHANGES EXPLAINED

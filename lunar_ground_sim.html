@@ -280,6 +280,31 @@ footer .disclaimer{color:#c3d2e6;font-size:11.5px}
 .scene-flash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:1;
   background:radial-gradient(circle at 62% 58%,rgba(225,242,255,.95),rgba(90,160,255,.35) 25%,transparent 62%);
   mix-blend-mode:screen}
+/* --- playback bar: one playhead, shared by WebGL and Simple view ------- */
+.scene-play{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.scene-play .pb{appearance:none;font:10.5px/1.4 var(--mono);letter-spacing:.03em;padding:5px 9px;border-radius:5px;
+  cursor:pointer;background:#0b131e;border:1px solid #2a4364;color:#a9bdd6;min-width:52px}
+.scene-play .pb:hover{color:#fff;border-color:#3d5f8a}
+.scene-play .pb[aria-pressed="true"]{background:#39d3ff;color:#031018;border-color:#39d3ff;font-weight:600}
+#sceneScrub{flex:1 1 240px;min-width:120px;accent-color:#39d3ff;height:22px}
+#scenePoint{font:10.5px var(--mono);color:#8ea1b6;min-width:112px;text-align:right;font-variant-numeric:tabular-nums}
+/* --- Concept Showdown leaderboard -------------------------------------- */
+#sdTable{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#sdTable table{width:100%;border-collapse:collapse;font-size:11.5px}
+#sdTable th{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:left;
+  border-bottom:1px solid var(--line);padding:6px 6px;white-space:nowrap}
+#sdTable td{border-bottom:1px solid rgba(30,44,61,.6);padding:7px 6px;vertical-align:top}
+#sdTable tr.base td{color:var(--dim);background:rgba(5,10,17,.45)}
+#sdTable tr.first td{background:rgba(94,224,160,.06)}
+#sdTable .sd-rank{font-family:var(--mono);font-size:15px;color:#c9d6e4;text-align:center}
+#sdTable tr.first .sd-rank{color:var(--accent2);font-weight:700}
+#sdTable .sd-name b{color:#fff;font-weight:600}
+#sdTable .sd-name .tiny{display:block;margin-top:2px}
+.sd-pass{color:var(--good);font-weight:600}.sd-fail{color:var(--bad);font-weight:600}
+@media(max-width:600px){
+  #scenePoint{min-width:0;flex:1 1 100%;text-align:left;order:5}
+  #sdTable table{min-width:660px}
+}
 @media(max-width:600px){
   /* The camera buttons would cover a 320 px-wide scene, so on phones they sit
      under it in normal flow instead of floating over the artwork. */
@@ -462,6 +487,16 @@ footer .disclaimer{color:#c3d2e6;font-size:11.5px}
             <button type="button" class="cam" id="sceneSimple" aria-pressed="false">Simple view</button>
           </div>
         </figure>
+        <!-- Playback: the same finished ensemble, stepped through by hand.
+             The playhead only changes what the scene draws; it never re-runs
+             the model or edits a result. -->
+        <div class="scene-play" role="group" aria-label="Scene playback">
+          <button type="button" class="pb" id="sceneBack" aria-label="Step back five percent">−5%</button>
+          <button type="button" class="pb" id="scenePlay" aria-pressed="false">▶ Play</button>
+          <button type="button" class="pb" id="sceneFwd" aria-label="Step forward five percent">+5%</button>
+          <input type="range" id="sceneScrub" min="0" max="1000" step="1" value="0" aria-label="Approach progress" aria-valuetext="0 percent, idle">
+          <output id="scenePoint" for="sceneScrub">0% · idle</output>
+        </div>
         <div class="scene-cap" id="sceneCap">Original procedural artwork — not NASA imagery. Terrain, astronaut and lander are illustrative; <b>sun elevation 1.0°</b> and <b>shadow length</b> follow the registry constant. Glow scales with log(1&nbsp;+&nbsp;V/50&nbsp;V); arc brightness and flash length scale with the simulated discharge energy.</div>
         <div class="grid4" style="margin-top:10px">
           <div class="stat"><div class="lbl">Suit potential at contact</div><div class="val" id="kpiV">—</div><div class="sub">median [p5, p95]</div></div>
@@ -469,6 +504,30 @@ footer .disclaimer{color:#c3d2e6;font-size:11.5px}
           <div class="stat"><div class="lbl">Discharge energy</div><div class="val" id="kpiE">—</div><div class="sub">½ C<sub>eq</sub> ΔV²</div></div>
           <div class="stat"><div class="lbl">Ignition margin</div><div class="val" id="kpiM">—</div><div class="sub">threshold / p95 exposure</div></div>
         </div>
+      </section>
+      <!-- Concept Showdown: every brief concept, one identical sample set.
+           Each ensemble goes through ENGINE.runEnsemble like any other run;
+           nothing here can alter a draw, a constant or a verdict. -->
+      <section class="panel" id="showdownPanel">
+        <div class="row between">
+          <h2 style="margin:0">Concept Showdown</h2>
+          <span class="pill" id="sdStamp">not run</span>
+        </div>
+        <div class="tiny muted" style="margin-top:6px">All five mitigation concepts from identical initial conditions: same scenario, seed, run count and overrides. Every ensemble draws its samples from the same seeded stream before the concept is applied, so the difference between rows is the hardware, not the dice.</div>
+        <div class="row" style="margin-top:8px;align-items:center">
+          <label for="sdRuns" class="tiny" style="margin:0">Runs per concept</label>
+          <select id="sdRuns" style="max-width:170px">
+            <option value="500">500 · quick look</option>
+            <option value="2000" selected>2 000</option>
+            <option value="5000">5 000</option>
+            <option value="10000">10 000 · specification</option>
+          </select>
+          <button class="small primary" id="sdRun">Run showdown</button>
+        </div>
+        <div class="tiny muted" id="sdStatus" style="margin-top:6px">Six ensembles: the baseline plus the five concepts. Nothing is ranked until the numbers are in. Fewer than 10 000 runs is a quick look, flagged as below specification.</div>
+        <canvas id="sdCanvas" width="900" height="380" style="margin-top:10px"></canvas>
+        <div id="sdTable" style="margin-top:10px"></div>
+        <div class="tiny muted" style="margin-top:6px">Ranking uses only computed outcomes, in this order: verdict, fewest failed hazards, lowest worst-case exceedance probability, lowest 95th-percentile discharge energy, then lowest 95th-percentile touch voltage. Added mass, power and crew workload are shown for information and never affect the order. The baseline row is a reference, not a contestant.</div>
       </section>
       <!-- Mission-control telemetry: the same numbers as the KPI row, in a
            monospace instrument strip fed by finishRun(). -->
@@ -2925,8 +2984,17 @@ var state = {
   scenario:'psr_return', runs:10000, seed:20261125,
   overrides:{}, concept:{modules:[]},
   base:null, mine:null, dataset:null, sweep:null, heat:null, morris:null,
-  report:null, running:false, saved:[]
+  report:null, running:false, saved:[], showdown:null, showdownMeta:null
 };
+
+/* The five concepts, mapped exactly as the golden harness maps them. */
+var SHOWDOWN = [
+  {label:'UV + field-emission wicks', modules:[{id:'uv'}, {id:'cnt'}]},
+  {label:'Wand + dissipative tether', modules:[{id:'wand'}, {id:'tether'}]},
+  {label:'Conductive mat + plasma contactor', modules:[{id:'mat'}, {id:'contactor'}]},
+  {label:'UV LEDs at gloves and boots', modules:[{id:'uv'}]},
+  {label:'Push-to-close contact + handrail', modules:[{id:'staged'}, {id:'handrail'}]}
+];
 
 function tagChip(tag){
   var s = el('span', TAG_CLASS[tag] || 'tag-assumption', tag);
@@ -3232,6 +3300,24 @@ function WORKER_BODY(){
     } else if (d.type === 'morris'){
       var m = L2.ENGINE.morris(d.cfg, d.keys, d.trajectories, d.runs, 0.2);
       self.postMessage({type:'morrisDone', id:d.id, result:m});
+    } else if (d.type === 'showdown'){
+      /* Baseline first, then the five concepts. Every config reuses the same
+         scenario, seed, run count, overrides and dataset, so the sampler hands
+         all six the identical sample array; only the concept differs. */
+      var list = [];
+      for (var si = 0; si < d.specs.length; si++){
+        var sp = d.specs[si];
+        var sc = {scenario:d.cfg.scenario, runs:d.cfg.runs, seed:d.cfg.seed,
+                  overrides:d.cfg.overrides, dataset:d.cfg.dataset, traceRuns:0};
+        if (sp.modules && sp.modules.length){
+          sc.concept = {modules:sp.modules, eff:L2.combineConcept(sp.modules)};
+        }
+        self.postMessage({type:'showdownStep', id:d.id, index:si + 1, total:d.specs.length, label:sp.label});
+        var sr = L2.ENGINE.runEnsemble(sc, null);
+        list.push({label:sp.label, kind:sp.kind || 'concept', modules:sp.modules, result:sr});
+        self.postMessage({type:'progress', id:d.id, p:(si + 1) / d.specs.length});
+      }
+      self.postMessage({type:'showdownDone', id:d.id, result:list});
     }
   };
 }
@@ -3248,6 +3334,10 @@ function ensureWorker(){
     worker.onmessage = function(ev){
       var d = ev.data;
       if (d.type === 'progress'){ setProgress(d.p); }
+      else if (d.type === 'showdownStep'){
+        var sd = $('sdStatus');
+        if (sd){ sd.textContent = 'running ' + d.label + ' (' + d.index + ' / ' + d.total + ')…'; }
+      }
       else {
         var cb = pending[d.id];
         if (cb){ delete pending[d.id]; cb(d.type, d.result); }
@@ -4162,6 +4252,37 @@ var Scene3D = (function(){
     render();
     return true;
   }
+  /* Playback state, without drawing. The caller owns the clock; the contact
+     instant is latched once so the arc and flash can decay in real time. */
+  function syncState(p, v, mods, e){
+    st.p = clamp((typeof p === 'number' && isFinite(p)) ? p : 0, 0, 1);
+    st.v = Math.abs(v || 0);
+    /* Discharge energy in mJ, exactly as play() receives it, so the arc and
+       flash are driven by the ensemble's computed energy. */
+    st.e = Math.abs(e || 0);
+    if (mods){
+      st.mods = {};
+      for (var i = 0; i < mods.length; i++){ if (mods[i] && mods[i].id){ st.mods[mods[i].id] = 1; } }
+    }
+    if (st.p < 1){
+      st.contactAt = -1;
+    } else if (st.contactAt < 0){
+      st.contactAt = performance.now();
+      var c = contacts();
+      for (var k = 0; k < 8; k++){
+        dust.push({x:c[0], y:c[1], z:c[2], vx:(Math.random()-0.5)*0.5, vy:Math.random()*0.5, vz:(Math.random()-0.5)*0.5,
+                   life:0, max:0.35 + Math.random()*0.35, size:1.4 + Math.random()*1.6, a:0.8});
+      }
+    }
+  }
+  /* Playback frame: no rAF of its own, so only one clock can drive the scene. */
+  function frame(p, v, mods, e){
+    if (!ensure()) return false;
+    syncState(p, v, mods, e);
+    stepDust(0.016);
+    render();
+    return true;
+  }
 
   /* ---------- UI ---------- */
   function wireUI(){
@@ -4174,7 +4295,13 @@ var Scene3D = (function(){
       });
     }
     var rp = document.getElementById('sceneReplay');
-    if (rp){ rp.addEventListener('click', function(){ if (window.__lgsLastPlay){ play(window.__lgsLastPlay.res, window.__lgsLastPlay.mods); } else { still(0, 0); } }); }
+    if (rp){ rp.addEventListener('click', function(){
+      /* Delegate to the UI playhead when it exists, so Replay and the playback
+         bar cannot run two animations over the same scene. */
+      if (window.SceneReplay){ window.SceneReplay(); }
+      else if (window.__lgsLastPlay){ play(window.__lgsLastPlay.res, window.__lgsLastPlay.mods); }
+      else { still(0, 0); }
+    }); }
     var sv = document.getElementById('sceneSimple');
     if (sv){
       sv.addEventListener('click', function(){
@@ -4203,6 +4330,9 @@ var Scene3D = (function(){
     available: function(){ return ensure(); },
     isOn: function(){ return !simple; },
     still: still,
+    frame: frame,
+    sync: syncState,
+    stopAnim: function(){ stop(); },
     draw2D: function(p, v){ ensureAlt(); drawScene2D(cv2d, p, v); },
     play: function(res, mods){ window.__lgsLastPlay = {res:res, mods:mods}; return play(res, mods); },
     resize: function(){ if (ready){ resize(); render(); } },
@@ -4349,17 +4479,101 @@ function finishRun(base, mine){
   showTab('results');
 }
 
-function animateScene(res){
-  if (Scene3D.available() && Scene3D.isOn()){ Scene3D.play(res, state.concept.modules); return; }
-  var t0 = performance.now();
-  var target = Math.abs(res.stats.absdV.p50);
-  function frame(t){
-    var p = Math.min(1, (t - t0) / 2200);
-    drawScene($('sceneCanvas'), p, target * p);
-    if (p < 1){ requestAnimationFrame(frame); }
+/* --- playback bar -------------------------------------------------------
+   The player owns the clock and only ever sets a 0–1 progress plus the fixed
+   contact potential from the finished ensemble. It calls the same scene
+   renderer the static image uses, so WebGL and Simple view share one path and
+   neither can feed anything back into the model. */
+var player = {res:null, mods:[], p:0, playing:false, raf:0, last:0, hold:0};
+var PLAY_WALK_MS = 3200, PLAY_HOLD_MS = 1500;
+var playReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+function playerVolts(){ return (player.res && player.res.stats) ? Math.abs(player.res.stats.absdV.p50) : 0; }
+function playerEnergy(){ return (player.res && player.res.stats) ? Math.abs(player.res.stats.energy.p50) * 1e3 : 0; }
+function playerDraw(){
+  if (Scene3D.isOn() && Scene3D.available()){
+    Scene3D.frame(player.p, playerVolts(), player.mods, playerEnergy());
+  } else {
+    /* Keep the scene module's own state on the same playhead, so switching
+       back to the cinematic view resumes where the bar is, not on a stale frame. */
+    if (Scene3D.sync){ Scene3D.sync(player.p, playerVolts(), player.mods, playerEnergy()); }
+    Scene3D.draw2D(player.p, playerVolts());
   }
-  requestAnimationFrame(frame);
+  syncPlayback();
 }
+function syncPlayback(){
+  var sc = $('sceneScrub');
+  if (sc){ sc.value = String(Math.round(player.p * 1000)); sc.setAttribute('aria-valuetext', Math.round(player.p * 100) + ' percent, ' + (player.p >= 1 ? 'contact' : (player.p > 0 ? 'walking' : 'idle'))); }
+  var btn = $('scenePlay');
+  if (btn){
+    btn.textContent = player.playing ? '❙❙ Pause' : '▶ Play';
+    btn.setAttribute('aria-pressed', player.playing ? 'true' : 'false');
+  }
+  var out = $('scenePoint');
+  if (out){ out.textContent = Math.round(player.p * 100) + '% · ' + (player.p >= 1 ? 'contact' : (player.p > 0 ? 'walking' : 'idle')); }
+}
+function playerStop(){
+  player.playing = false; player.hold = 0;
+  if (player.raf){ cancelAnimationFrame(player.raf); player.raf = 0; }
+  if (Scene3D.stopAnim){ Scene3D.stopAnim(); }
+  syncPlayback();
+}
+function playerSeek(p){
+  playerStop();
+  player.p = Math.max(0, Math.min(1, p));
+  playerDraw();
+}
+function playerTick(t){
+  player.raf = 0;
+  if (!player.playing){ return; }
+  var dt = Math.min(0.1, Math.max(0, (t - player.last) / 1000));
+  player.last = t;
+  if (player.p < 1){
+    player.p = Math.min(1, player.p + dt * 1000 / PLAY_WALK_MS);
+    playerDraw();
+    if (player.p >= 1){ player.hold = t; }
+    player.raf = requestAnimationFrame(playerTick);
+    return;
+  }
+  /* Hold at contact so the arc and the flash can decay in real time. */
+  if (!player.hold){ player.hold = t; }
+  playerDraw();
+  if (t - player.hold < PLAY_HOLD_MS){ player.raf = requestAnimationFrame(playerTick); return; }
+  playerStop();
+}
+function playerPlay(){
+  if (player.playing){ playerStop(); return; }
+  if (playReduce){
+    /* Reduced motion: a single static frame, no animation. */
+    playerStop();
+    player.p = (player.p >= 1 || player.p === 0) ? 0.68 : player.p;
+    playerDraw();
+    return;
+  }
+  if (player.p >= 1){ player.p = 0; }
+  playerStop();
+  player.playing = true; player.last = performance.now(); player.hold = 0;
+  syncPlayback();
+  player.raf = requestAnimationFrame(playerTick);
+}
+
+function animateScene(res){
+  player.res = res;
+  player.mods = state.concept.modules.slice();
+  player.p = 0; player.hold = 0;
+  playerStop();
+  if (playReduce){ player.p = 0.68; playerDraw(); return; }
+  playerPlay();
+}
+
+/* The Replay button lives inside the scene module and delegates here, so the
+   playback bar and Replay always share one playhead. */
+window.SceneReplay = function(){
+  if (!player.res){ player.res = state.mine || state.base; player.mods = state.concept.modules.slice(); }
+  playerStop();
+  player.p = 0;
+  playerPlay();
+};
 
 function showTab(name){
   var tabs = document.querySelectorAll('.tab');
@@ -5313,6 +5527,191 @@ function clearSavedRuns(){
   toast('Saved runs cleared.');
 }
 
+/* --- Concept Showdown ---------------------------------------------------
+   Six full ensembles (baseline + five concepts) from one configuration. The
+   ranking is computed from the ensemble outputs only; cost figures are shown
+   after the outcome columns and never take part in the comparison. */
+function showdownSummary(entry){
+  var res = entry.result;
+  var hz = {};
+  res.hazards.forEach(function(h){ hz[h.id] = h; });
+  var fails = 0;
+  res.hazards.forEach(function(h){ if (h.verdict !== 'PASS'){ fails++; } });
+  var vd = computeVerdict(res);
+  var eff = (entry.modules && entry.modules.length) ? L.combineConcept(entry.modules) : null;
+  return {
+    label: entry.label, kind: entry.kind, modules: entry.modules || [],
+    names: res.concept ? res.concept.names : [],
+    verdict: vd.level, verdictLabel: vd.label, fails: fails,
+    maxP: maxExceedProb(res.hazards),
+    ign: hz.ign ? hz.ign.margin : null,
+    p95dV: res.stats.absdV.p95, p50dV: res.stats.absdV.p50,
+    p95E: res.stats.energy.p95 * 1e3, p50E: res.stats.energy.p50 * 1e3,
+    p95I: res.stats.peakI.p95,
+    mass: eff ? eff.mass : 0, power: eff ? eff.power : 0,
+    workload: eff ? eff.workload : 0, failProb: eff ? eff.failProb : 0,
+    runs: res.runs, seed: res.seed, hash: res.hash, result: res
+  };
+}
+function showdownOrder(a, b){
+  var LV = {safe:0, marginal:1, unsafe:2};
+  var da = LV[a.verdict] === undefined ? 3 : LV[a.verdict];
+  var db = LV[b.verdict] === undefined ? 3 : LV[b.verdict];
+  if (da !== db){ return da - db; }
+  if (a.fails !== b.fails){ return a.fails - b.fails; }
+  if (a.maxP !== b.maxP){ return a.maxP - b.maxP; }
+  if (a.p95E !== b.p95E){ return a.p95E - b.p95E; }
+  if (a.p95dV !== b.p95dV){ return a.p95dV - b.p95dV; }
+  return a.p95I - b.p95I;
+}
+function renderShowdown(){
+  var host = $('sdTable');
+  if (!host){ return; }
+  var list = state.showdown;
+  if (!list || !list.length){
+    host.innerHTML = '<div class="tiny muted">No showdown has been run in this session. Press “Run showdown” to put the baseline and all five concepts on the same sample set.</div>';
+    return;
+  }
+  var base = list.filter(function(e){ return e.kind === 'baseline'; })[0];
+  var concepts = list.filter(function(e){ return e.kind !== 'baseline'; }).slice().sort(showdownOrder);
+  var rows = '<table><thead><tr><th>Rank</th><th>Concept</th><th>Verdict</th>' +
+    '<th>p95 touch</th><th>p95 energy</th><th>Ign. margin</th><th>Worst P(exceed)</th><th>p95 peak I</th>' +
+    '<th>Mass</th><th>Power</th><th>Workload</th></tr></thead><tbody>';
+  function cells(e, rank, cls){
+    var vcls = e.verdict === 'safe' ? 'sd-pass' : (e.verdict === 'unsafe' ? 'sd-fail' : 'warn');
+    var name = '<b>' + e.label + '</b>' + (e.names.length ? '<span class="tiny muted">' + e.names.join(' + ') + '</span>' : '');
+    return '<tr class="' + cls + '" data-hash="' + e.hash + '" data-seed="' + e.seed + '" data-runs="' + e.runs + '" title="parameter hash ' + e.hash + ' · seed ' + e.seed + ' · ' + e.runs + ' runs">' +
+      '<td class="sd-rank">' + rank + '</td>' +
+      '<td class="sd-name">' + name + '</td>' +
+      '<td class="' + vcls + '">' + e.verdictLabel + '<div class="tiny muted">' + (e.fails ? e.fails + ' hazard' + (e.fails === 1 ? '' : 's') + ' failed' : 'all hazards pass') + '</div></td>' +
+      '<td class="num">' + num(e.p95dV, 0) + ' <span class="tiny muted">V</span></td>' +
+      '<td class="num">' + num(e.p95E, 3) + ' <span class="tiny muted">mJ</span></td>' +
+      '<td class="num">' + (e.ign === null ? '—' : num(e.ign, 2) + '×') + '</td>' +
+      '<td class="num">' + (e.maxP * 100).toFixed(1) + '%</td>' +
+      '<td class="num">' + num(e.p95I, 3) + ' <span class="tiny muted">A</span></td>' +
+      '<td class="num">' + num(e.mass, 1) + ' <span class="tiny muted">kg</span></td>' +
+      '<td class="num">' + num(e.power, 0) + ' <span class="tiny muted">W</span></td>' +
+      '<td class="num">' + num(e.workload, 1) + ' <span class="tiny muted">/5</span></td></tr>';
+  }
+  if (base){ rows += cells(base, 'ref', 'base'); }
+  concepts.forEach(function(e, i){ rows += cells(e, String(i + 1), i === 0 ? 'first' : ''); });
+  rows += '</tbody></table>';
+  host.innerHTML = rows;
+}
+function drawShowdown(cv){
+  if (!cv){ return; }
+  cv.dataset.logicalH = ((cv.clientWidth || 900) < 620) ? '620' : '380';
+  var g = prep(cv), ctx = g.ctx, w = g.w, h = g.h;
+  var list = state.showdown;
+  if (!list || !list.length){
+    ctx.fillStyle = '#54677c'; ctx.font = '12px system-ui';
+    ctx.fillText('run the showdown to compare the five concepts side by side', 20, h / 2);
+    return;
+  }
+  var base = list.filter(function(e){ return e.kind === 'baseline'; })[0];
+  var concepts = list.filter(function(e){ return e.kind !== 'baseline'; }).slice().sort(showdownOrder);
+  var rows = (base ? [base] : []).concat(concepts);
+  var stacked = w < 620;
+  var panels = [
+    {title:'95th-percentile touch voltage (V) against the 100 V HBM limit', unit:'V', get:function(e){ return e.p95dV; }, threshold:L.REG.V_HBM.value, digits:0},
+    {title:'95th-percentile discharge energy (mJ) against the oxygen MIE', unit:'mJ', get:function(e){ return e.p95E; }, threshold:L.REG.E_ign_O2.value * 1e3, digits:3}
+  ];
+  var pw = stacked ? w - 24 : (w - 36) / 2;
+  var ph = stacked ? h / 2 - 18 : h - 18;
+  panels.forEach(function(pn, pi){
+    var x0 = 12 + (stacked ? 0 : pi * (pw + 12));
+    var y0 = 12 + (stacked ? pi * (ph + 12) : 0);
+    var labelW = Math.min(210, Math.max(120, pw * 0.42));
+    var valW = 74;
+    var barMax = Math.max(10, pw - labelW - valW - 12);
+    var scaleMax = 0;
+    rows.forEach(function(e){ var v = pn.get(e); if (isFinite(v) && v > scaleMax){ scaleMax = v; } });
+    if (pn.threshold > scaleMax){ scaleMax = pn.threshold; }
+    if (!(scaleMax > 0)){ scaleMax = 1; }
+    ctx.fillStyle = '#c9d6e4'; ctx.font = '10.5px ui-monospace,monospace';
+    ctx.fillText(pn.title, x0, y0 + 12);
+    var rh = Math.min(34, (ph - 34) / rows.length);
+    var top = y0 + 30;
+    rows.forEach(function(e, ri){
+      var y = top + ri * rh;
+      var v = pn.get(e);
+      var frac = isFinite(v) ? Math.max(0, v) / scaleMax : 0;
+      var isBase = e.kind === 'baseline';
+      var col;
+      if (isBase){ col = '#7d8fa4'; }
+      else {
+        var rank = concepts.indexOf(e);
+        col = rank === 0 ? '#5ee0a0' : (rank === 1 ? '#7ef0b0' : '#39d3ff');
+      }
+      ctx.fillStyle = '#8ea1b6'; ctx.font = '10px ui-monospace,monospace';
+      var lab = e.label.length > 26 ? e.label.slice(0, 25) + '…' : e.label;
+      ctx.fillText(lab, x0, y + rh / 2 + 3);
+      var bx = x0 + labelW;
+      ctx.fillStyle = isBase ? 'rgba(125,143,164,.35)' : col;
+      ctx.fillRect(bx, y + rh / 2 - 6, Math.max(1, frac * barMax), 12);
+      ctx.fillStyle = isBase ? '#8ea1b6' : '#e9eef7';
+      ctx.font = '9.5px ui-monospace,monospace';
+      ctx.fillText(num(v, pn.digits) + ' ' + pn.unit, bx + barMax + 6, y + rh / 2 + 3);
+      if (isBase){
+        ctx.strokeStyle = '#7d8fa4'; ctx.setLineDash([3,3]); ctx.beginPath();
+        ctx.moveTo(bx, y + 2); ctx.lineTo(bx + barMax, y + 2); ctx.stroke(); ctx.setLineDash([]);
+      }
+    });
+    /* threshold marker */
+    var ty = top + rows.length * rh + 7;
+    var tx = x0 + labelW + (pn.threshold / scaleMax) * barMax;
+    ctx.strokeStyle = '#ff8f9a'; ctx.beginPath(); ctx.moveTo(tx, top - 4); ctx.lineTo(tx, ty - 3); ctx.stroke();
+    ctx.fillStyle = '#ff8f9a'; ctx.font = '9.5px ui-monospace,monospace';
+    ctx.fillText('limit ' + num(pn.threshold, pn.digits) + ' ' + pn.unit, Math.min(tx + 4, w - 90), ty + 4);
+    ctx.fillStyle = '#5f7288'; ctx.font = '9px ui-monospace,monospace';
+    ctx.fillText(pi === 0 ? 'dashed row = baseline reference' : '', x0, y0 + ph - 2);
+  });
+}
+function startShowdown(){
+  if (state.running){ toast('A run is already in progress.'); return; }
+  var runs = parseInt($('sdRuns').value, 10) || 2000;
+  var seed = parseInt($('seed').value, 10);
+  if (isFinite(seed)){ state.seed = seed; }
+  state.running = true;
+  state.showdown = null; state.showdownMeta = null;
+  renderShowdown(); drawShowdown($('sdCanvas'));
+  $('sdRun').disabled = true;
+  $('sdStamp').textContent = 'running';
+  $('sdStatus').textContent = 'baseline (1 / 6)…';
+  setProgress(0);
+  var specs = [{label:'baseline', kind:'baseline', modules:[]}];
+  SHOWDOWN.forEach(function(s){ specs.push({label:s.label, kind:'concept', modules:s.modules.map(function(m){ return {id:m.id, vals:{}}; })}); });
+  var cfg = {scenario:state.scenario, runs:runs, seed:state.seed, overrides:state.overrides, dataset:state.dataset};
+  function done(list, usedRuns){
+    var n = usedRuns || runs;
+    state.running = false;
+    state.showdown = list.map(showdownSummary);
+    state.showdownMeta = {seed:state.seed, runs:n, scenario:state.scenario};
+    $('sdRun').disabled = false;
+    $('sdStamp').textContent = 'seed ' + state.seed + ' · ' + n.toLocaleString() + ' runs each';
+    $('sdStatus').textContent = 'Six ensembles on one sample set · ' + (n >= 10000 ? 'runs meet the specification' : 'below the 10 000-run specification — a quick look, not a headline result') + ' · scenario ' + state.scenario + '.';
+    setProgress(1);
+    renderShowdown();
+    drawShowdown($('sdCanvas'));
+    toast('Showdown complete: ' + n.toLocaleString() + ' runs per concept, same seed.');
+  }
+  if (!ensureWorker()){
+    var capped = Math.min(2000, runs);
+    $('sdStatus').textContent = 'Web Worker unavailable: running six ensembles on the main thread at ' + capped.toLocaleString() + ' runs each.';
+    var list = specs.map(function(sp){
+      var c = {scenario:cfg.scenario, runs:capped, seed:cfg.seed, overrides:cfg.overrides, dataset:cfg.dataset, traceRuns:0};
+      if (sp.modules.length){ c.concept = {modules:sp.modules, eff:L.combineConcept(sp.modules)}; }
+      return {label:sp.label, kind:sp.kind, modules:sp.modules, result:L.ENGINE.runEnsemble(c, null)};
+    });
+    done(list, capped);
+    return;
+  }
+  ask({type:'showdown', cfg:cfg, specs:specs}, function(type, list){
+    if (type !== 'showdownDone' || !list){ state.running = false; $('sdRun').disabled = false; $('sdStatus').textContent = 'Showdown failed; the worker returned no ensembles.'; return; }
+    done(list);
+  });
+}
+
 /* --- change 6: registry audit --- */
 /** Reviewer notes keyed by parameter key or “SRC:<id>”; local only. */
 function auditStore(){ return lsGet('audit', {}); }
@@ -5408,6 +5807,8 @@ function resizeCharts(){
     }
   }
   if (ccv && ccv.clientWidth > 0){ drawComparison(ccv); }
+  var scv = $('sdCanvas');
+  if (scv && scv.clientWidth > 0){ drawShowdown(scv); }
 }
 
 /* --- registry and sources --- */
@@ -5474,6 +5875,13 @@ drawComparison($('compareCanvas'));
 $('loadExample').addEventListener('click', loadExampleConcept);
 $('saveRun').addEventListener('click', saveCurrentRun);
 $('clearSaved').addEventListener('click', clearSavedRuns);
+$('sdRun').addEventListener('click', startShowdown);
+$('scenePlay').addEventListener('click', playerPlay);
+$('sceneBack').addEventListener('click', function(){ playerSeek(player.p - 0.05); });
+$('sceneFwd').addEventListener('click', function(){ playerSeek(player.p + 0.05); });
+$('sceneScrub').addEventListener('input', function(){ playerSeek(parseFloat(this.value) / 1000); });
+renderShowdown();
+drawShowdown($('sdCanvas'));
 window.addEventListener('resize', function(){
   clearTimeout(window.__lgsResize);
   window.__lgsResize = setTimeout(resizeCharts, 180);
