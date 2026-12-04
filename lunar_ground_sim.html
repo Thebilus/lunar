@@ -262,7 +262,34 @@ button.primary:hover{background:linear-gradient(180deg,#1c66dd,#0d47a8)}
 .tour-dots{font-family:var(--mono);font-size:11px;color:var(--dim)}
 footer{border-top:1px solid rgba(80,120,170,.2);margin-top:20px;padding:18px 16px 26px;line-height:1.6}
 footer .disclaimer{color:#c3d2e6;font-size:11.5px}
+/* --- hero scene (WebGL, Canvas2D fallback) ------------------------------- */
+.scene{position:relative;margin:10px 0 0;border-radius:10px;overflow:hidden;background:#000;border:1px solid #1b2a3b}
+#sceneCanvas,#sceneCanvas2D{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-action:none}
+#sceneCanvas2D{display:none}
+.scene-tags{position:absolute;top:8px;left:8px;display:flex;gap:6px;pointer-events:none;z-index:2}
+.scene-tag{font:10px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:3px;
+  background:rgba(2,5,10,.66);border:1px solid rgba(120,160,210,.35);color:#cfe0f7}
+.scene-tag.live{color:#7ef0b0;border-color:#1d4c36}
+.scene-cam{position:absolute;left:8px;bottom:8px;display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100% - 16px);z-index:2}
+.scene-cam .cam{appearance:none;font:10.5px/1.4 var(--mono);letter-spacing:.04em;padding:3px 7px;border-radius:5px;cursor:pointer;
+  background:rgba(6,12,20,.78);border:1px solid #2a4364;color:#a9bdd6}
+.scene-cam .cam:hover{color:#fff;border-color:#3d5f8a}
+.scene-cam .cam[aria-pressed="true"]{color:#031018;background:#39d3ff;border-color:#39d3ff;font-weight:600}
+.scene-cap{margin:6px 2px 0;font-size:10.5px;color:#8196ac;line-height:1.5}
+.scene-cap b{color:#a9bdd6;font-weight:600}
+.scene-flash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:1;
+  background:radial-gradient(circle at 62% 58%,rgba(225,242,255,.95),rgba(90,160,255,.35) 25%,transparent 62%);
+  mix-blend-mode:screen}
+@media(max-width:600px){
+  /* The camera buttons would cover a 320 px-wide scene, so on phones they sit
+     under it in normal flow instead of floating over the artwork. */
+  .scene-cam{position:static;padding:6px;background:rgba(4,8,14,.92);max-width:none}
+  .scene-cam .cam{flex:1 1 auto;text-align:center}
+  .scene-tags{top:6px;left:6px}
+}
+@media(prefers-reduced-motion:reduce){.scene-flash{display:none}}
 @media(max-width:768px){
+  .scene-cam .cam{padding:4px 6px;font-size:10px}
   .mc-clocks{margin-left:0;width:100%;gap:12px}
   .mc-clock .v{font-size:14px}
   .mc-status{margin-left:auto}
@@ -397,19 +424,7 @@ footer .disclaimer{color:#c3d2e6;font-size:11.5px}
   <!-- RIGHT COLUMN -->
   <div>
     <div class="tabpane" id="pane-run">
-      <section class="panel">
-        <div class="row between">
-          <h2 style="margin:0">Live approach schematic</h2>
-          <span class="pill" id="scenePhase">idle</span>
-        </div>
-        <canvas id="sceneCanvas" width="900" height="300" style="margin-top:10px"></canvas>
-        <div class="grid4" style="margin-top:10px">
-          <div class="stat"><div class="lbl">Suit potential at contact</div><div class="val" id="kpiV">—</div><div class="sub">median [p5, p95]</div></div>
-          <div class="stat"><div class="lbl">Peak discharge current</div><div class="val" id="kpiI">—</div><div class="sub">through contact resistance</div></div>
-          <div class="stat"><div class="lbl">Discharge energy</div><div class="val" id="kpiE">—</div><div class="sub">½ C<sub>eq</sub> ΔV²</div></div>
-          <div class="stat"><div class="lbl">Ignition margin</div><div class="val" id="kpiM">—</div><div class="sub">threshold / p95 exposure</div></div>
-        </div>
-      </section>
+
       <section class="panel">
         <h2>Charging time history (ensemble)</h2>
         <canvas id="traceCanvas" width="900" height="260"></canvas>
@@ -426,6 +441,35 @@ footer .disclaimer{color:#c3d2e6;font-size:11.5px}
     </div>
 
     <div class="tabpane" id="pane-results" hidden>
+      <section class="panel" id="sceneHome">
+        <div class="row between">
+          <h2 style="margin:0">Live approach schematic</h2>
+          <span class="pill" id="scenePhase">idle</span>
+        </div>
+        <figure class="scene" id="sceneFig">
+          <canvas id="sceneCanvas" width="900" height="300" role="img" aria-label="Original illustration: a suited astronaut charges while walking out of shadow toward a lander. Glow and arc are driven by the simulated suit potential and discharge energy."></canvas>
+          <div class="scene-flash" id="sceneFlash" aria-hidden="true"></div>
+          <div class="scene-tags">
+            <span class="scene-tag">Illustration</span>
+            <span class="scene-tag live" id="sceneLive">idle</span>
+          </div>
+          <div class="scene-cam" role="group" aria-label="Scene camera">
+            <button type="button" class="cam" data-cam="cinematic" aria-pressed="true">Cinematic</button>
+            <button type="button" class="cam" data-cam="wide" aria-pressed="false">Wide</button>
+            <button type="button" class="cam" data-cam="helmet" aria-pressed="false">Helmet</button>
+            <button type="button" class="cam" data-cam="orbit" aria-pressed="false">Orbit</button>
+            <button type="button" class="cam" id="sceneReplay">Replay</button>
+            <button type="button" class="cam" id="sceneSimple" aria-pressed="false">Simple view</button>
+          </div>
+        </figure>
+        <div class="scene-cap" id="sceneCap">Original procedural artwork — not NASA imagery. Terrain, astronaut and lander are illustrative; <b>sun elevation 1.0°</b> and <b>shadow length</b> follow the registry constant. Glow scales with log(1&nbsp;+&nbsp;V/50&nbsp;V); arc brightness and flash length scale with the simulated discharge energy.</div>
+        <div class="grid4" style="margin-top:10px">
+          <div class="stat"><div class="lbl">Suit potential at contact</div><div class="val" id="kpiV">—</div><div class="sub">median [p5, p95]</div></div>
+          <div class="stat"><div class="lbl">Peak discharge current</div><div class="val" id="kpiI">—</div><div class="sub">through contact resistance</div></div>
+          <div class="stat"><div class="lbl">Discharge energy</div><div class="val" id="kpiE">—</div><div class="sub">½ C<sub>eq</sub> ΔV²</div></div>
+          <div class="stat"><div class="lbl">Ignition margin</div><div class="val" id="kpiM">—</div><div class="sub">threshold / p95 exposure</div></div>
+        </div>
+      </section>
       <!-- Mission-control telemetry: the same numbers as the KPI row, in a
            monospace instrument strip fed by finishRun(). -->
       <section class="panel">
@@ -653,6 +697,7 @@ var SRC = {
   ESDA_PART5: {cite:'ESDA, "Fundamentals of Electrostatic Discharge, Part 5 - Device Sensitivity and Testing"', url:'https://www.esda.org/assets/Documents/Fundamentals-of-ESD-Part-5-Device-Sensitivity-and-Testing.pdf', verified:true, note:'Human-body ESD is perceived at roughly 2-3 kV for a 100 pF body, i.e. of order 0.2-0.45 mJ.'},
   ASTM_G63_G94: {cite:'ASTM G63 (Standard Guide for Evaluating Nonmetallic Materials for Oxygen Service) and ASTM G94 (Standard Guide for Evaluating Metals for Oxygen Service)', url:'https://www.astm.org/g0094-23.html', verified:false, note:'PAYWALLED (HTTP 403). No numeric value is taken. The minimum ignition energy is therefore an ASSUMPTION, red-flagged and swept over four decades.'},
   BUHLER2024: {cite:'Buhler, C.R. (2024) "Mitigating Electrostatics on the Moon", ESA 2024 / Electrostatics Society of America presentation', url:'https://ntrs.nasa.gov/api/citations/20240006930/downloads/Buhler%20presentation%20ESA%202024v2.pdf', verified:true, note:'Capacitance ~ 100 x D pF with D the object size in metres (Starship ~120 m -> ~20 nF). Used for the lander capacitance scaling.'},
+  NASA_MOON_FACTSHEET: {cite:'NASA (2024) "Moon Fact Sheet", NSSDCA planetary fact sheet', url:'https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html', verified:true, note:'Surface gravity 1.62 m/s^2, mean radius 1737.4 km. Used by the experience layer only, for ballistic dust arcs; it never enters the charge balance.'},
   PAIGE2010: {cite:'Paige, D.A. et al. (2010) "Diviner Lunar Radiometer observations of cold traps in the Moon south polar region", Science 330, 479', url:'https://www.science.org/doi/10.1126/science.1187726', verified:false, note:'PSR surface temperatures of order 40 K. Value not re-read for this build.'},
   FOWLER_NORDHEIM1928: {cite:'Fowler, R.H., Nordheim, L. (1928) "Electron emission in intense electric fields", Proc. R. Soc. A 119, 173', url:'https://royalsocietypublishing.org/doi/10.1098/rspa.1928.0091', verified:false, note:'Field-emission law. The constants A=1.541434e-6 A eV V^-2 and B=6.830890e9 V m^-1 eV^-3/2 are the standard tabulated forms; they are not re-derived here.'},
   LIEBERMAN2005: {cite:'Lieberman, M.A., Lichtenberg, A.J. (2005) Principles of Plasma Discharges and Materials Processing, 2nd ed., Wiley (Paschen law constants)', url:'https://www.wiley.com/en-us/Principles+of+Plasma+Discharges+and+Materials+Processing%2C+2nd+Edition-p-9780471720010', verified:false, note:'Textbook Paschen constants A=15 cm^-1 Torr^-1, B=365 V cm^-1 Torr^-1 for air. Used only in the gas-present branch; the lunar surface case passes pd=0.'}
@@ -677,6 +722,7 @@ def('eps0','Vacuum permittivity','F/m',8.8541878128e-12,8.8541878128e-12,8.85418
 def('kB','Boltzmann constant','J/K',1.380649e-23,1.380649e-23,1.380649e-23,'CODATA2018','MEASURED','constants','Exact by SI definition.');
 def('me','Electron mass','kg',9.1093837015e-31,9.1093837015e-31,9.1093837015e-31,'CODATA2018','MEASURED','constants','');
 def('mi','Proton mass (ion species)','kg',1.67262192369e-27,1.67262192369e-27,1.67262192369e-27,'CODATA2018','MEASURED','constants','Singly charged ions assumed; no mass-spectrometer data at the site.');
+def('g_moon','Lunar surface gravity','m/s^2',1.62,1.62,1.62,'NASA_MOON_FACTSHEET','MEASURED','constants','NASA Moon Fact Sheet value. Read by the experience layer only (ballistic dust arcs); no charging or discharge term uses it, so it cannot move a simulation result.');
 
 /* --- numerical method parameters (not physical) --- */
 def('dt_charge','Charging integration step','s',2.0,0.5,4.0,'METHOD','DERIVED','numeric','Chosen so the fastest resolved timescale (R_boot*C_body) is 10^4 steps; convergence is tested against a 10x smaller step.');
@@ -3350,7 +3396,830 @@ function drawHist(cv, a, b, threshold){
   if (b){ ctx.fillStyle = '#39d3ff'; ctx.fillText('■ baseline', pad.l + 8, pad.t + 10); ctx.fillStyle = '#7ef0b0'; ctx.fillText('■ concept', pad.l + 84, pad.t + 10); }
 }
 
+/* ============================================================================
+   SECTION 12 — HERO SCENE (WebGL 1, original procedural artwork)
+
+   This is part of the EXPERIENCE LAYER. It only reads a snapshot of the
+   finished ensemble (contact potential, discharge energy, the selected
+   modules); it has no write access to the sim core and cannot change a
+   result. Everything drawn here is illustration: terrain, astronaut, lander,
+   Earth and stars are procedural, never NASA imagery.
+
+   Documented mappings (monotonic, clamped):
+     glow      I = log10(1 + V/50) / log10(1 + 10000/50), V = |suit potential| in V
+     halo size 1.6 + 1.4*I metres
+     arc flash A = log10(1 + E_mJ) / log10(1 + 500), E = discharge energy in mJ
+     arc length / flash duration / flash opacity all increase with A, never
+     with anything else, so a harmless discharge renders as a harmless arc.
+   ========================================================================== */
+var Scene3D = (function(){
+  'use strict';
+  var cv = null, cv2d = null, gl = null, failed = false, ready = false, simple = false;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var mode = 'cinematic';
+  var W = 900, H = 300, cssW = 900;
+  var pr = {}, meshCache = {}, bufs = {};
+  var raf = 0, dust = [], lastT = 0;
+  var orbit = {yaw:0.55, pitch:0.22, drag:false, lx:0, ly:0};
+  var st = {p:0, v:0, e:0, mods:{}, contactAt:-1, flash:0};
+  var SUN = (function(){
+    var el = (window.LGS && window.LGS.REG.sun_elev ? window.LGS.REG.sun_elev.value : 1.0) * Math.PI / 180;
+    var az = 25 * Math.PI / 180;
+    return [Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)];
+  })();
+  var G_MOON = (window.LGS && window.LGS.REG.g_moon ? window.LGS.REG.g_moon.value : 1.62);
+  var LAND = {x:0, z:0, y:0};
+
+  /* ---------- tiny column-major matrix helpers ---------- */
+  function mat(){ return new Float32Array(16); }
+  function ident(){ var m = mat(); m[0] = m[5] = m[10] = m[15] = 1; return m; }
+  function mmul(a, b){
+    var o = mat();
+    var a00=a[0],a01=a[1],a02=a[2],a03=a[3],a10=a[4],a11=a[5],a12=a[6],a13=a[7],
+        a20=a[8],a21=a[9],a22=a[10],a23=a[11],a30=a[12],a31=a[13],a32=a[14],a33=a[15];
+    for (var c = 0; c < 4; c++){
+      var b0=b[c*4], b1=b[c*4+1], b2=b[c*4+2], b3=b[c*4+3];
+      o[c*4]   = b0*a00 + b1*a10 + b2*a20 + b3*a30;
+      o[c*4+1] = b0*a01 + b1*a11 + b2*a21 + b3*a31;
+      o[c*4+2] = b0*a02 + b1*a12 + b2*a22 + b3*a32;
+      o[c*4+3] = b0*a03 + b1*a13 + b2*a23 + b3*a33;
+    }
+    return o;
+  }
+  function persp(fovy, aspect, near, far){
+    var f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far), o = mat();
+    o[0] = f / aspect; o[5] = f; o[10] = (far + near) * nf; o[11] = -1; o[14] = 2 * far * near * nf;
+    return o;
+  }
+  function sub(a, b){ return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
+  function cross(a, b){ return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; }
+  function norm(v){ var l = Math.sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]) || 1; return [v[0]/l, v[1]/l, v[2]/l]; }
+  function lookAt(eye, ctr, up){
+    var z = norm(sub(eye, ctr)), x = norm(cross(up, z)), y = cross(z, x), o = ident();
+    o[0]=x[0]; o[1]=y[0]; o[2]=z[0];
+    o[4]=x[1]; o[5]=y[1]; o[6]=z[1];
+    o[8]=x[2]; o[9]=y[2]; o[10]=z[2];
+    o[12]=-(x[0]*eye[0]+x[1]*eye[1]+x[2]*eye[2]);
+    o[13]=-(y[0]*eye[0]+y[1]*eye[1]+y[2]*eye[2]);
+    o[14]=-(z[0]*eye[0]+z[1]*eye[1]+z[2]*eye[2]);
+    return o;
+  }
+  function T(x, y, z){ var m = ident(); m[12]=x; m[13]=y; m[14]=z; return m; }
+  function RX(a){ var m = ident(), c = Math.cos(a), s = Math.sin(a); m[5]=c; m[6]=s; m[9]=-s; m[10]=c; return m; }
+  function RY(a){ var m = ident(), c = Math.cos(a), s = Math.sin(a); m[0]=c; m[2]=-s; m[8]=s; m[10]=c; return m; }
+  function RZ(a){ var m = ident(), c = Math.cos(a), s = Math.sin(a); m[0]=c; m[1]=s; m[4]=-s; m[5]=c; return m; }
+  function clamp(x, a, b){ return x < a ? a : (x > b ? b : x); }
+
+  /* ---------- terrain: identical formula in JS and GLSL ---------- */
+  function craterF(x, z, cx, cz, r, depth, rim){
+    var dx = x - cx, dz = z - cz, d = Math.sqrt(dx*dx + dz*dz) / r;
+    var q = (d - 1) * 2.6;
+    return -depth * Math.exp(-d*d*1.6) + rim * Math.exp(-q*q);
+  }
+  function terrainH(x, z){
+    var h = 0.55*Math.sin(x*0.075+0.6)*Math.cos(z*0.058-0.3)
+          + 0.35*Math.sin((x*0.9+z*0.6)*0.11+2.1)
+          + 0.12*Math.sin(x*0.33-1.1)*Math.sin(z*0.29+0.8);
+    h += craterF(x, z, 18, 8, 9, 1.1, 0.55);
+    h += craterF(x, z, -22, 24, 14, 1.6, 0.8);
+    h += craterF(x, z, 6, 44, 6, 0.7, 0.35);
+    h += craterF(x, z, -10, -18, 5, 0.5, 0.3);
+    return h;
+  }
+
+  var SURFACE_GLSL = [
+    'float hashT(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }',
+    'float craterF(vec2 p, vec2 c, float r, float depth, float rim){',
+    '  float d = length(p-c)/r;',
+    '  float q = (d-1.0)*2.6;',
+    '  return -depth*exp(-d*d*1.6) + rim*exp(-q*q);',
+    '}',
+    'float terrainH(vec2 p){',
+    '  float h = 0.55*sin(p.x*0.075+0.6)*cos(p.y*0.058-0.3)',
+    '          + 0.35*sin((p.x*0.9+p.y*0.6)*0.11+2.1)',
+    '          + 0.12*sin(p.x*0.33-1.1)*sin(p.y*0.29+0.8);',
+    '  h += craterF(p, vec2(18.0,8.0), 9.0, 1.1, 0.55);',
+    '  h += craterF(p, vec2(-22.0,24.0), 14.0, 1.6, 0.8);',
+    '  h += craterF(p, vec2(6.0,44.0), 6.0, 0.7, 0.35);',
+    '  h += craterF(p, vec2(-10.0,-18.0), 5.0, 0.5, 0.3);',
+    '  return h;',
+    '}',
+    'float shadowAt(vec3 p, vec3 L){',
+    '  float t = 0.35;',
+    '  for (int i = 0; i < 20; i++){',
+    '    vec3 q = p + L*t;',
+    '    if (q.y < terrainH(q.xz)) return 0.0;',
+    '    t *= 1.22;',
+    '    if (t > 150.0) break;',
+    '  }',
+    '  return 1.0;',
+    '}'
+  ].join('\n');
+
+  var VS_OBJ = [
+    'attribute vec3 aPos; attribute vec3 aNrm; attribute vec3 aCol;',
+    'uniform mat4 uVP; uniform mat4 uModel;',
+    'varying vec3 vW; varying vec3 vN; varying vec3 vC;',
+    'void main(){',
+    '  vec4 w = uModel * vec4(aPos,1.0);',
+    '  vW = w.xyz; vN = mat3(uModel) * aNrm; vC = aCol;',
+    '  gl_Position = uVP * w;',
+    '}'
+  ].join('\n');
+  var FS_OBJ = [
+    'precision mediump float;',
+    SURFACE_GLSL,
+    'uniform vec3 uSun; uniform vec3 uEye; uniform vec3 uTint; uniform float uEmis; uniform float uAmb;',
+    'varying vec3 vW; varying vec3 vN; varying vec3 vC;',
+    'void main(){',
+    '  vec3 n = normalize(vN);',
+    '  float sh = shadowAt(vW + n*0.03, uSun);',
+    '  float ndl = max(dot(n, uSun), 0.0);',
+    '  float E = 1.0/max(uSun.y, 0.02);',
+    '  vec3 base = vC * uTint;',
+    '  vec3 lit = base * (ndl * sh * E * 0.35 + uAmb) + base * uEmis;',
+    '  float rim = pow(1.0 - max(dot(n, normalize(uEye - vW)), 0.0), 3.0);',
+    '  lit += base * rim * 0.18;',
+    /* Grazing-light exposure then a Reinhard curve: the 1 degree sun means a
+       horizontal surface receives ~1.7 % of the solar constant, so a scene
+       exposed for the ground would clip every sun-facing slope to white. */
+    '  vec3 col = lit / (lit + vec3(1.0));',
+    '  col = pow(col, vec3(0.62));',
+    '  gl_FragColor = vec4(col, 1.0);',
+    '}'
+  ].join('\n');
+
+  var VS_SKY = [
+    'attribute vec2 aP; varying vec2 vUv;',
+    'void main(){ vUv = aP * 0.5 + 0.5; gl_Position = vec4(aP, 0.999, 1.0); }'
+  ].join('\n');
+  var FS_SKY = [
+    'precision highp float;',
+    'varying vec2 vUv;',
+    'uniform vec3 uRight; uniform vec3 uUp; uniform vec3 uFwd; uniform vec3 uSun;',
+    'uniform float uTan; uniform float uAspect; uniform float uTime;',
+    'float hash21(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }',
+    'void main(){',
+    '  vec2 q = vUv*2.0 - 1.0; q.x *= uAspect;',
+    '  vec3 dir = normalize(uFwd + uRight*q.x*uTan + uUp*q.y*uTan);',
+    '  vec3 col = vec3(0.004,0.006,0.013);',
+    '  float band = exp(-pow((dir.y - 0.05*sin(dir.x*3.0))*5.0, 2.0));',
+    '  col += vec3(0.030,0.036,0.052)*band*(0.65 + 0.35*sin(dir.x*9.0 + dir.z*7.0));',
+    '  vec3 d = dir*760.0; vec3 id = floor(d);',
+    '  float h = hash21(id.xy + id.z*31.7);',
+    '  float star = step(0.9986, h) * (0.45 + 0.55*fract(h*97.0));',
+    '  float tw = 0.72 + 0.28*sin(uTime*1.7 + h*60.0);',
+    '  col += vec3(0.86,0.91,1.0) * star * tw;',
+    '  vec3 ed = normalize(vec3(0.58, 0.10, -0.80));',
+    '  float er = 0.024;',
+    '  float dd = length(dir - ed);',
+    '  if (dd < er){',
+    '    float rr = dd/er;',
+    '    float lat = asin(clamp(dir.y,-1.0,1.0));',
+    '    float cloud = 0.5 + 0.5*sin(lat*22.0 + dir.x*40.0)*sin(dir.z*33.0 - lat*11.0);',
+    '    vec3 base = mix(vec3(0.05,0.20,0.48), vec3(0.12,0.40,0.72), smoothstep(0.15,1.0,cloud));',
+    '    float land = smoothstep(0.55,0.85, 0.5 + 0.5*sin(dir.x*120.0)*cos(dir.z*140.0 + 1.7));',
+    '    base = mix(base, vec3(0.25,0.34,0.24), land*0.55);',
+    '    col = mix(col, base*smoothstep(1.0,0.72,rr), 1.0);',
+    '  } else if (dd < er*1.55){',
+    '    col += vec3(0.25,0.45,0.9) * 0.30 * smoothstep(er*1.55, er, dd);',
+    '  }',
+    '  float sd = length(dir - normalize(uSun));',
+    '  col += vec3(1.0,0.95,0.84) * (smoothstep(0.011,0.004,sd)*1.6 + 0.0022/(sd*sd + 0.00003));',
+    '  gl_FragColor = vec4(col, 1.0);',
+    '}'
+  ].join('\n');
+
+  var VS_LINE = [
+    'attribute vec3 aPos; attribute vec3 aCol; attribute float aA;',
+    'uniform mat4 uVP; varying vec3 vC; varying float vA;',
+    'void main(){ vC = aCol; vA = aA; gl_Position = uVP * vec4(aPos,1.0); }'
+  ].join('\n');
+  var FS_LINE = [
+    'precision mediump float; varying vec3 vC; varying float vA;',
+    'void main(){ gl_FragColor = vec4(vC, vA); }'
+  ].join('\n');
+
+  var VS_PT = [
+    'attribute vec3 aPos; attribute float aSize; attribute float aA;',
+    'uniform mat4 uVP; uniform float uScale; varying float vA;',
+    'void main(){ gl_Position = uVP*vec4(aPos,1.0); gl_PointSize = aSize*uScale; vA = aA; }'
+  ].join('\n');
+  var FS_PT = [
+    'precision mediump float; varying float vA;',
+    'void main(){ float d = length(gl_PointCoord - vec2(0.5)); if (d > 0.5) discard;',
+    '  gl_FragColor = vec4(0.80,0.80,0.76, vA*(1.0 - 2.0*d)); }'
+  ].join('\n');
+
+  var VS_GLOW = [
+    'attribute vec2 aP; uniform mat4 uVP; uniform vec3 uC; uniform float uS;',
+    'varying vec2 vP;',
+    'void main(){ vP = aP; vec4 c = uVP*vec4(uC,1.0); c.xy += aP*uS; gl_Position = c; }'
+  ].join('\n');
+  var FS_GLOW = [
+    'precision mediump float; varying vec2 vP; uniform vec3 uCol; uniform float uI;',
+    'void main(){ float r = length(vP); float a = exp(-r*r*5.0)*(1.0 - smoothstep(0.7,1.0,r));',
+    '  gl_FragColor = vec4(uCol, a*uI); }'
+  ].join('\n');
+
+  /* ---------- GL helpers ---------- */
+  function shader(type, src){
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)){ failed = true; throw new Error('shader: ' + gl.getShaderInfoLog(s)); }
+    return s;
+  }
+  function makeProg(vs, fs){
+    var p = gl.createProgram();
+    gl.attachShader(p, shader(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)){ failed = true; throw new Error('link: ' + gl.getProgramInfoLog(p)); }
+    return {p:p, u:{}, a:{}};
+  }
+  function U(p, name){ if (!(name in p.u)){ p.u[name] = gl.getUniformLocation(p.p, name); } return p.u[name]; }
+  function A(p, name){ if (!(name in p.a)){ p.a[name] = gl.getAttribLocation(p.p, name); } return p.a[name]; }
+
+  function mesh(pos, nrm, col, idx){
+    var m = {pos: gl.createBuffer(), nrm: null, col: null, idx: null, count: idx ? idx.length : pos.length / 3};
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.pos); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pos), gl.STATIC_DRAW);
+    if (nrm){ m.nrm = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.nrm); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(nrm), gl.STATIC_DRAW); }
+    if (col){ m.col = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.col); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(col), gl.STATIC_DRAW); }
+    if (idx){ m.idx = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.idx); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW); }
+    return m;
+  }
+  function bindMesh(p, m, withCol){
+    var a = A(p, 'aPos'); if (a >= 0){ gl.bindBuffer(gl.ARRAY_BUFFER, m.pos); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 0, 0); }
+    var n = A(p, 'aNrm'); if (n >= 0 && m.nrm){ gl.bindBuffer(gl.ARRAY_BUFFER, m.nrm); gl.enableVertexAttribArray(n); gl.vertexAttribPointer(n, 3, gl.FLOAT, false, 0, 0); }
+    var c = A(p, 'aCol'); if (c >= 0){ gl.bindBuffer(gl.ARRAY_BUFFER, withCol ? m.col : (m.col || whiteBuf)); gl.enableVertexAttribArray(c); gl.vertexAttribPointer(c, 3, gl.FLOAT, false, 0, 0); }
+    if (m.idx){ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.idx); }
+  }
+
+  function box(w, h, d, anchorTop){
+    var y0 = anchorTop ? -h : -h/2, y1 = anchorTop ? 0 : h/2;
+    var x0 = -w/2, x1 = w/2, z0 = -d/2, z1 = d/2;
+    var P = [], N = [], C = [], I = [];
+    function face(quad, n){
+      var b = P.length / 3;
+      for (var i = 0; i < 4; i++){ P.push(quad[i][0], quad[i][1], quad[i][2]); N.push(n[0], n[1], n[2]); C.push(1, 1, 1); }
+      I.push(b, b+1, b+2, b, b+2, b+3);
+    }
+    face([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]], [0,0,1]);
+    face([[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0]], [0,0,-1]);
+    face([[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]], [1,0,0]);
+    face([[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]], [-1,0,0]);
+    face([[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0]], [0,1,0]);
+    face([[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]], [0,-1,0]);
+    return mesh(P, N, C, I);
+  }
+  function sphere(r, lat, lon){
+    var P = [], N = [], C = [], I = [];
+    for (var i = 0; i <= lat; i++){
+      var th = Math.PI * i / lat;
+      for (var j = 0; j <= lon; j++){
+        var ph = 2 * Math.PI * j / lon;
+        var x = Math.sin(th) * Math.cos(ph), y = Math.cos(th), z = Math.sin(th) * Math.sin(ph);
+        P.push(x*r, y*r, z*r); N.push(x, y, z); C.push(1, 1, 1);
+      }
+    }
+    for (i = 0; i < lat; i++) for (j = 0; j < lon; j++){
+      var a = i*(lon+1)+j, b = a+lon+1;
+      I.push(a, b, a+1, a+1, b, b+1);
+    }
+    return mesh(P, N, C, I);
+  }
+  function getMesh(key, build){ if (!meshCache[key]){ meshCache[key] = build(); } return meshCache[key]; }
+  function dyn(name, size, type){
+    if (!bufs[name]){ bufs[name] = {b: gl.createBuffer(), n: 0, size: size, kind: type || gl.LINES}; }
+    return bufs[name];
+  }
+  var whiteBuf = null;
+
+  /* ---------- geometry that changes with the scene ---------- */
+  function terrainMesh(){
+    var N = 100, span = 170, cz = 18;
+    var P = [], Nm = [], C = [], I = [], i, j;
+    for (j = 0; j <= N; j++){
+      for (i = 0; i <= N; i++){
+        var x = -span/2 + span * i / N, z = cz - span/2 + span * j / N;
+        var y = terrainH(x, z);
+        var e = 0.7;
+        var nx = -(terrainH(x+e, z) - terrainH(x-e, z)) / (2*e);
+        var nz = -(terrainH(x, z+e) - terrainH(x, z-e)) / (2*e);
+        var l = Math.sqrt(nx*nx + 1 + nz*nz);
+        P.push(x, y, z); Nm.push(nx/l, 1/l, nz/l);
+        var g = 0.60 + 0.05*Math.sin(i*12.9898 + j*78.233);
+        C.push(g, g*0.995, g*0.965);
+      }
+    }
+    for (j = 0; j < N; j++) for (i = 0; i < N; i++){
+      var a = j*(N+1)+i, b = a+N+1;
+      I.push(a, b, a+1, a+1, b, b+1);
+    }
+    return mesh(P, Nm, C, I);
+  }
+
+  function ensure(){
+    if (ready) return !failed;
+    cv = document.getElementById('sceneCanvas');
+    if (!cv) return false;
+    try {
+      gl = cv.getContext('webgl', {antialias:true, alpha:false, depth:true, powerPreference:'high-performance'}) ||
+           cv.getContext('experimental-webgl', {antialias:true, alpha:false});
+    } catch (e){ gl = null; }
+    if (!gl){ failed = true; return false; }
+    try {
+      pr.obj = makeProg(VS_OBJ, FS_OBJ);
+      pr.terrain = makeProg(VS_OBJ, FS_OBJ);
+      pr.sky = makeProg(VS_SKY, FS_SKY);
+      pr.line = makeProg(VS_LINE, FS_LINE);
+      pr.pt = makeProg(VS_PT, FS_PT);
+      pr.glow = makeProg(VS_GLOW, FS_GLOW);
+    } catch (e){ failed = true; return false; }
+    whiteBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, whiteBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([1,1,1]), gl.STATIC_DRAW);
+    meshCache.terrain = terrainMesh();
+    LAND.y = terrainH(LAND.x, LAND.z);
+    resize();
+    wireUI();
+    ready = true;
+    return true;
+  }
+
+  function resize(){
+    if (!cv) return;
+    cssW = cv.clientWidth || cssW;
+    var cssH = Math.round(cssW / 3);
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var scale = cssW < 560 ? 1.0 : 1.25;
+    W = Math.max(320, Math.min(1280, Math.round(cssW * Math.min(dpr, scale))));
+    H = Math.max(110, Math.round(W / 3));
+    cv.width = W; cv.height = H;
+    if (gl){ gl.viewport(0, 0, W, H); }
+  }
+
+  /* ---------- camera ---------- */
+  function astro(){
+    var p = st.p;
+    var x = -7.4 + 6.0 * p, z = 24.0 - 22.3 * p;
+    var gy = terrainH(x, z);
+    return {x:x, y:gy, z:z, theta: Math.atan2(-x, 1.4 - z)};
+  }
+  function contacts(){ return [LAND.x + 0.05, LAND.y + 1.16, LAND.z + 1.30]; }
+  function camera(a){
+    var head = [a.x, a.y + 1.45, a.z];
+    var hp = [LAND.x + 0.1, LAND.y + 1.2, LAND.z + 1.4];
+    if (mode === 'wide'){
+      return {eye:[a.x + 17, a.y + 11, a.z + 26], target:[(a.x + LAND.x)/2, a.y + 1.2, (a.z + LAND.z)/2], fov: 48};
+    }
+    if (mode === 'helmet'){
+      var f = norm([hp[0]-head[0], hp[1]-head[1], hp[2]-head[2]]);
+      return {eye:[head[0] + f[0]*0.22, head[1] + 0.02, head[2] + f[2]*0.22], target:hp, fov: 76};
+    }
+    if (mode === 'orbit'){
+      var r = 7.5, y = orbit.pitch, x = orbit.yaw;
+      return {eye:[a.x + r*Math.cos(y)*Math.sin(x), a.y + 1.0 + r*Math.sin(y), a.z + r*Math.cos(y)*Math.cos(x)],
+              target:[a.x, a.y + 0.95, a.z], fov: 52};
+    }
+    var sway = Math.sin(st.p * Math.PI) * 1.2;
+    var t = [a.x*0.35 + hp[0]*0.65, a.y + 1.0, a.z*0.35 + hp[2]*0.65];
+    return {eye:[a.x + 4.6 + sway, a.y + 2.5, a.z + 7.0 - sway*0.6], target:t, fov: 54};
+  }
+
+  /* ---------- drawing ---------- */
+  function bindQuad(p){
+    var a = A(p, 'aP');
+    if (!bufs.quad){
+      bufs.quad = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufs.quad);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    } else { gl.bindBuffer(gl.ARRAY_BUFFER, bufs.quad); }
+    gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  }
+  function drawSky(cam){
+    gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.BLEND);
+    var p = pr.sky; gl.useProgram(p.p);
+    var fwd = norm(sub(cam.target, cam.eye)), right = norm(cross(fwd, [0,1,0])), up = cross(right, fwd);
+    gl.uniform3fv(U(p,'uFwd'), fwd); gl.uniform3fv(U(p,'uRight'), right); gl.uniform3fv(U(p,'uUp'), up);
+    gl.uniform3fv(U(p,'uSun'), SUN);
+    gl.uniform1f(U(p,'uTan'), Math.tan(cam.fov * Math.PI / 360));
+    gl.uniform1f(U(p,'uAspect'), W / H);
+    gl.uniform1f(U(p,'uTime'), (performance.now() - t0) / 1000);
+    bindQuad(p); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
+  }
+  function drawTerrain(VP, eye){
+    var p = pr.terrain; gl.useProgram(p.p);
+    gl.uniformMatrix4fv(U(p,'uVP'), false, VP);
+    gl.uniformMatrix4fv(U(p,'uModel'), false, ident());
+    gl.uniform3fv(U(p,'uSun'), SUN); gl.uniform3fv(U(p,'uEye'), eye);
+    gl.uniform3fv(U(p,'uTint'), [1,1,1]); gl.uniform1f(U(p,'uEmis'), 0); gl.uniform1f(U(p,'uAmb'), 0.05);
+    bindMesh(p, meshCache.terrain, true);
+    gl.drawElements(gl.TRIANGLES, meshCache.terrain.count, gl.UNSIGNED_SHORT, 0);
+  }
+  function part(p, m, col, M, emis){
+    gl.uniformMatrix4fv(U(p,'uModel'), false, M);
+    gl.uniform3fv(U(p,'uTint'), col);
+    gl.uniform1f(U(p,'uEmis'), emis || 0);
+    bindMesh(p, m, false);
+    gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+  }
+  function local(a, lx, ly, lz){
+    var c = Math.cos(a.theta), s = Math.sin(a.theta);
+    return [a.x + lx*c + lz*s, a.y + ly, a.z - lx*s + lz*c];
+  }
+  function drawLander(VP, eye){
+    var p = pr.obj; gl.useProgram(p.p);
+    gl.uniformMatrix4fv(U(p,'uVP'), false, VP);
+    gl.uniform3fv(U(p,'uSun'), SUN); gl.uniform3fv(U(p,'uEye'), eye); gl.uniform1f(U(p,'uAmb'), 0.05);
+    var B = LAND.y;
+    var body = getMesh('lb', function(){ return box(1.7, 1.35, 1.7, false); });
+    var foil = getMesh('lf', function(){ return box(1.76, 0.55, 1.76, false); });
+    var leg = getMesh('ll', function(){ return box(0.09, 1.3, 0.09, true); });
+    var rail = getMesh('lr', function(){ return box(0.07, 0.07, 1.0, false); });
+    var dish = getMesh('ld', function(){ return sphere(0.42, 8, 10); });
+    var hull = [0.62, 0.63, 0.66], gold = [0.58, 0.46, 0.20], dark = [0.20, 0.23, 0.27];
+    part(p, body, hull, T(LAND.x, B + 1.55, LAND.z), 0);
+    part(p, foil, gold, T(LAND.x, B + 0.98, LAND.z), 0);
+    for (var i = 0; i < 4; i++){
+      var sx = i < 2 ? -1 : 1, sz = (i % 2) ? -1 : 1;
+      var M = mmul(T(LAND.x + sx*0.78, B + 0.95, LAND.z + sz*0.78), mmul(RZ(sx*0.28), RX(-sz*0.28)));
+      part(p, leg, dark, M, 0);
+    }
+    part(p, rail, [0.55,0.62,0.7], T(LAND.x, B + 1.16, LAND.z + 1.30), 0);
+    part(p, dish, dark, T(LAND.x + 0.5, B + 2.32, LAND.z - 0.2), 0);
+    var lamp = getMesh('lamp', function(){ return box(0.18, 0.10, 0.10, false); });
+    part(p, lamp, [0.55,1.0,0.65], T(LAND.x - 0.6, B + 1.9, LAND.z + 1.12), 1.3);
+  }
+  /* A handful of boulders, deterministic and small, to break the smooth ramp.
+     Original geometry, illustration only — they have no physical role. */
+  function drawRocks(VP, eye){
+    var p = pr.obj; gl.useProgram(p.p);
+    gl.uniformMatrix4fv(U(p,'uVP'), false, VP);
+    gl.uniform3fv(U(p,'uSun'), SUN); gl.uniform3fv(U(p,'uEye'), eye); gl.uniform1f(U(p,'uAmb'), 0.05);
+    var rock = getMesh('rk', function(){ return sphere(1, 6, 8); });
+    var P = [[-13,9,0.7],[-9,20,0.5],[7,14,0.6],[-19,32,0.9],[12,30,0.4],[3,7,0.35],[-4,13,0.3],[16,44,0.8],[-24,10,0.55],[9,22,0.4]];
+    for (var i = 0; i < P.length; i++){
+      var x = P[i][0], z = P[i][1], sc = P[i][2];
+      var M = mmul(T(x, terrainH(x, z) + sc*0.55, z), mmul(RY(i*1.7), RZ(0.25)));
+      M = mmul(M, (function(s){ var m = ident(); m[0]=s; m[5]=s*0.8; m[10]=s*1.15; return m; })(sc));
+      part(p, rock, [0.11,0.11,0.107], M, 0);
+    }
+  }
+  function drawAstronaut(VP, eye, a){
+    var p = pr.obj; gl.useProgram(p.p);
+    gl.uniformMatrix4fv(U(p,'uVP'), false, VP);
+    gl.uniform3fv(U(p,'uSun'), SUN); gl.uniform3fv(U(p,'uEye'), eye); gl.uniform1f(U(p,'uAmb'), 0.05);
+    var torso = getMesh('at', function(){ return box(0.46, 0.58, 0.30, false); });
+    var pack = getMesh('ap', function(){ return box(0.42, 0.52, 0.22, false); });
+    var helmet = getMesh('ah', function(){ return sphere(0.17, 10, 12); });
+    var limb = getMesh('al', function(){ return box(0.115, 0.34, 0.13, true); });
+    var boot = getMesh('ab', function(){ return box(0.14, 0.11, 0.26, false); });
+    var white = [0.80, 0.81, 0.83];
+    var ph = st.p * 46, sw = Math.sin(ph);
+    var bob = Math.abs(Math.cos(ph)) * 0.025;
+    var theta = a.theta;
+    var hipM_L = mmul(T.apply(null, local(a, -0.12, 0.86 + bob, 0)), mmul(RY(theta), RX(sw * 0.55)));
+    var hipM_R = mmul(T.apply(null, local(a,  0.12, 0.86 + bob, 0)), mmul(RY(theta), RX(-sw * 0.55)));
+    var kneeL = mmul(hipM_L, mmul(T(0, -0.34, 0), RX(-Math.max(0, -sw) * 0.7)));
+    var kneeR = mmul(hipM_R, mmul(T(0, -0.34, 0), RX(-Math.max(0,  sw) * 0.7)));
+    var kneeLen = 0.32;
+    part(p, limb, white, hipM_L, 0); part(p, limb, white, hipM_R, 0);
+    part(p, limb, white, kneeL, 0); part(p, limb, white, kneeR, 0);
+    part(p, boot, [0.55,0.55,0.58], mmul(kneeL, T(0, -kneeLen, 0.03)), 0);
+    part(p, boot, [0.55,0.55,0.58], mmul(kneeR, T(0, -kneeLen, 0.03)), 0);
+    part(p, torso, white, mmul(T.apply(null, local(a, 0, 1.12 + bob, 0)), RY(theta)), 0);
+    part(p, pack, [0.62,0.63,0.66], mmul(T.apply(null, local(a, 0, 1.16 + bob, -0.24)), RY(theta)), 0);
+    part(p, helmet, white, mmul(T.apply(null, local(a, 0, 1.56 + bob, 0.02)), RY(theta)), 0);
+    var visor = getMesh('av', function(){ return sphere(0.135, 8, 10); });
+    part(p, visor, [1.0, 0.78, 0.35], mmul(T.apply(null, local(a, 0, 1.56 + bob, 0.10)), RY(theta)), 0.55);
+    var armL = mmul(T.apply(null, local(a, -0.27, 1.34 + bob, 0)), mmul(RY(theta), mmul(RX(-sw * 0.35), RZ(0.12))));
+    var armR = mmul(T.apply(null, local(a,  0.27, 1.34 + bob, 0)), mmul(RY(theta), mmul(RX( sw * 0.35), RZ(-0.12))));
+    part(p, limb, white, armL, 0); part(p, limb, white, armR, 0);
+    part(p, limb, white, mmul(armL, T(0, -0.32, 0)), 0);
+    part(p, limb, white, mmul(armR, T(0, -0.32, 0)), 0);
+    /* suit glow: monotonic in |V| */
+    var g = Math.abs(st.v);
+    var I = g <= 0 ? 0 : Math.min(1, Math.log10(1 + g/50) / Math.log10(1 + 10000/50));
+    glow([a.x, a.y + 1.12, a.z], 1.6 + 1.4*I, [0.42, 0.78, 1.0], 0.55*I);
+    glow([a.x, a.y + 1.12, a.z], 3.6 + 3.0*I, [0.20, 0.40, 0.9], 0.10*I);
+    st.glow = I;
+  }
+  function glow(c, size, col, inten){
+    if (inten <= 0.003) return;
+    gl.useProgram(pr.glow.p);
+    gl.uniformMatrix4fv(U(pr.glow,'uVP'), false, st.VP);
+    gl.uniform3fv(U(pr.glow,'uC'), c);
+    gl.uniform1f(U(pr.glow,'uS'), size);
+    gl.uniform3fv(U(pr.glow,'uCol'), col);
+    gl.uniform1f(U(pr.glow,'uI'), inten);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    gl.depthMask(false);
+    bindQuad(pr.glow);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.depthMask(true); gl.disable(gl.BLEND);
+  }
+
+  /* A fixed-capacity dynamic line buffer used for field lines and the arc. */
+  function pushLine(b, verts){
+    gl.bindBuffer(gl.ARRAY_BUFFER, b.b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.DYNAMIC_DRAW);
+    b.n = verts.length / 7;
+  }
+  function drawLines(VP, groups){
+    gl.useProgram(pr.line.p);
+    gl.uniformMatrix4fv(U(pr.line,'uVP'), false, VP);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.depthMask(false);
+    var b = dyn('lines');
+    for (var i = 0; i < groups.length; i++){
+      var verts = groups[i];
+      if (!verts.length) continue;
+      pushLine(b, verts);
+      var A0 = A(pr.line,'aPos'), A1 = A(pr.line,'aCol'), A2 = A(pr.line,'aA');
+      gl.bindBuffer(gl.ARRAY_BUFFER, b.b);
+      gl.enableVertexAttribArray(A0); gl.vertexAttribPointer(A0, 3, gl.FLOAT, false, 28, 0);
+      gl.enableVertexAttribArray(A1); gl.vertexAttribPointer(A1, 3, gl.FLOAT, false, 28, 12);
+      gl.enableVertexAttribArray(A2); gl.vertexAttribPointer(A2, 1, gl.FLOAT, false, 28, 24);
+      gl.drawArrays(gl.LINES, 0, b.n);
+    }
+    gl.depthMask(true); gl.disable(gl.BLEND);
+  }
+  function fieldLines(a){
+    var groups = [];
+    var I = st.glow || 0;
+    var verts = [];
+    var n = 14, R = 0.55 + 0.5*I;
+    for (var i = 0; i < n; i++){
+      var t = (i / n) * Math.PI * 2;
+      var y0 = a.y + 1.1 + Math.sin(i * 2.1) * 0.55;
+      var dx = Math.cos(t), dz = Math.sin(t);
+      verts.push(a.x + dx*0.34, y0, a.z + dz*0.34, 0.35, 0.72, 1.0, 0.16*I);
+      verts.push(a.x + dx*R, y0 + 0.10, a.z + dz*R, 0.20, 0.45, 0.95, 0.0);
+    }
+    groups.push(verts);
+    /* concept signatures */
+    if (st.mods.uv){
+      var uv = [];
+      var pts = [[-0.27,1.02], [0.27,1.02], [-0.12,0.06], [0.12,0.06]];
+      for (var k = 0; k < pts.length; k++){
+        var w0 = local(a, pts[k][0], pts[k][1], 0.1);
+        for (var j = 0; j < 8; j++){
+          var t0 = j/8*Math.PI*2, t1 = (j+1)/8*Math.PI*2;
+          uv.push(w0[0]+Math.cos(t0)*0.10, w0[1]+Math.sin(t0)*0.10, w0[2]+Math.sin(t0)*0.06, 0.75, 0.88, 1.0, 0.55);
+          uv.push(w0[0]+Math.cos(t1)*0.10, w0[1]+Math.sin(t1)*0.10, w0[2]+Math.sin(t1)*0.06, 0.75, 0.88, 1.0, 0.55);
+        }
+      }
+      groups.push(uv);
+    }
+    if (st.mods.cnt){
+      var tr = [];
+      var segs = [[-0.12,0.86,0.02,0.12,0.86,0.02], [0.0,1.40,0.16,0.0,0.90,0.16], [-0.24,1.36,0.1,0.24,1.36,0.1],
+                  [-0.12,0.52,0.0,-0.10,0.06,0.0], [0.12,0.52,0.0,0.10,0.06,0.0]];
+      for (k = 0; k < segs.length; k++){
+        var s0 = local(a, segs[k][0], segs[k][1], segs[k][2]), s1 = local(a, segs[k][3], segs[k][4], segs[k][5]);
+        tr.push(s0[0], s0[1], s0[2], 0.35, 1.0, 0.7, 0.55 + 0.35*I);
+        tr.push(s1[0], s1[1], s1[2], 0.35, 1.0, 0.7, 0.55 + 0.35*I);
+      }
+      groups.push(tr);
+    }
+    if (st.mods.contactor){
+      var pl = [];
+      var bp = local(a, 0, 1.2, -0.42);
+      pl.push(bp[0], bp[1], bp[2], 0.45, 0.85, 1.0, 0.5);
+      pl.push(bp[0], bp[1] - 1.1, bp[2] - 0.5, 0.20, 0.45, 0.9, 0.0);
+      groups.push(pl);
+    }
+    return groups;
+  }
+  function arcLines(a){
+    if (st.contactAt < 0) return [];
+    var age = (performance.now() - st.contactAt) / 1000;
+    var E = Math.max(0, st.e);                      /* mJ */
+    var Aamp = E <= 0 ? 0 : Math.min(1, Math.log10(1 + E) / Math.log10(1 + 500));
+    var dur = 0.14 + 0.55 * Aamp;
+    if (age > dur) return [];
+    var env = Math.sin(Math.PI * Math.min(1, age / dur));
+    var hand = local(a, 0.30, 1.05, 0.12);
+    var c = contacts();
+    var verts = [], n = 9;
+    var jit = (0.2 + 0.8 * Aamp) * env;
+    /* A weak discharge draws only a short stub of the gap; a strong one crosses it. */
+    var reach = 0.35 + 0.65 * Aamp;
+    for (var k = 0; k < n; k++){
+      var t0 = k / n * reach, t1 = (k + 1) / n * reach;
+      var p0 = [hand[0] + (c[0]-hand[0])*t0, hand[1] + (c[1]-hand[1])*t0, hand[2] + (c[2]-hand[2])*t0];
+      var p1 = [hand[0] + (c[0]-hand[0])*t1, hand[1] + (c[1]-hand[1])*t1, hand[2] + (c[2]-hand[2])*t1];
+      for (var pass = 0; pass < 2; pass++){
+        var off0 = jit * 0.06 * Math.sin((k + pass*0.5) * 12.9 + performance.now() * 0.04);
+        var off1 = jit * 0.06 * Math.sin((k + 1 + pass*0.5) * 12.9 + performance.now() * 0.04);
+        verts.push(p0[0], p0[1] + off0, p0[2], 0.85, 0.93, 1.0, (0.45 + 0.55*Aamp) * env);
+        verts.push(p1[0], p1[1] + off1, p1[2], 0.55, 0.75, 1.0, (0.45 + 0.55*Aamp) * env);
+      }
+    }
+    return [verts];
+  }
+  function drawDust(VP){
+    if (!dust.length) return;
+    var p = pr.pt; gl.useProgram(p.p);
+    gl.uniformMatrix4fv(U(p,'uVP'), false, VP);
+    gl.uniform1f(U(p,'uScale'), H / 240);
+    var b = dyn('dust', 0, gl.POINTS);
+    var verts = [];
+    for (var i = 0; i < dust.length; i++){
+      var d = dust[i];
+      verts.push(d.x, d.y, d.z, d.size, d.a);
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, b.b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.DYNAMIC_DRAW);
+    var A0 = A(p,'aPos'), A1 = A(p,'aSize'), A2 = A(p,'aA');
+    gl.enableVertexAttribArray(A0); gl.vertexAttribPointer(A0, 3, gl.FLOAT, false, 20, 0);
+    gl.enableVertexAttribArray(A1); gl.vertexAttribPointer(A1, 1, gl.FLOAT, false, 20, 12);
+    gl.enableVertexAttribArray(A2); gl.vertexAttribPointer(A2, 1, gl.FLOAT, false, 20, 16);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);
+    gl.drawArrays(gl.POINTS, 0, dust.length);
+    gl.depthMask(true); gl.disable(gl.BLEND);
+  }
+  function stepDust(dt){
+    var a = astro();
+    var ph = st.p * 46;
+    var contact = Math.abs(Math.sin(ph)) < 0.12;
+    if (contact && st.p > 0 && st.p < 1 && dust.length < 150 && Math.random() < 0.55){
+      var foot = local(a, (Math.sin(ph) > 0 ? 0.14 : -0.14), 0.02, 0.05);
+      for (var i = 0; i < 3; i++){
+        dust.push({x:foot[0], y:foot[1], z:foot[2],
+                   vx:(Math.random()-0.5)*0.7, vy:0.4 + Math.random()*0.7, vz:(Math.random()-0.5)*0.7,
+                   life:0, max:0.9 + Math.random()*0.8, size:1.6 + Math.random()*2.2, a:0.7});
+      }
+    }
+    for (var k = dust.length - 1; k >= 0; k--){
+      var d = dust[k];
+      d.life += dt;
+      d.vy -= G_MOON * dt;               /* real lunar gravity, from the registry */
+      d.x += d.vx * dt; d.y += d.vy * dt; d.z += d.vz * dt;
+      var g = terrainH(d.x, d.z);
+      if (d.y < g){ d.y = g; d.vy *= -0.18; d.vx *= 0.6; d.vz *= 0.6; }
+      d.a = Math.max(0, 1 - d.life / d.max);
+      if (d.life >= d.max){ dust.splice(k, 1); }
+    }
+  }
+
+  /* A canvas that has ever held a WebGL context cannot return a 2D context,
+     so the Simple view draws into its own element that is swapped in place. */
+  function ensureAlt(){
+    if (!cv2d){
+      cv2d = document.createElement('canvas');
+      cv2d.id = 'sceneCanvas2D';
+      cv2d.width = 900; cv2d.height = 300;
+      cv2d.setAttribute('role', 'img');
+      cv2d.setAttribute('aria-label', 'Simple-view schematic of the approach: suit potential, lander and shadowed walk.');
+      cv.parentNode.insertBefore(cv2d, cv.nextSibling);
+    }
+    cv.style.display = 'none';
+    cv2d.style.display = 'block';
+  }
+
+  function render(){
+    if (!gl) return;
+    var a = astro();
+    var cam = camera(a);
+    var VP = mmul(persp(cam.fov * Math.PI / 180, W / H, 0.08, 900), lookAt(cam.eye, cam.target, [0,1,0]));
+    st.VP = VP; st.eye = cam.eye;
+    gl.viewport(0, 0, W, H);
+    gl.clearColor(0, 0, 0, 1); gl.clearDepth(1);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    drawSky(cam);
+    drawTerrain(VP, cam.eye);
+    drawRocks(VP, cam.eye);
+    drawLander(VP, cam.eye);
+    drawAstronaut(VP, cam.eye, a);
+    drawDust(VP);
+    drawLines(VP, fieldLines(a).concat(arcLines(a)));
+    var flash = document.getElementById('sceneFlash');
+    if (flash){
+      if (reduce){ flash.style.opacity = '0'; }
+      else {
+        var age = st.contactAt < 0 ? 9 : (performance.now() - st.contactAt) / 1000;
+        var Aamp = st.e <= 0 ? 0 : Math.min(1, Math.log10(1 + st.e) / Math.log10(1 + 500));
+        var dur = 0.12 + 0.5 * Aamp;
+        flash.style.opacity = age < dur ? String((0.10 + 0.55*Aamp) * Math.sin(Math.PI * age / dur)) : '0';
+      }
+    }
+    var live = document.getElementById('sceneLive');
+    if (live){
+      live.textContent = st.contactAt >= 0 ? ('contact · ' + st.v.toFixed(0) + ' V · ' + st.e.toPrecision(2) + ' mJ') :
+        (st.p > 0 ? ('walking · ' + st.v.toFixed(0) + ' V at contact') : 'idle');
+    }
+  }
+
+  /* ---------- animation ---------- */
+  var t0 = performance.now();
+  function stop(){ if (raf){ cancelAnimationFrame(raf); raf = 0; } }
+  function play(res, modules){
+    if (!ensure()) return false;
+    resize();
+    stop(); dust.length = 0;
+    st.mods = {};
+    (modules || []).forEach(function(m){ if (m && m.id){ st.mods[m.id] = 1; } });
+    st.v = Math.abs(res && res.stats ? res.stats.absdV.p50 : 0);
+    st.e = Math.abs(res && res.stats && res.stats.energy ? res.stats.energy.p50 * 1e3 : 0);
+    st.p = 0; st.contactAt = -1;
+    if (reduce){ st.p = 0.68; st.v *= 0.68; render(); return true; }
+    var start = performance.now(), walkMs = 3200, holdMs = 1500, last = start;
+    function frame(t){
+      var el = Math.max(0, t - start);
+      var dt = Math.min(0.05, Math.max(0, (t - last) / 1000)); last = t;
+      st.p = Math.min(1, el / walkMs);
+      /* The suit is already charged when the sunlit approach begins; the
+         ensemble gives one potential, the contact median, so the glow uses it
+         for the whole walk instead of inventing a ramp. */
+      st.v = Math.abs(res && res.stats ? res.stats.absdV.p50 : 0);
+      if (st.p >= 1 && st.contactAt < 0){
+        st.contactAt = performance.now();
+        /* a handful of sparks, drawn from the same arc colour, no extra drama */
+        var c = contacts();
+        for (var i = 0; i < 10; i++){
+          dust.push({x:c[0], y:c[1], z:c[2], vx:(Math.random()-0.5)*0.5, vy:Math.random()*0.5, vz:(Math.random()-0.5)*0.5,
+                     life:0, max:0.35 + Math.random()*0.35, size:1.4 + Math.random()*1.6, a:0.8});
+        }
+      }
+      stepDust(dt);
+      render();
+      if (el < walkMs + holdMs){ raf = requestAnimationFrame(frame); } else { raf = 0; }
+    }
+    raf = requestAnimationFrame(frame);
+    return true;
+  }
+  function still(p, v){
+    if (!ensure()) return false;
+    stop();
+    st.p = (typeof p === 'number' && isFinite(p)) ? clamp(p, 0, 1) : 0;
+    st.v = Math.abs(v || 0);
+    st.contactAt = st.p >= 1 ? performance.now() - 1 : -1;
+    stepDust(0.016);
+    render();
+    return true;
+  }
+
+  /* ---------- UI ---------- */
+  function wireUI(){
+    var cams = document.querySelectorAll('.scene-cam .cam[data-cam]');
+    for (var i = 0; i < cams.length; i++){
+      cams[i].addEventListener('click', function(){
+        mode = this.getAttribute('data-cam');
+        for (var j = 0; j < cams.length; j++){ cams[j].setAttribute('aria-pressed', cams[j] === this ? 'true' : 'false'); }
+        render();
+      });
+    }
+    var rp = document.getElementById('sceneReplay');
+    if (rp){ rp.addEventListener('click', function(){ if (window.__lgsLastPlay){ play(window.__lgsLastPlay.res, window.__lgsLastPlay.mods); } else { still(0, 0); } }); }
+    var sv = document.getElementById('sceneSimple');
+    if (sv){
+      sv.addEventListener('click', function(){
+        simple = !simple;
+        sv.setAttribute('aria-pressed', simple ? 'true' : 'false');
+        sv.textContent = simple ? 'Cinematic view' : 'Simple view';
+        if (simple){ stop(); ensureAlt(); drawScene2D(cv2d, st.p, st.v); }
+        else {
+          if (cv2d){ cv2d.style.display = 'none'; }
+          cv.style.display = 'block';
+          ensure(); resize(); render();
+        }
+      });
+    }
+    if (cv){ cv.addEventListener('pointerdown', function(e){ if (mode !== 'orbit') return; orbit.drag = true; orbit.lx = e.clientX; orbit.ly = e.clientY; });
+      cv.addEventListener('pointermove', function(e){ if (!orbit.drag) return;
+        orbit.yaw -= (e.clientX - orbit.lx) * 0.006; orbit.pitch = clamp(orbit.pitch + (e.clientY - orbit.ly) * 0.004, -0.05, 1.1);
+        orbit.lx = e.clientX; orbit.ly = e.clientY; render(); });
+      var up = function(){ orbit.drag = false; };
+      cv.addEventListener('pointerup', up); cv.addEventListener('pointerleave', up);
+    }
+    window.addEventListener('resize', function(){ resize(); if (st.p !== undefined) render(); });
+  }
+
+  return {
+    available: function(){ return ensure(); },
+    isOn: function(){ return !simple; },
+    still: still,
+    draw2D: function(p, v){ ensureAlt(); drawScene2D(cv2d, p, v); },
+    play: function(res, mods){ window.__lgsLastPlay = {res:res, mods:mods}; return play(res, mods); },
+    resize: function(){ if (ready){ resize(); render(); } },
+    refresh: function(){ if (ready && !simple && cv && cv.clientWidth > 0){ resize(); render(); } },
+    mode: function(){ return mode; },
+    dbg: function(){ return {p: st.p, v: st.v, e: st.e, raf: raf, contactAt: st.contactAt, ready: ready, failed: failed}; }
+  };
+})();
+
+window.Scene3D = Scene3D;   /* read-only handle: inspection, tests, harnesses */
+
 function drawScene(cv, progress, volts){
+  if (Scene3D && Scene3D.isOn() && Scene3D.available()){ Scene3D.still(progress, volts); return; }
+  Scene3D.draw2D(progress, volts);
+}
+
+function drawScene2D(cv, progress, volts){
   var g = prep(cv), ctx = g.ctx, w = g.w, h = g.h;
   var sky = ctx.createLinearGradient(0, 0, 0, h);
   sky.addColorStop(0, '#050a12'); sky.addColorStop(1, '#0a1420');
@@ -3469,7 +4338,9 @@ function finishRun(base, mine){
     darkFrac = d / tr.lit.length;
   }
   drawTrace($('traceCanvas'), tr, darkFrac);
-  animateScene(base);
+  /* The scene shows the concept when one was run; the baseline ensemble is
+     only the comparison. Same rule as the telemetry strip. */
+  animateScene(mine || base);
   renderResults(base, mine);
   renderVerdict(base, mine);
   renderBaselineBadge(base);
@@ -3479,6 +4350,7 @@ function finishRun(base, mine){
 }
 
 function animateScene(res){
+  if (Scene3D.available() && Scene3D.isOn()){ Scene3D.play(res, state.concept.modules); return; }
   var t0 = performance.now();
   var target = Math.abs(res.stats.absdV.p50);
   function frame(t){
@@ -4518,6 +5390,9 @@ function renderAudit(){
 /* --- redraw the canvases when the container width changes (phones, rotation) --- */
 /** Re-issue the canvas draws so a resized container gets the right pixel grid. */
 function resizeCharts(){
+  /* The hero scene is inside the Results pane: size it to the pane that just
+     became visible, then draw the last state at the new resolution. */
+  if (Scene3D && Scene3D.available() && Scene3D.isOn()){ Scene3D.refresh(); }
   var tcv = $('traceCanvas'), hcv = $('histCanvas'), ccv = $('compareCanvas');
   /* Hidden panes report clientWidth 0; redrawing them would size the bitmap
      from stale values, so only visible canvases are redrawn. */

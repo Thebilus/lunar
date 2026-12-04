@@ -211,3 +211,132 @@ local-emitter variant), (e) `staged` + `handrail`.
 | Responsive | 360 px and 1440 px measured, 0 horizontal overflow | §4 |
 
 Snapshot ledger: ALL CHANGES EXPLAINED
+
+---
+
+## 7 · Golden regression tests (Prime Directive I3)
+
+`tests/golden.json` + `tools/golden.mjs` (Node, no dependencies, ~4 min at 2 000 runs):
+
+```bash
+node tools/golden.mjs --write   # re-record (only after a documented physics change)
+node tools/golden.mjs           # verify: exits 1 on any difference
+node tools/golden.mjs --list    # human-readable table
+```
+
+Twelve cases: two scenarios (`psr_return`, `sunlit`) × (baseline + the five concepts).
+Per case it records contact potential (p50/p95), peak suit potential (p50/max), charge at
+contact `C_suit·V`, discharge energy (p50/p95), time to the safe voltage (p50 and the
+never-reached count), the verdict class and the ensemble hash. The core is extracted from the
+HTML the same way `tools/selftest.mjs` does, so no browser and no npm are involved.
+
+Recorded build: `buildHash f88e1992`, `coreSha256 746239219579…`, seed 20261125, 2 000 runs.
+
+**Deviation check.** The registry gained one non-sampled constant (`g_moon`, see §8), which
+changes `buildHash` and `ENGINE.hash` because the hash covers every registry value. Comparing
+`tests/golden.json` against a recording taken *before* that addition: **0 of 12 cases changed
+any numeric field, and no verdict changed**; only the `hash` strings differ. That is the whole
+of the deviation and it is a provenance change, not a physics change.
+
+## 8 · Hero scene: WebGL layer, mappings and honesty
+
+`SECTION 12 — HERO SCENE` is a self-contained WebGL 1 module (no library, no shaders on disk).
+It replaces the flat Canvas2D schematic as the default view; the schematic is still there as
+the **Simple view** and as the automatic fallback when a WebGL context cannot be created.
+
+What is drawn, all procedurally:
+
+- **Terrain** — 100 × 100 heightfield over 170 m, three sine terms plus four crater profiles
+  (bowl + rim). The same formula exists in JS (for the mesh and for object placement) and in
+  GLSL (for shadow marching), so nothing floats or sinks.
+- **Sun and shadows** — sun direction built from the registry's `sun_elev` (1.0°) and a 25°
+  azimuth. Direct light is one ray-march through the heightfield (20 steps, exponential
+  spacing), so crater rims throw the long hard shadows the 1° geometry implies. Because a
+  horizontal surface receives ~1.7 % of the solar constant at that elevation, the shader
+  divides by `sin(elevation)` (documented exposure) and then applies a Reinhard curve; without
+  that, every sun-facing slope clips to white.
+- **Sky** — black with a procedural star field, a faint galactic band, an Earth disc
+  (`Illustration`) and a small sun disc with glare.
+- **Astronaut, lander, boulders** — boxes and spheres with a walk cycle driven by the same
+  approach progress the run reports; the suit glow is a billboard.
+- **Dust** — spawned at footfalls, integrated ballistically with `g_moon` from the registry
+  (1.62 m/s², NASA Moon Fact Sheet) and the terrain as the collision floor.
+- **Discharge arc** — a jittered polyline from glove to handrail whose brightness, length and
+  duration are functions of the simulated discharge energy.
+
+Documented, monotonic mappings (all clamped, no random drama):
+
+| Visual | Formula | Notes |
+|---|---|---|
+| suit glow `I` | `log10(1 + V/50) / log10(1 + 10000/50)` | `V` = median contact potential, so the glow uses the number the run reports for the whole approach. A later refinement shows the walk with a constant charged suit rather than an invented ramp. |
+| halo radius | `1.6 + 1.4·I` m | second, wider halo at `3.6 + 3.0·I` |
+| field-line reach | `0.55 + 0.5·I` m | alpha `0.16·I` |
+| arc amplitude `A` | `log10(1 + E_mJ) / log10(1 + 500)` | 0.062 mJ → `A ≈ 0.01`, so a harmless discharge is almost invisible; 1 mJ → 0.60; 500 mJ → 1.0 |
+| arc brightness / duration | `0.45 + 0.55·A`, `0.14 + 0.55·A` s | a weak arc also only crosses 35 % of the gap |
+| flash overlay opacity | `(0.10 + 0.55·A)·sin(π·age/dur)` | one flash per contact, well under 3 flashes/s |
+
+Concept signatures read the selected module ids: `uv` draws UV rings at gloves and boots,
+`cnt` lights a circuit trace along the limbs, `contactor` draws an emitter plume, `wand` /
+`tether` / `handrail` keep the contact path highlighted. They add no numbers.
+
+Cameras: **Cinematic** (drifting follow), **Wide** (mission view), **Helmet** (from the visor,
+76° field), **Orbit** (pointer drag). Buttons are real `<button>`s with `aria-pressed`.
+
+Quality and safety: render resolution is capped at 1 280 px wide and CSS-pixel width ×
+`min(dpr, 1.25)`; the loop runs only during the 4.7 s replay (3.2 s walk + 1.5 s hold) and for
+one frame on resize, so there is no idle GPU burn. `prefers-reduced-motion` renders a single
+static frame and CSS hides the flash overlay. Simple view draws into a separate `canvas`
+element because a canvas that has held a WebGL context can never return a 2D context.
+
+Scene data flows one way: `finishRun` passes the finished ensemble (contact potential,
+discharge energy, the module list) into the renderer. Nothing in the renderer can write to a
+result; the numbers shown are the same ones in the KPI row and telemetry.
+
+Registry addition: `g_moon` — Lunar surface gravity, 1.62 m/s², source `NASA_MOON_FACTSHEET`
+(`https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html`, retrieved 2026-12-04), tag
+measured. The charge model never reads it; only the dust integrator does. Because
+`ENGINE.hash` covers every registry entry, adding it changed the reported hashes (see §7).
+
+## 9 · Defects found and fixed in this pass
+
+| Where | Before → after |
+|---|---|
+| Scene uniforms (`SECTION 12`, glow/line draws) | `U(pr.glow.p, …)` and `U(pr.line.p, …)` passed the raw GL program where a wrapper was expected, so every animated frame threw `Cannot use 'in' operator…` and the replay stopped after one frame. → `U(pr.glow, …)` / `U(pr.line, …)`; replay now completes and the live tag updates. |
+| `animateScene` | The replay drew the **baseline** ensemble even when a concept had been run. → `animateScene(mine || base)`, the same rule the telemetry strip already used. |
+| Scene canvas placement | The replay ran in the Run pane, which `finishRun` hides when it switches to Results, so the animation was never visible. → the panel moved to the top of Results. |
+| Simple view | Drawing the 2D schematic into the WebGL canvas threw (`setTransform` of null: a canvas cannot change context type). → dedicated `#sceneCanvas2D` element. |
+| Replay timing | `p` could go slightly negative because the frame timestamp can precede `performance.now()` at start. → clamped. |
+| Lander/rocks | First pass was over-bright at the grazing-sun exposure; lander hull, gold foil, dish and boulder albedo were retuned. |
+
+## 10 · What this pass did not build
+
+Stated plainly, so the checklist below is not read as a claim:
+
+- **Concept Showdown** (five lanes / ghost runs with a leaderboard) is not implemented. All
+  five concepts do run end-to-end in the app and in the report, and in `tests/golden.json`.
+- **Playback scrub / step-frame** is not implemented; the replay is play-only with a Replay
+  button and the time-history marker on the ensemble chart is unchanged.
+- **Share card export, synthesized audio, boot sequence, mission ranks/badges** are not
+  implemented.
+- **Helmet HUD first person** is a camera position, not a visor-reflection shader or a HUD
+  overlay.
+- **What-if sliders** remain the existing per-parameter environment fields (registry-bounded,
+  USER INPUT tagged) rather than a separate slider bank.
+- No screen-reader session, axe/Lighthouse audit or print-to-PDF check was run in this pass.
+
+## 11 · Verification of this pass
+
+| Check | Command / action | Result |
+|---|---|---|
+| Both inline script blocks parse | `new Function` on each `<script>` | OK, 2 blocks |
+| Physics self-tests | `node tools/selftest.mjs` | 35 passed, 0 failed (`build f88e1992`) |
+| Golden regression, 12 cases | `node tools/golden.mjs` | 12/12 identical, recorded core `746239219579` = current core |
+| Golden deviation audit | compare recorded JSON before/after `g_moon` | 0 numeric changes, 0 verdict changes, hashes only |
+| Live run in Chromium, 1280 × 900 | 500 runs, baseline | Results opens, scene replays walk → contact, telemetry 1 224 V / 122.4 nC / 0.059 mJ, status CRITICAL, verdict UNSAFE, no console or page errors |
+| Simple view = full view | 300 runs each, Simple on vs off | identical hash `11291f13`, identical telemetry 1 207 V |
+| Simple view / cinematic toggle | click twice | 2D schematic draws, then the WebGL scene returns; no errors |
+| Reduced motion | `emulateMedia({reducedMotion:'reduce'})` | one static frame, no flash overlay |
+| Phone layout, 390 × 844 | screenshot + measurement | scene 321 px wide, camera buttons move below the canvas, 0 horizontal overflow |
+| Scene GL health | `gl.getError()` after each replay | 0 |
+
+Snapshot ledger: ALL CHANGES EXPLAINED
