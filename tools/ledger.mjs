@@ -59,6 +59,20 @@ const RULES = {
     [/^ensembles\/[^/]+\/[^/]+\/hash$/, 'new metadata key build_phase enters ENGINE.hash'],
     [/^repro\/tests\//, 'test suite grown 34 -> 35 (provenance header)'],
   ],
+  /* Phase 5: concept (f), the MXene network. The snapshot cases are the
+     baseline and the wand concept only, so the expected footprint is exactly
+     the digests that hash the registry, the registry itself, the grown test
+     list and the assumption list. A moved ensemble statistic is NOT explained
+     here and must fail. */
+  5: [
+    [/^(bytes|sha256|file)$/, 'file metadata (size / digest)'],
+    [/^ensembles\/[^/]+\/[^/]+\/hash$/, 'registry digest: the new mx_* entries enter ENGINE.hash'],
+    [/^repro\/registry/, 'registry grew by 16 concept-(f) entries'],
+    [/^repro\/tests\//, 'test suite grown 35 -> 43 (concept (f) V1-V5)'],
+    [/^repro\/assumptions/, 'new ASSUMPTION entries: plate geometry, bleed, contact resistance, abrasion'],
+    [/^repro\/scan/, 'literal scan now covers the new PHYS helpers'],
+    [/^repro\/dead_params\//, 'new concept-(f) keys are inert in the baseline and wand snapshots'],
+  ],
 };
 
 function classify(phase, p) {
@@ -129,6 +143,11 @@ export function run(phase, pathA, pathB) {
   diffKeyed(A.repro.registry, B.repro.registry, 'repro/registry', (x) => x.key, 'registry');
   diffKeyed(A.repro.b14_inactive, B.repro.b14_inactive, 'repro/b14_inactive', (x) => x.key, 'INACTIVE set');
   diffKeyed(A.repro.b14_flags, B.repro.b14_flags, 'repro/b14_flags', (x) => x.key, 'flags');
+  /* The source list is a set: its order follows the order of SRC keys and has
+     no physical meaning, so it is compared by id. A NEW source is additive (it
+     cannot change a computed number); a source whose values moved is walked and
+     still fails the frozen check. */
+  diffKeyed(A.repro.sources, B.repro.sources, 'repro/sources', (x) => x.id, 'sources');
 
   /* everything else, with the keyed blocks removed so they are not walked twice */
   const strip = (o) => {
@@ -136,6 +155,7 @@ export function run(phase, pathA, pathB) {
     delete c.repro.registry;
     delete c.repro.b14_inactive;
     delete c.repro.b14_flags;
+    delete c.repro.sources;
     return c;
   };
   const sa = strip(A), sb = strip(B);

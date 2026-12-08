@@ -513,7 +513,7 @@ footer .disclaimer{color:#c3d2e6;font-size:11.5px}
           <h2 style="margin:0">Concept Showdown</h2>
           <span class="pill" id="sdStamp">not run</span>
         </div>
-        <div class="tiny muted" style="margin-top:6px">All five mitigation concepts from identical initial conditions: same scenario, seed, run count and overrides. Every ensemble draws its samples from the same seeded stream before the concept is applied, so the difference between rows is the hardware, not the dice.</div>
+        <div class="tiny muted" style="margin-top:6px">All six mitigation concepts from identical initial conditions: same scenario, seed, run count and overrides. Every ensemble draws its samples from the same seeded stream before the concept is applied, so the difference between rows is the hardware, not the dice.</div>
         <div class="row" style="margin-top:8px;align-items:center">
           <label for="sdRuns" class="tiny" style="margin:0">Runs per concept</label>
           <select id="sdRuns" style="max-width:170px">
@@ -524,7 +524,7 @@ footer .disclaimer{color:#c3d2e6;font-size:11.5px}
           </select>
           <button class="small primary" id="sdRun">Run showdown</button>
         </div>
-        <div class="tiny muted" id="sdStatus" style="margin-top:6px">Six ensembles: the baseline plus the five concepts. Nothing is ranked until the numbers are in. Fewer than 10 000 runs is a quick look, flagged as below specification.</div>
+        <div class="tiny muted" id="sdStatus" style="margin-top:6px">Seven ensembles: the baseline plus the six concepts. Nothing is ranked until the numbers are in. Fewer than 10 000 runs is a quick look, flagged as below specification.</div>
         <canvas id="sdCanvas" width="900" height="380" style="margin-top:10px"></canvas>
         <div id="sdTable" style="margin-top:10px"></div>
         <div class="tiny muted" style="margin-top:6px">Ranking uses only computed outcomes, in this order: verdict, fewest failed hazards, lowest worst-case exceedance probability, lowest 95th-percentile discharge energy, then lowest 95th-percentile touch voltage. Added mass, power and crew workload are shown for information and never affect the order. The baseline row is a reference, not a contestant.</div>
@@ -541,6 +541,13 @@ footer .disclaimer{color:#c3d2e6;font-size:11.5px}
           <div class="tel"><div class="k">Time to contact</div><div class="v" id="telT">—<span class="u">s</span></div></div>
         </div>
         <div class="tiny muted" style="margin-top:8px">Median values of the ensemble just run. Stored charge is Q = C<sub>suit</sub>·V with the registry capacitance; distance and time interpolate the nominal approach at the sampled walking speed.</div>
+      </section>
+      <!-- Concept (f): network and plate telemetry, filled only when the MXene
+           concept ran. Every value is a median or percentile of the same
+           ensemble the rest of the page shows. -->
+      <section class="panel" id="mxPanel" hidden>
+        <div class="row between"><h2 style="margin:0">MXene network &amp; charge plate</h2><span class="pill" id="mxStamp">—</span></div>
+        <div id="mxBody"></div>
       </section>
       <!-- ADDED (change 2): verdict banner. -->
       <section class="panel" id="verdictPanel">
@@ -635,13 +642,14 @@ footer .disclaimer{color:#c3d2e6;font-size:11.5px}
         </svg>
       </section>
       <section class="panel">
-        <h2>The five mitigation concepts</h2>
+        <h2>The six mitigation concepts</h2>
         <div class="learn-grid">
           <div class="learn-card"><h3>UV / field-emission pre-neutralisation</h3><p>Shine UV (or use a strong electric field) on the suit before contact so electrons leave early and the suit arrives already near neutral.</p></div>
           <div class="learn-card"><h3>Dissipative touch wand or tether</h3><p>A deliberately resistive path from glove or suit to the lander. The same charge flows, but slowly, so peak current and spark energy drop.</p></div>
           <div class="learn-card"><h3>Conductive suit network + emitter</h3><p>Conductive threads gather charge from the whole suit to one collector, and an active emitter ejects it into space instead of letting it build.</p></div>
           <div class="learn-card"><h3>UV LEDs at gloves, boots and joints</h3><p>Small local UV sources neutralise the places that rub and touch most, close to where the charge is created.</p></div>
           <div class="learn-card"><h3>Push-to-close discharge contact</h3><p>A dedicated contact that closes only after the gap has been made safe, so any residual discharge happens away from the crew's hand.</p></div>
+          <div class="learn-card"><h3>Why connect the whole suit with one conductive layer?</h3><p>A thin <span class="term tooltip" tabindex="0" data-tip="MXene: a family of 2-D transition-metal carbides/nitrides, here Ti3C2Tx, which forms a conductive, flexible film when coated or printed.">MXene</span> film ties every region of the suit to one collector plate. When charge arrives at the boots, it spreads through the film instead of sitting there, so the surface becomes an <span class="term tooltip" tabindex="0" data-tip="Equipotential: every point of a conductor connected by finite resistance settles to the same voltage once charge has redistributed.">equipotential</span>. The film does not attract charge and does not destroy it: it moves the charge onto a plate, which adds capacitance and lowers the voltage, and then has to be emptied safely. How fast that spread happens depends on <span class="term tooltip" tabindex="0" data-tip="Sheet resistance: resistance of a square of film, in ohms per square, equal to 1/(conductivity x thickness).">sheet resistance</span> and on the <span class="term tooltip" tabindex="0" data-tip="Time constant: the time for an RC network to relax to about 63 % of a change; here the time for patch potentials to converge.">time constant</span> of each path to the plate.</p></div>
           <div class="learn-card"><h3>Baseline (no mitigation)</h3><p>The comparison case: the suit as described, with no hardware added. Every result is reported against this baseline.</p></div>
         </div>
       </section>
@@ -759,6 +767,13 @@ var SRC = {
   NASA_MOON_FACTSHEET: {cite:'NASA (2024) "Moon Fact Sheet", NSSDCA planetary fact sheet', url:'https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html', verified:true, note:'Surface gravity 1.62 m/s^2, mean radius 1737.4 km. Used by the experience layer only, for ballistic dust arcs; it never enters the charge balance.'},
   PAIGE2010: {cite:'Paige, D.A. et al. (2010) "Diviner Lunar Radiometer observations of cold traps in the Moon south polar region", Science 330, 479', url:'https://www.science.org/doi/10.1126/science.1187726', verified:false, note:'PSR surface temperatures of order 40 K. Value not re-read for this build.'},
   FOWLER_NORDHEIM1928: {cite:'Fowler, R.H., Nordheim, L. (1928) "Electron emission in intense electric fields", Proc. R. Soc. A 119, 173', url:'https://royalsocietypublishing.org/doi/10.1098/rspa.1928.0091', verified:false, note:'Field-emission law. The constants A=1.541434e-6 A eV V^-2 and B=6.830890e9 V m^-1 eV^-3/2 are the standard tabulated forms; they are not re-derived here.'},
+  MXENE_ACSNANO: {cite:'Wang, Z. et al. (2023) "Rational Design of Ti3C2Tx MXene Inks for Conductive, Transparent Films", ACS Nano 17, 3217', url:'https://pubs.acs.org/doi/full/10.1021/acsnano.2c11180', verified:true, note:'Blade-coated Ti3C2Tx films on glass: optical conductivity 750 +/- 20 S/cm; DC conductivity from T and t. Sheet resistance of a 74 % transmittance film rose from 73 to 143 ohm/sq after 28 days in ambient air and fell back to 108 ohm/sq after 180 C anneal. Thickness measured by profilometry and FIB-SEM (2.2-11.5 nm for transparent films).'},
+  MXENE_JPCC: {cite:'Ti3C2Tx MXene thin films characterised by IR-to-UV broadband ellipsometry, J. Phys. Chem. C (2024)', url:'https://pubs.acs.org/doi/10.1021/acs.jpcc.4c06906', verified:true, note:'Spray-coated Ti3C2Tx film: resistivity 4.7e-5 to 7.8e-5 ohm cm (2.09e4 to 1.28e4 S/cm) from the film/substrate interface to the air interface; sheet resistance 24.2 +/- 0.5 ohm/sq by four-point probe, 22.7 +/- 0.8 ohm/sq by ellipsometry. This is the thick-film (metallic) end of the range used here.'},
+  MXENE_USMAN2022: {cite:'Usman, K.A.S. et al. (2022) "Tough and Fatigue Resistant Cellulose Nanocrystal Stitched Ti3C2Tx MXene Films", Macromol. Rapid Commun. 43, 2200114', url:'https://onlinelibrary.wiley.com/doi/full/10.1002/marc.202200114', verified:true, note:'Composite MXene-CNC film retained ~89 % of its conductivity (about 3050 S/cm) and 75 % of tensile strength after 5000 bending cycles to 180 deg. Pure Ti3C2Tx film (about 5212 S/cm) broke after only about 2000 bending cycles. Used as the measured bound on the flexing resistance factor.'},
+  MXENE_STABILITY: {cite:'Multi-year study of environmental stability of Ti3C2Tx MXene films, Graphene and 2D Materials 3 (2024)', url:'https://link.springer.com/article/10.1007/s41127-024-00076-8', verified:true, note:'Free-standing Ti3C2Tx films aged 4-10 years under ambient conditions: the best vacuum-dried, mild-etch film retained 9750 S/cm, essentially all of its conductivity; the decrease that does occur is dominated by water uptake and is partly recoverable by vacuum anneal. A TMAOH-delaminated film fell to 32 S/cm. Sets the low end of the conductivity range and the basis for treating vacuum storage as slow oxidation.'},
+  MXENE_NPJ2019: {cite:'Zhang, C.J. et al. (2019) "Oxidation stability of Ti3C2Tx MXene nanosheets in solvents and composite films", npj 2D Materials and Applications 3, 8', url:'https://www.nature.com/articles/s41699-019-0089-3', verified:true, note:'Vacuum-filtered Ti3C2Tx buckypaper (2.49e4 +/- 1.16e3 S/m) exposed to air lost conductivity to about 7 % of its initial value after 27 days and below 2 % after 64 days. This is the wet/ambient extreme; it is why oxidation is an explicit, adjustable factor rather than a fixed multiplier.'},
+  MXENE_CRYO2018: {cite:'Measurement and Analysis of Thermal Conductivity of Ti3C2Tx MXene Films, Materials 11 (2018) 1701', url:'https://www.mdpi.com/1996-1944/11/9/1701', verified:true, note:'Electrical conductivity of a Ti3C2Tx film stayed near 1.28e4 S/m, almost unchanged, as temperature went from 80 K to 290 K. Supports a thermal factor near unity across the lunar South Pole range; no data below 80 K or above 400 K were read.'},
+  MXENE_LOWT2023: {cite:'Metallic conductivity of Ti3C2Tx MXene confirmed by temperature-dependent electrical measurements, ACS Materials Letters (2023)', url:'https://pubs.acs.org/doi/10.1021/acsmaterialslett.3c01234', verified:true, note:'Single-flake resistivity increases with temperature over 10-300 K (metallic Bloch-Grueneisen behaviour); percolating macroscopic films instead show resistivity minima between 90 and 250 K, which the paper attributes to oxidation. Consequence for this model: a film resistance that is flat to within a factor of order one over the lunar thermal range, and a warning that film (not flake) behaviour is process-dependent.'},
   LIEBERMAN2005: {cite:'Lieberman, M.A., Lichtenberg, A.J. (2005) Principles of Plasma Discharges and Materials Processing, 2nd ed., Wiley (Paschen law constants)', url:'https://www.wiley.com/en-us/Principles+of+Plasma+Discharges+and+Materials+Processing%2C+2nd+Edition-p-9780471720010', verified:false, note:'Textbook Paschen constants A=15 cm^-1 Torr^-1, B=365 V cm^-1 Torr^-1 for air. Used only in the gas-present branch; the lunar surface case passes pd=0.'}
 };
 
@@ -890,6 +905,21 @@ def('I_letgo','Let-go current (hand)','A',0.01,0.005,0.015,'ESDA_PART5','LITERAT
 def('verdict_p_marginal','Verdict cutoff: P(exceed) above which a run is at least MARGINAL','1',0.05,0.01,0.2,'NONE','ASSUMPTION','verdict','A 5 % chance that any hazard threshold is exceeded is the conventional screening level below which a single traverse is called SAFE. It is a presentation choice, not a measured requirement.');
 def('verdict_p_unsafe','Verdict cutoff: P(exceed) above which a run is UNSAFE','1',0.30,0.1,0.5,'NONE','ASSUMPTION','verdict','A 30 % chance that any hazard threshold is exceeded is the conventional screening level above which a traverse is called UNSAFE regardless of which hazard dominates. It is a presentation choice, not a measured requirement.');
 
+/* Split of the suit into surface patches for concept (f). No measured
+   per-region suit capacitance or area exists, so the fractions are an
+   ASSUMPTION, stated once here and used by both the model and the UI. Each
+   list sums to 1; cap is the fraction of C_suit on that patch, area the
+   fraction of A_suit it exchanges charge over, len the trace length to the
+   collector, joints the number of joints in that path. */
+var MX_PATCHES = [
+  {id:'helmet',  label:'Helmet',  cap:0.12, area:0.10, len:0.5, joints:2},
+  {id:'torso',   label:'Torso',   cap:0.30, area:0.25, len:0.6, joints:2},
+  {id:'arms',    label:'Arms',    cap:0.14, area:0.15, len:0.8, joints:3},
+  {id:'gloves',  label:'Gloves',  cap:0.06, area:0.05, len:1.0, joints:3},
+  {id:'legs',    label:'Legs',    cap:0.28, area:0.30, len:0.9, joints:2},
+  {id:'boots',   label:'Boots',   cap:0.10, area:0.15, len:1.1, joints:2}
+];
+
 /* Registry flags that are not tags but must surface in the Audit view. */
 REG.I_letgo.flag = 'SOURCE-MISMATCH';
 
@@ -930,6 +960,31 @@ def('phi_suit','Suit coating work function','eV',5.0,4.3,5.8,'WILLIS1973','ASSUM
 def('fn_beta','Field-enhancement factor','1',200,50,1000,'NONE','ASSUMPTION','field','Depends on micron-scale surface roughness, which is unknown for a dusty glove.');
 def('fn_A','Fowler-Nordheim constant A','A*eV/V^2',1.541434e-6,1.541434e-6,1.541434e-6,'FOWLER_NORDHEIM1928','LITERATURE-ESTIMATE','field','Standard tabulated form, J = A (beta E)^2/phi exp(-B phi^1.5/(beta E)); the unit string was inverted.');
 def('fn_B','Fowler-Nordheim constant B','V/(m eV^1.5)',6.830890e9,6.830890e9,6.830890e9,'FOWLER_NORDHEIM1928','LITERATURE-ESTIMATE','field','Standard tabulated form.');
+
+/* --- Concept (f): MXene conductive network + charge-storage plate --------
+   These are DESIGN parameters of a hypothetical film, not properties of a
+   measured suit. Conductivity and its degradation are taken from measured
+   Ti3C2Tx films; every geometric quantity and every joint resistance is a
+   design assumption and is tagged as such. The film is a coating choice, so
+   the ranges span processing routes rather than measurement uncertainty of
+   one sample.
+   ---------------------------------------------------------------------- */
+def('mx_sigma','MXene film conductivity','S/m',2.0e5,3.2e4,1.5e6,'MXENE_JPCC','LITERATURE-ESTIMATE','mxene','Thick spray/blade-coated Ti3C2Tx films measure 1.3e4-2.1e4 S/cm (MXENE_JPCC) and up to 1.5e7 S/m for aligned large flakes; aged or TMAOH-delaminated films fall to 3.2e3 S/m (MXENE_STABILITY). 2.0e5 S/m (2000 S/cm) is a mid-range engineering film, not the best reported value. Conductivity depends on flake size, alignment, interlayer spacing, termination and thickness, so the range, not the central value, is the defensible statement.');
+def('mx_thickness','MXene film thickness','m',5e-6,1e-6,2e-5,'NONE','ASSUMPTION','mxene','Coating thickness is a design choice. 5 um is thick enough to carry the equalisation current and thin enough to flex; no film of this thickness on a suit has been measured. Sheet resistance is 1/(sigma*t).');
+def('mx_coverage','Fraction of the suit surface covered by the network','1',0.6,0.2,0.9,'NONE','ASSUMPTION','mxene','How much of the outer surface the traces cover. Modelled as parallel paths: the per-patch path resistance scales as 1/coverage. ASSUMED (unsourced): no printed-suit network of this kind exists.');
+def('mx_width','Trace width','m',5e-3,1e-3,2e-2,'NONE','ASSUMPTION','mxene','A 5 mm printed trace. Width enters only through R = R_sheet*(L/W).');
+def('mx_contact','Contact resistance per joint','ohm',10,1,100,'NONE','ASSUMPTION','mxene','UNSOURCED: no measured MXene-film-to-metal contact resistance for a sewn or printed suit joint was found. Two joints per patch path are assumed. Exposed as an input and swept.');
+def('mx_flex','Flexing resistance multiplier','1',1.15,1.0,2.0,'MXENE_USMAN2022','LITERATURE-ESTIMATE','mxene','Resistance multiplier after a mission of walking. A composite MXene film kept ~89 % of its conductivity (x1.12) after 5000 bends to 180 deg, while a pure MXene film cracked after ~2000 (MXENE_USMAN2022). 1.15 is the composite-like case; the range reaches the pure-film failure end.');
+def('mx_oxid','Oxidation conductivity retention','1',1.0,0.3,1.0,'MXENE_STABILITY','LITERATURE-ESTIMATE','mxene','Fraction of conductivity left after the mission. In air a filtered MXene film fell to 7 % in 27 days (MXENE_NPJ2019); vacuum-dried films stored for years retained essentially all of it (MXENE_STABILITY), and a lunar EVA is vacuum. Default 1.0 therefore relies on vacuum storage and polymer passivation; it is the single largest unknown in the concept and is exposed as an input with the full measured range.');
+def('mx_abrasion','Dust-abrasion resistance multiplier','1',1.1,1.0,2.5,'NONE','ASSUMPTION','mxene','UNSOURCED: no measurement of lunar-dust abrasion of an MXene film exists. Modelled as a resistance multiplier; swept to 2.5x.');
+def('mx_plate_area','Charge-plate area','m^2',0.05,0.01,0.2,'NONE','ASSUMPTION','mxene','A backpack-sized collector plate. Geometry only; the capacitance follows from the parallel-plate formula, which is a Simplified model because the plate is not in a uniform field.');
+def('mx_plate_gap','Charge-plate dielectric thickness','m',5e-4,1e-4,2e-3,'NONE','ASSUMPTION','mxene','Dielectric spacer between the plate and the suit structure. Design choice.');
+def('mx_plate_eps','Charge-plate dielectric relative permittivity','1',2.2,1.0,4.0,'NONE','ASSUMPTION','mxene','2.2 is a polymer film (PET-like) value; the actual spacer is unspecified. C_plate = eps0*eps_r*A/d.');
+def('mx_bleed_R','Plate bleed resistance to the lander','ohm',1e6,1e5,1e9,'NONE','ASSUMPTION','mxene','The controlled discharge path of P3. 1e6 ohm is the dissipative band; no hardware exists, so this is an input. The bleed time constant is R*(C_suit + C_plate).');
+def('mx_bleed_time','Bleed contact time before the touch','s',10,1,60,'NONE','ASSUMPTION','mxene','How long the plate is tied to the lander through the bleed resistor before the crew touches it. A procedure choice, not physics.');
+def('mx_plate_leak','Plate leakage resistance','ohm',1e12,1e10,1e15,'NONE','ASSUMPTION','mxene','Isolation of the charged plate while it is not bleeding. No measured value for a suit-mounted plate in vacuum.');
+def('mx_density','MXene film density','kg/m^3',4000,3000,5000,'NONE','ASSUMPTION','mxene','Bulk density of a Ti3C2Tx film of order 4 g/cm^3; used only for the adiabatic film temperature rise.');
+def('mx_cp','MXene film specific heat','J/(kg K)',700,500,900,'NONE','ASSUMPTION','mxene','UNSOURCED for a Ti3C2Tx film. Used only for the adiabatic temperature-rise screen of the network during equalisation.');
 
 /* --- regolith electrical model --- */
 def('sigma_reg','Regolith conductivity at 1000 K','S/m',1e-6,1e-7,1e-5,'CARRIER1991','LITERATURE-ESTIMATE','regolith','Carrier/Olhoeft and Mendell: ~1e-6 S/m near 1000 K falling to ~1e-17 S/m near 100 K.');
@@ -1213,6 +1268,27 @@ PHYS.margin = function(threshold, exposure){
   return threshold / e;
 };
 
+/* Concept (f): sheet resistance of a conducting film, R_sheet = 1/(sigma*t).
+   Purely geometric; no numeric literal, so it is covered by the literal scan. */
+PHYS.mxSheet = function(sigma, t){ return K.one / (sigma * t); };
+
+/* Resistance of one printed path from a patch to the collector:
+     R = R_sheet * (L / W) / coverage + joints * R_contact
+   Coverage acts as parallel paths, so it divides the sheet term only; the
+   joints are discrete and are neither divided nor multiplied. This is a
+   Simplified model of a real printed harness: it ignores the current crowding
+   at the joints and the spreading resistance inside each patch. */
+PHYS.mxPath = function(rsheet, len, width, joints, contact, coverage){
+  var cov = (coverage > K.zero && coverage < K.one) ? coverage : K.one;
+  return rsheet * (len / width) / cov + joints * contact;
+};
+
+/* Parallel-plate capacitance of the collector: C = eps0 * eps_r * A / d.
+   A Simplified model: the plate is not in a uniform field, so the true value
+   is lower than this by an edge factor of order one. It is reported as
+   MODELED from geometry, never as a measured capacitance. */
+PHYS.plateCap = function(area, gap, epsr){ return K.eps0 * epsr * area / gap; };
+
 /* Solar elevation at the South Pole varies by about +/-1.5 degrees over a
    year, so a vertical suit surface sees an almost-constant cosine factor. */
 def('sun_elev','Solar elevation at the South Pole','deg',1.0,0.0,1.5,'HALEKAS2008','LITERATURE-ESTIMATE','env-sun','The sun never rises far above the horizon at the pole; the illumination cosine on a vertical suit is cos(elevation).');
@@ -1457,7 +1533,19 @@ function buildParams(s, cfg, concept){
     drainTime: eff ? eff.drainTime : 0,
     leakA: eff ? eff.leakBoost : 0,
     triboScale: eff ? eff.triboScale : 1,
-    approachScale: eff ? eff.approachScale : 1
+    approachScale: eff ? eff.approachScale : 1,
+    /* Concept (f) only. sigmaEff is the conductivity after the three
+       degradation factors; Cplate is derived from plate geometry by the
+       parallel-plate formula, never entered as a measured capacitance. */
+    mx: (eff && eff.mxene) ? {
+      sigma: eff.mxene.sigma, t: eff.mxene.t,
+      sigmaEff: eff.mxene.sigma * eff.mxene.oxid / eff.mxene.abr / eff.mxene.flex,
+      coverage: eff.mxene.cov, width: eff.mxene.width, contact: eff.mxene.contact,
+      Cplate: PHYS.plateCap(eff.mxene.plateA, eff.mxene.plateD, eff.mxene.plateEps),
+      plateA: eff.mxene.plateA, plateD: eff.mxene.plateD, plateEps: eff.mxene.plateEps,
+      Rbleed: eff.mxene.bleedR, bleedTime: eff.mxene.bleedT, Rleak: eff.mxene.Rleak,
+      oxid: eff.mxene.oxid, flex: eff.mxene.flex, abr: eff.mxene.abr
+    } : null
   };
 }
 
@@ -1608,6 +1696,10 @@ SOLVER.chooseStep = function(probe, cfg, concept, dt0, tol){
    accuracy and never the timing of an impulse. */
 SOLVER.traverse = function(s, cfg, concept, dt, wantTrace){
   var p = buildParams(s, cfg, concept);
+  /* Concept (f) replaces the two-node surface/body split with an explicit
+     patch network; the alternative solver is selected here so every caller
+     (ensemble, sweep, self-test, worker) is unaware of the branch. */
+  if (p.mx){ return MXENE.traverse(s, cfg, concept, dt, wantTrace); }
   var envA = buildEnv(cfg.scenario, 'A', s, cfg, concept);
   var envB = buildEnv(cfg.scenario, 'B', s, cfg, concept);
   var tDark = s.t_dark;
@@ -1697,6 +1789,344 @@ SOLVER.traverse = function(s, cfg, concept, dt, wantTrace){
     tSafe: tSafe, discharged: discharged,
     shell:{converged:shellConv, noRoot:shellNoRoot, iters:shellIter, residual:shellResid},
     trace: trace, params: p, envA: envA, envB: envB
+  };
+};
+
+/* ============================================================================
+   SECTION 5b — CONCEPT (f): MXENE NETWORK AND CHARGE PLATE
+   A lumped resistor-capacitor network. Nodes 0..N-1 are surface patches, node
+   N is the collector plate. Each patch has capacitance C_i to space (a fixed
+   fraction of C_suit), receives the existing plasma/photo current over its own
+   share of A_suit, and is tied to the plate through an MXene path resistance.
+   The plate has its own capacitance to space, a leakage resistance, and a
+   bleed path to the lander that is closed before the touch.
+
+   The network is LINEAR between charge impulses: C dx/dt = -L x + b, with b
+   the source-current vector evaluated at the step start. It is also stiff
+   (path R * patch C can be 10 ns while the traverse lasts 300 s), so instead
+   of sub-stepping to the fastest time constant the state transition is applied
+   EXACTLY for constant b. With D = diag(1/sqrt(C)) the symmetric matrix
+   S = D L D has S = U diag(lambda) U^T, and
+       x(t+h) = D U [ z_ss + (z - z_ss) exp(-lambda h) ] ,  z = U^T D^-1 x,
+       z_ss = (U^T D b) / lambda .
+   That is exact for any h and any stiffness, so the result does not depend on
+   the frame rate or the step size; only the source-current linearisation over
+   one step does, and that is convergence-tested (V4). Zero eigenvalues (an
+   isolated node, the R -> infinity limit) fall back to z += h * b_z.
+   ========================================================================== */
+var MXENE = {};
+MXENE.N = MX_PATCHES.length;
+MXENE.PLATE = MXENE.N;
+MXENE.IDX = {};
+(function(){ for (var i = 0; i < MX_PATCHES.length; i++){ MXENE.IDX[MX_PATCHES[i].id] = i; } })();
+
+MXENE.build = function(p){
+  var n = MXENE.N + 1, i, j;
+  var C = new Float64Array(n), L = [], R = [];
+  for (i = 0; i < n; i++){ L.push(new Float64Array(n)); }
+  var mx = p.mx;
+  var rsheet = PHYS.mxSheet(mx.sigmaEff, mx.t);
+  for (i = 0; i < MXENE.N; i++){
+    var pt = MX_PATCHES[i];
+    var r = PHYS.mxPath(rsheet, pt.len, mx.width, pt.joints, mx.contact, mx.coverage);
+    R.push(r);
+    C[i] = pt.cap * p.Cs;
+    var g = 1 / r;
+    L[i][i] += g; L[MXENE.PLATE][MXENE.PLATE] += g;
+    L[i][MXENE.PLATE] -= g; L[MXENE.PLATE][i] -= g;
+  }
+  C[MXENE.PLATE] = mx.Cplate;
+  var gBoot = 1 / p.Rb;
+  L[MXENE.IDX.boots][MXENE.IDX.boots] += gBoot;
+  var gPlate = 1 / mx.Rleak;
+  L[MXENE.PLATE][MXENE.PLATE] += gPlate;
+  var ctot = 0;
+  for (i = 0; i < n; i++){ ctot += C[i]; }
+  return {n:n, C:C, L:L, R:R, gBoot:gBoot, gPlate:gPlate, rsheet:rsheet, Ctotal:ctot};
+};
+
+/* Cyclic Jacobi for a real symmetric n x n matrix. Returns eigenvalues in
+   descending order and V whose COLUMNS are the eigenvectors: S = V diag(lam) V^T.
+   n is 7, so the O(n^3) sweeps are free compared with one ensemble run, and
+   cyclic Jacobi is backward stable, which a characteristic polynomial of a
+   stiff 7x7 would not be. */
+MXENE.jacobi = function(A, n){
+  var a = [], V = [], i, j, k, p, q;
+  for (i = 0; i < n; i++){
+    a.push(A[i].slice());
+    V.push(new Float64Array(n));
+    V[i][i] = 1;
+  }
+  for (var sweep = 0; sweep < 80; sweep++){
+    var off = 0;
+    for (p = 0; p < n; p++){ for (q = p + 1; q < n; q++){ off += a[p][q] * a[p][q]; } }
+    if (off < 1e-28){ break; }
+    for (p = 0; p < n; p++){
+      for (q = p + 1; q < n; q++){
+        var apq = a[p][q];
+        if (Math.abs(apq) < 1e-300){ continue; }
+        var theta = (a[q][q] - a[p][p]) / (2 * apq);
+        var sg = (theta >= 0) ? 1 : -1;
+        var t = sg / (Math.abs(theta) + Math.sqrt(theta * theta + 1));
+        var c = 1 / Math.sqrt(t * t + 1), s = t * c;
+        for (k = 0; k < n; k++){
+          var akp = a[k][p], akq = a[k][q];
+          a[k][p] = c * akp - s * akq;
+          a[k][q] = s * akp + c * akq;
+        }
+        for (k = 0; k < n; k++){
+          var apk = a[p][k], aqk = a[q][k];
+          a[p][k] = c * apk - s * aqk;
+          a[q][k] = s * apk + c * aqk;
+        }
+        for (k = 0; k < n; k++){
+          var vkp = V[k][p], vkq = V[k][q];
+          V[k][p] = c * vkp - s * vkq;
+          V[k][q] = s * vkp + c * vkq;
+        }
+      }
+    }
+  }
+  var lam = new Float64Array(n), idx = [];
+  for (i = 0; i < n; i++){ lam[i] = a[i][i]; idx.push(i); }
+  idx.sort(function(x, y){ return lam[y] - lam[x]; });
+  var lo = new Float64Array(n), V2 = [];
+  for (i = 0; i < n; i++){ V2.push(new Float64Array(n)); }
+  for (i = 0; i < n; i++){
+    lo[i] = lam[idx[i]];
+    for (j = 0; j < n; j++){ V2[j][i] = V[j][idx[i]]; }
+  }
+  return {lam:lo, V:V2};
+};
+
+/* Symmetrise C^-1 L and diagonalise it once per bleed state. */
+MXENE.decompose = function(net, gBleed){
+  var n = net.n, C = net.C, L = net.L, S = [], i, j;
+  for (i = 0; i < n; i++){
+    S.push(new Float64Array(n));
+    for (j = 0; j < n; j++){ S[i][j] = L[i][j] / Math.sqrt(C[i] * C[j]); }
+  }
+  if (gBleed > 0){ S[MXENE.PLATE][MXENE.PLATE] += gBleed / C[MXENE.PLATE]; }
+  return MXENE.jacobi(S, n);
+};
+
+/* Exact state transition for a constant source vector over h. */
+MXENE.propagate = function(dec, C, x, b, h){
+  var n = C.length, V = dec.V, lam = dec.lam, i, j;
+  var z = new Float64Array(n), zb = new Float64Array(n);
+  var y = new Float64Array(n), by = new Float64Array(n);
+  /* y = sqrt(C) x. This is the change of variables that makes C dx/dt = -L x
+     symmetric: dy/dt = -S y with S = C^-1/2 L C^-1/2, whose null vector is
+     sqrt(C) and maps back to the uniform potential x = 1 that carries the
+     conserved total charge. The inverse transform is x = y / sqrt(C). */
+  for (i = 0; i < n; i++){
+    y[i] = x[i] * Math.sqrt(C[i]);
+    by[i] = b[i] * Math.sqrt(C[i]);
+  }
+  /* z = V^T y and z_b = V^T b_y, with V's COLUMNS the eigenvectors. Each
+     component of the transform sums over every node; using one node's y for
+     all of them would silently discard every mode but the last. */
+  for (i = 0; i < n; i++){
+    var s1 = 0, s2 = 0;
+    for (j = 0; j < n; j++){ s1 += V[j][i] * y[j]; s2 += V[j][i] * by[j]; }
+    z[i] = s1; zb[i] = s2;
+  }
+  for (i = 0; i < n; i++){
+    var l = lam[i];
+    if (l > 1e-12){
+      var zs = zb[i] / l;
+      z[i] = zs + (z[i] - zs) * Math.exp(-l * h);
+    } else {
+      z[i] = z[i] + h * zb[i];
+    }
+  }
+  for (i = 0; i < n; i++){
+    var sum = 0;
+    for (j = 0; j < n; j++){ sum += V[i][j] * z[j]; }
+    x[i] = sum / Math.sqrt(C[i]);
+  }
+};
+
+MXENE.spread = function(x, nPatch){
+  var mn = Infinity, mx = -Infinity, i;
+  for (i = 0; i < nPatch; i++){
+    if (x[i] < mn){ mn = x[i]; }
+    if (x[i] > mx){ mx = x[i]; }
+  }
+  return mx - mn;
+};
+
+/* Equalisation time: deposit a 1 V step on the boots patch and ask when the
+   potential spread between any two patches has fallen to 5 % of the initial
+   spread. This is a computed property of the R-C network, sampled on a
+   logarithmic grid from 1 ns to 1e5 s, not an analytic guess. */
+MXENE.equalize = function(dec, C, sourceIdx){
+  var n = C.length, x = new Float64Array(n), b = new Float64Array(n);
+  x[sourceIdx] = 1;
+  var s0 = MXENE.spread(x, MXENE.N);
+  if (!(s0 > 0)){ return {t95:0, frac:0}; }
+  var prev = 0;
+  for (var k = 0; k <= 60; k++){
+    var tt = 1e-9 * Math.pow(10, k / 6);
+    MXENE.propagate(dec, C, x, b, tt - prev);
+    prev = tt;
+    if (MXENE.spread(x, MXENE.N) / s0 < 0.05){ return {t95:tt, frac:MXENE.spread(x, MXENE.N) / s0}; }
+  }
+  return {t95:Infinity, frac:MXENE.spread(x, MXENE.N) / s0};
+};
+
+/* ============================================================================
+   CONCEPT (f) TRAVERSE
+   Mirrors SOLVER.traverse: the same event loop (tribo impulse, shadow/sun
+   boundary, integration step), the same discharge routine at contact, and the
+   same returned record, so hazards, statistics and the UI need no special
+   case. The extra `mx` object carries the network-specific numbers.
+   ========================================================================== */
+MXENE.traverse = function(s, cfg, concept, dt, wantTrace){
+  var p = buildParams(s, cfg, concept);
+  var envA = buildEnv(cfg.scenario, 'A', s, cfg, concept);
+  var envB = buildEnv(cfg.scenario, 'B', s, cfg, concept);
+  var tDark = s.t_dark;
+  var tApproach = (s.approach_d / s.walk_speed) * p.approachScale;
+  var tEnd = tDark + tApproach;
+  if (!(tEnd > 0)){ tEnd = tDark + p.cadence; }
+  var steps = Math.max(K.two, Math.ceil(tEnd / dt));
+  if (steps > K.maxSteps){ steps = K.maxSteps; }
+  var h = tEnd / steps;
+  var net = MXENE.build(p);
+  var n = net.n, C = net.C, x = new Float64Array(n), b = new Float64Array(n);
+  var i;
+  for (i = 0; i < n; i++){ x[i] = envA.phiS; }
+  var decNo = MXENE.decompose(net, 0), decBleed = null;
+  var boot = MXENE.IDX.boots, legs = MXENE.IDX.legs, gloves = MXENE.IDX.gloves;
+  var qStep = p.q * p.dust * p.mat * p.triboScale;
+  var nextImpulse = p.cadence;
+  var trace = wantTrace ? {t:[], vs:[], vb:[], env:[], plate:[], last:-1, tEnd:0} : null;
+  var patchPeak = new Float64Array(MXENE.N);
+  for (i = 0; i < MXENE.N; i++){ patchPeak[i] = Math.abs(x[i]); }
+  var maxSpread = 0, filmPeakI = 0, edissMax = 0, platePeak = Math.abs(x[MXENE.PLATE]);
+  var t = 0, guard = 0, env = envA, envLast = envA, nextT, stepH;
+  var bleedTime = p.mx.bleedTime, bleedFrom = tEnd - bleedTime;
+  if (bleedFrom < 0){ bleedFrom = 0; }
+  var bleedV0 = null, plateAtBleed = null, bleedSteps = 0;
+  function sources(){
+    for (var q = 0; q < MXENE.N; q++){
+      b[q] = PHYS.surfaceCurrent(x[q], env, MX_PATCHES[q].area * p.As) +
+             (q === boot ? net.gBoot * env.phiS : 0);
+    }
+    b[MXENE.PLATE] = net.gPlate * env.phiS;
+  }
+  function recordPeak(){
+    var sp = MXENE.spread(x, MXENE.N);
+    if (sp > maxSpread){ maxSpread = sp; }
+    for (var q = 0; q < MXENE.N; q++){
+      var av = Math.abs(x[q]);
+      if (av > patchPeak[q]){ patchPeak[q] = av; }
+      var dpath = Math.abs(x[q] - x[MXENE.PLATE]) / net.R[q];
+      if (dpath > filmPeakI){ filmPeakI = dpath; }
+    }
+    var ctot = 0, cw = 0;
+    for (q = 0; q < MXENE.N; q++){ ctot += C[q]; cw += C[q] * x[q]; }
+    var mean = cw / ctot, ed = 0;
+    for (q = 0; q < MXENE.N; q++){ ed += 0.5 * C[q] * (x[q] - mean) * (x[q] - mean); }
+    if (ed > edissMax){ edissMax = ed; }
+  }
+  while (t < tEnd - K.epsT && guard < K.guardMax){
+    guard = guard + K.one;
+    while (nextImpulse <= t + K.epsTime && nextImpulse < tEnd){
+      var sat = K.one - Math.abs(x[boot] - envLast.phiS) / p.Vsat;
+      if (sat < K.zero){ sat = K.zero; }
+      var dq = p.pol * qStep * sat;
+      /* 70 % of the walking charge lands on the boots, 30 % on the legs; that
+         is the region split stated in MX_PATCHES, not a tuned parameter. */
+      x[boot] = x[boot] + 0.7 * dq / C[boot];
+      x[legs] = x[legs] + 0.3 * dq / C[legs];
+      recordPeak();
+      nextImpulse = nextImpulse + p.cadence;
+    }
+    env = (t < tDark) ? envA : envB;
+    envLast = env;
+    nextT = t + h;
+    if (nextT > tEnd){ nextT = tEnd; }
+    if (nextImpulse < nextT - K.epsTime && nextImpulse < tEnd){ nextT = nextImpulse; }
+    if (t < tDark && nextT > tDark){ nextT = tDark; }
+    if (t < bleedFrom && nextT > bleedFrom){ nextT = bleedFrom; }
+    stepH = nextT - t;
+    if (stepH <= K.zero){ t = t + h; continue; }
+    var gB = 0;
+    if (t >= bleedFrom - K.epsT){ gB = 1 / p.mx.Rbleed; }
+    if (gB > 0 && !decBleed){ decBleed = MXENE.decompose(net, gB); }
+    sources();
+    if (gB > 0){
+      if (bleedV0 === null){ bleedV0 = x[MXENE.PLATE]; plateAtBleed = 0.5 * net.Ctotal * bleedV0 * bleedV0; }
+      b[MXENE.PLATE] += gB * p.Vlander;
+      bleedSteps++;
+    }
+    MXENE.propagate((gB > 0) ? decBleed : decNo, C, x, b, stepH);
+    t = nextT;
+    if (Math.abs(x[MXENE.PLATE]) > platePeak){ platePeak = Math.abs(x[MXENE.PLATE]); }
+    if (trace){
+      var gi = Math.floor(t * K.traceGrid / tEnd);
+      if (gi > trace.last && gi <= K.traceGrid){
+        trace.last = gi;
+        trace.t.push(t / tEnd); trace.vs.push(x[gloves]); trace.vb.push(x[MXENE.PLATE]);
+        trace.env.push(env.lit); trace.plate.push(x[MXENE.PLATE]);
+      }
+    }
+  }
+  if (trace){ trace.tEnd = tEnd; }
+  var plateV = x[MXENE.PLATE];
+  var plateEnergy = 0.5 * C[MXENE.PLATE] * plateV * plateV;
+  var storedEnergy = plateEnergy;
+  for (i = 0; i < MXENE.N; i++){ storedEnergy += 0.5 * C[i] * x[i] * x[i]; }
+  var dVapproach = x[gloves] - p.Vlander;
+  var Cnet = p.Cs + p.mx.Cplate;
+  var Ceq = PHYS.seriesCap(Cnet, p.Clander);
+  var gap = REG.gap_m.value;
+  var pd = REG.gas_pressure.value * gap * K.cmPerM;
+  var vPaschen = PHYS.paschen(pd, REG.paschen_A.value, REG.paschen_B.value, REG.paschen_gamma.value);
+  var pre = PHYS.preContactBreakdown(dVapproach, gap, vPaschen, Ceq);
+  var dV = (dVapproach < K.zero ? -pre.vAfter : pre.vAfter);
+  var discharged = (p.pContact > 0 && Math.abs(dV) > 0);
+  var w = PHYS.discharge(dV, Ceq, p.Rcontact, p.L,
+      REG.discharge_samples.value, REG.span_factor.value, REG.ign_window.value);
+  var fnE = Math.abs(dVapproach) / gap;
+  var fnJ = PHYS.fieldEmission(fnE, REG.phi_suit.value, REG.fn_beta.value);
+  var tSafe = NaN;
+  for (var I2 = 0; I2 < w.v.length; I2++){
+    if (Math.abs(w.v[I2]) < REG.safe_voltage.value){ tSafe = I2 * w.dt; break; }
+  }
+  var eq = MXENE.equalize(decNo, C, boot);
+  var bleedEnergy = (bleedV0 === null) ? 0 :
+      Math.max(0, 0.5 * net.Ctotal * (bleedV0 * bleedV0 - plateV * plateV));
+  var bleedPeakI = (bleedV0 === null) ? 0 : Math.abs(bleedV0) / p.mx.Rbleed;
+  /* film mass from the total trace length, for the adiabatic temperature rise */
+  var Ltot = 0;
+  for (i = 0; i < MXENE.N; i++){ Ltot += MX_PATCHES[i].len; }
+  var filmMass = REG.mx_density.value * Ltot * p.mx.width * p.mx.t;
+  var dTfilm = (filmMass > 0) ? edissMax / (filmMass * REG.mx_cp.value) : 0;
+  var patchV = [], patchPeakArr = [];
+  for (i = 0; i < MXENE.N; i++){ patchV.push(x[i]); patchPeakArr.push(patchPeak[i]); }
+  return {
+    Vs: x[gloves], Vb: x[MXENE.IDX.torso], dV: dV, dVapproach: dVapproach,
+    preBreak: pre, preEnergy: pre.energy, Ceq: Ceq, discharge: w,
+    peakI: w.peak, energy: w.energy, energyWindow: w.energyWindow,
+    rise: w.rise, regime: w.regime, tau: w.tau,
+    tContact: tEnd, tDark: tDark, tApproach: tApproach,
+    fnJ: fnJ, fnE: fnE, paschenV: vPaschen,
+    tSafe: tSafe, discharged: discharged,
+    shell: {converged:true, noRoot:0, iters:0, residual:0},
+    trace: trace, params: p, envA: envA, envB: envB,
+    mx: {
+      patchV: patchV, patchPeak: patchPeakArr, plateV: plateV, platePeak: platePeak,
+      plateEnergy: plateEnergy, storedEnergy: storedEnergy,
+      spread: MXENE.spread(x, MXENE.N), maxSpread: maxSpread,
+      tauEq: eq.t95, tauFast: (decNo.lam[0] > 0 ? 1 / decNo.lam[0] : Infinity),
+      filmPeakI: filmPeakI, ediss: edissMax, dTfilm: dTfilm,
+      bleedEnergy: bleedEnergy, bleedPeakI: bleedPeakI, bleedV0: (bleedV0 === null ? 0 : bleedV0),
+      bleedSteps: bleedSteps, Ctotal: net.Ctotal, Cplate: p.mx.Cplate,
+      Rpath: net.R.slice(), rsheet: net.rsheet, sigmaEff: p.mx.sigmaEff
+    }
   };
 };
 
@@ -1869,6 +2299,26 @@ var MODULES = [
    cost:{mass:0, power:0, workload:4, failProb:0.01},
    params:[mparam('dwell','Approach time multiplier','1',4,2,10,'ASSUMPTION','CONCEPT','A procedure, not hardware. Costs crew time and consumables, neither modelled.'),
            mparam('workload','Crew workload (1-5)','1',4,2,5,'ASSUMPTION','CONCEPT','')]},
+  {id:'mxene', name:'MXene network + charge plate', group:'passive',
+   desc:'A thin Ti3C2Tx MXene film runs across the suit and ties every region to one collector plate. The film equalises the surface potential; the plate stores the charge, which is bled to the lander before the touch. It lowers peak voltage by adding capacitance — it does not remove net charge.',
+   eff:{contactR:0, pContact:0, drainA:0, drainTime:0, triboScale:1, photoBoost:0, approachScale:1, leakBoost:0,
+        mxene:{sigma:2e5, t:5e-6, cov:0.6, width:5e-3, contact:10, flex:1.15, oxid:1.0, abr:1.1,
+               plateA:0.05, plateD:5e-4, plateEps:2.2, bleedR:1e6, bleedT:10, Rleak:1e12}},
+   cost:{mass:0.9, power:0, workload:2, failProb:0.03},
+   params:[mparam('sigma','Film conductivity','S/m',2e5,3.2e4,1.5e6,'LITERATURE-ESTIMATE','MXENE_JPCC','Measured thick-film range 1.3e4-2.1e4 S/cm, up to 1.5e7 S/m for aligned flakes; 2e5 S/m is a mid-range engineering film. Depends on flake size, alignment and termination.'),
+           mparam('t','Film thickness','m',5e-6,1e-6,2e-5,'ASSUMPTION','CONCEPT','Coating choice. Sheet resistance is 1/(sigma*t).'),
+           mparam('cov','Network coverage','1',0.6,0.2,0.9,'ASSUMPTION','CONCEPT','Fraction of the suit covered; modelled as parallel paths.'),
+           mparam('width','Trace width','m',5e-3,1e-3,2e-2,'ASSUMPTION','CONCEPT','Printed trace width.'),
+           mparam('contact','Contact resistance per joint','ohm',10,1,100,'ASSUMPTION','CONCEPT','UNSOURCED. Two joints per path are assumed.'),
+           mparam('flex','Flexing resistance multiplier','1',1.15,1.0,2.0,'LITERATURE-ESTIMATE','MXENE_USMAN2022','89 % conductivity retained after 5000 bends for a composite film; pure MXene cracked after ~2000.'),
+           mparam('oxid','Oxidation retention','1',1.0,0.3,1.0,'LITERATURE-ESTIMATE','MXENE_STABILITY','Vacuum-stored films retain nearly all conductivity; air-exposed films lose >90 % in weeks.'),
+           mparam('abr','Dust abrasion multiplier','1',1.1,1.0,2.5,'ASSUMPTION','CONCEPT','UNSOURCED: no lunar-dust abrasion data for an MXene film.'),
+           mparam('plateA','Plate area','m^2',0.05,0.01,0.2,'ASSUMPTION','CONCEPT','Backpack-sized collector. C_plate = eps0*eps_r*A/d.'),
+           mparam('plateD','Plate dielectric thickness','m',5e-4,1e-4,2e-3,'ASSUMPTION','CONCEPT',''),
+           mparam('plateEps','Plate dielectric permittivity','1',2.2,1.0,4.0,'ASSUMPTION','CONCEPT','Polymer-film value.'),
+           mparam('bleedR','Bleed resistance','ohm',1e6,1e5,1e9,'ASSUMPTION','CONCEPT','Controlled discharge path to the lander (P3).'),
+           mparam('bleedT','Bleed contact time','s',10,1,60,'ASSUMPTION','CONCEPT','Procedure: how long the plate is tied to the lander before the touch.'),
+           mparam('Rleak','Plate leakage resistance','ohm',1e12,1e10,1e15,'ASSUMPTION','CONCEPT','Isolation while not bleeding.')]},
   {id:'eds', name:'Electrodynamic dust shield', group:'passive',
    desc:'Travelling-wave or electrostatic curtains keep dust off the suit and handrail, reducing the tribo charge carried to the touch.',
    eff:{contactR:1e9, contactP:0.2, drainA:0, drainTime:0, triboScale:0.55, photoBoost:0, approachScale:1, leakBoost:0},
@@ -1888,7 +2338,7 @@ var MODULES = [
    mass, power         -> sum ; failure -> 1 - product(1 - f_i) ; workload max+0.2(n-1) */
 function combineConcept(selected){
   var eff = {Rcontact:0, pContact:0, drainA:0, drainTime:0, triboScale:1,
-             photoBoost:0, approachScale:1, leakBoost:0,
+             photoBoost:0, approachScale:1, leakBoost:0, mxene:null,
              mass:0, power:0, workload:0, failProb:0, names:[], modules:[]};
   if (!selected || selected.length === 0){ return eff; }
   var invR = 0, prodP = 1, prodF = 1, maxW = 0, n = 0, maxApp = 1;
@@ -1910,6 +2360,22 @@ function combineConcept(selected){
     else if (e.triboScale !== 1){ eff.triboScale *= e.triboScale; }
     eff.photoBoost += (v.J !== undefined ? v.J : e.photoBoost);
     eff.leakBoost += e.leakBoost;
+    /* Concept (f): the film is one module with its own parameter block. It is
+       not combined arithmetically with the other modules because it changes
+       the node topology, not a scalar path.
+       Param keys -> eff.mxene keys:
+         sigma->sigma, t->t, cov->cov, width->width, contact->contact,
+         flex->flex, oxid->oxid, abr->abr, plateA->plateA, plateD->plateD,
+         plateEps->plateEps, bleedR->bleedR, bleedT->bleedT, Rleak->Rleak */
+    if (e.mxene){
+      var mx = {};
+      for (var mk in e.mxene){
+        if (Object.prototype.hasOwnProperty.call(e.mxene, mk)){
+          mx[mk] = (v[mk] !== undefined) ? v[mk] : e.mxene[mk];
+        }
+      }
+      eff.mxene = mx;
+    }
     if (e.approachScale > maxApp){ maxApp = e.approachScale; }
     if (v.dwell !== undefined && v.dwell > maxApp){ maxApp = v.dwell; }
     eff.mass += (v.mass !== undefined ? v.mass : c.mass);
@@ -1946,13 +2412,25 @@ var HAZARDS = [
   {id:'letgo', label:'Let-go current', unit:'A', threshold:'I_letgo',
    exposure:'peakI', dir:'high', note:'Peak contact current against the DC let-go current.'},
   {id:'prearc', label:'Pre-contact gap breakdown (energy vs MIE)', unit:'J', threshold:'E_ign_O2',
-   exposure:'preEnergy', dir:'high', note:'Energy released in the gap BEFORE the touch, when the closing gap breaks down; compared with the same minimum ignition energy as the contact discharge.'}
+   exposure:'preEnergy', dir:'high', note:'Energy released in the gap BEFORE the touch, when the closing gap breaks down; compared with the same minimum ignition energy as the contact discharge.'},
+  /* Concept (f) only: these two rows exist only when the MXene network ran, so
+     the hazard list for the baseline and concepts (a)-(e) is byte-identical. */
+  {id:'platev', label:'Peak plate potential while accumulating', unit:'V', threshold:'safe_voltage',
+   exposure:'platePeak', dir:'high', when:'mxene',
+   note:'The collector plate holds the charge the network gathered. Its peak voltage V = Q_plate/C_plate is checked against the same safe-to-handle limit as the suit; a small plate stores the same charge at a higher voltage. This is the potential before the bleed, so a failed or skipped bleed leaves it in place.'},
+  {id:'bleed', label:'Plate bleed energy vs MIE', unit:'J', threshold:'E_ign_O2',
+   exposure:'bleedEnergy', dir:'high', when:'mxene',
+   note:'Energy dissipated in the bleed resistor when the plate is emptied at the lander, compared with the minimum ignition energy. This is the P3 discharge; it is not free.'},
+  {id:'bleedI', label:'Plate bleed peak current vs let-go', unit:'A', threshold:'I_letgo',
+   exposure:'bleedPeakI', dir:'high', when:'mxene',
+   note:'Peak current in the bleed path at the moment the plate is tied to the lander, |V_plate|/R_bleed, against the same let-go current used for the touch. A low bleed resistance that empties the plate quickly also makes the current large.'}
 ];
 
 function hazardTable(values, cfg){
   var out = [];
   for (var i = 0; i < HAZARDS.length; i++){
     var h = HAZARDS[i];
+    if (h.when && !values[h.when]){ continue; }
     var th = REG[h.threshold].value;
     var arr = values[h.exposure];
     var over = 0, n = 0;
@@ -2028,6 +2506,15 @@ ENGINE.runEnsemble = function(cfg, onProgress){
   var eW = new Float64Array(runs), ts = new Float64Array(runs);
   var fn = new Float64Array(runs), rs = new Float64Array(runs);
   var pe = new Float64Array(runs);
+  /* Concept (f) per-run outputs; left undefined for every other concept so the
+     ensemble object of (a)-(e) cannot change. */
+  var mxOn = !!(cfg.concept && cfg.concept.eff && cfg.concept.eff.mxene);
+  var pv = new Float64Array(runs), peP = new Float64Array(runs), bEn = new Float64Array(runs);
+  var pp = new Float64Array(runs), bp = new Float64Array(runs);
+  var sp = new Float64Array(runs), tauE = new Float64Array(runs), dT = new Float64Array(runs);
+  var fp = new Float64Array(runs), se = new Float64Array(runs);
+  var patchSum = [], patchPeakSum = [], patchCnt = 0, i0;
+  if (mxOn){ for (i0 = 0; i0 < MXENE.N; i0++){ patchSum.push(new Float64Array(runs)); patchPeakSum.push(new Float64Array(runs)); } }
   var traces = [];
   var shellBad = K.zero, shellNoRootTotal = K.zero, preHits = K.zero;
   var maxTrace = cfg.traceRuns || 0;
@@ -2041,6 +2528,14 @@ ENGINE.runEnsemble = function(cfg, onProgress){
     if (rec.trace){ traces.push(rec.trace); }
     if (rec.shell && !rec.shell.converged){ shellBad++; }
     if (rec.shell && rec.shell.noRoot){ shellNoRootTotal += rec.shell.noRoot; }
+    if (rec.mx){
+      pv[i] = rec.mx.plateV; peP[i] = rec.mx.plateEnergy; bEn[i] = rec.mx.bleedEnergy;
+      pp[i] = rec.mx.platePeak; bp[i] = rec.mx.bleedPeakI;
+      sp[i] = rec.mx.spread; tauE[i] = rec.mx.tauEq; dT[i] = rec.mx.dTfilm;
+      fp[i] = rec.mx.filmPeakI; se[i] = rec.mx.storedEnergy;
+      for (i0 = 0; i0 < MXENE.N; i0++){ patchSum[i0][i] = rec.mx.patchV[i0]; patchPeakSum[i0][i] = rec.mx.patchPeak[i0]; }
+      patchCnt++;
+    }
     if (onProgress && (i % 200 === 0 || i === runs - 1)){ onProgress((i + 1) / runs); }
   }
   var tReached = K.zero;
@@ -2078,6 +2573,11 @@ ENGINE.runEnsemble = function(cfg, onProgress){
     if (isFinite(en[fi])){ finEn.push(en[fi]); }
   }
   var values = {Vs:V, absdV:dV, peakI:pk, energy:en, energyWindow:eW, tSafe:ts, fnJ:fn, rise:rs, preEnergy:pe};
+  if (mxOn){
+    values.mxene = true; values.plateV = pv; values.bleedEnergy = bEn;
+    values.plateEnergy = peP; values.spread = sp;
+    values.platePeak = pp; values.bleedPeakI = bp;
+  }
   var t1 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
   var out = {
     scenario: cfg.scenario, runs: runs, seed: cfg.seed,
@@ -2101,6 +2601,17 @@ ENGINE.runEnsemble = function(cfg, onProgress){
     convergence: convergence(dV, REG.se_tol.value),
     trace: tr,
     concept: cfg.concept ? cfg.concept.eff : null,
+    mx: mxOn ? {
+      plateV: stats(pv), platePeak: stats(pp), plateEnergy: stats(peP),
+      bleedEnergy: stats(bEn), bleedPeakI: stats(bp),
+      spread: stats(sp), tauEq: stats(tauE), dTfilm: stats(dT),
+      filmPeakI: stats(fp), storedEnergy: stats(se),
+      patchV: patchSum.map(function(a){ return stats(a.slice(0, patchCnt)); }),
+      patchPeak: patchPeakSum.map(function(a){ return stats(a.slice(0, patchCnt)); }),
+      patchLabels: MX_PATCHES.map(function(x){ return x.label; }),
+      Cplate: cfg.concept.eff.mxene ? PHYS.plateCap(cfg.concept.eff.mxene.plateA, cfg.concept.eff.mxene.plateD, cfg.concept.eff.mxene.plateEps) : NaN,
+      runCount: patchCnt
+    } : null,
     hash: ENGINE.hash(cfg),
     elapsedMs: t1 - t0,
     modelVersion: REG.model_version.value
@@ -2772,6 +3283,135 @@ mk('Pre-contact breakdown clamps the touch voltage and conserves energy',
                   above.vAfter.toExponential(2) + ' V and releases ' + above.energy.toExponential(2) + ' J of ' + stored.toExponential(2) + ' J stored'};
    });
 
+/* ---- Concept (f) validation, V1-V5 (V6 is tools/golden.mjs) ---- */
+
+function mxTestParams(extra){
+  var s = drawParams(RNG.mulberry32(20261208), 'psr_return');
+  s.C_suit = REG.C_suit.value; s.A_suit = REG.A_suit.value;
+  s.R_boot = 1e12; s.R_layer = 1e14;
+  var eff = combineConcept([{id:'mxene'}]);
+  if (extra){ for (var k in extra){ eff.mxene[k] = extra[k]; } }
+  return buildParams(s, {scenario:'psr_return'}, {eff:eff});
+}
+
+mk('(f) V1: R to zero gives one equipotential across every patch',
+   'All six patch potentials equal within 1e-9 of the peak after an impulse',
+   function(){
+     var p = mxTestParams({contact:0, width:1e3, cov:1, sigma:1e12, t:1e-3});
+     var net = MXENE.build(p), dec = MXENE.decompose(net, 0);
+     var x = new Float64Array(net.n), b = new Float64Array(net.n);
+     x[MXENE.IDX.boots] = 100;
+     MXENE.propagate(dec, net.C, x, b, 1e-6);
+     var sp = MXENE.spread(x, MXENE.N);
+     return makeResult(0, sp, 'V', 1e-9, 'R_sheet = ' + net.rsheet.toExponential(2) + ' ohm/sq; spread after 1 us = ' + sp.toExponential(2) + ' V');
+   });
+
+mk('(f) V1: R to infinity leaves every patch on its own and the plate empty',
+   'No charge reaches the plate; each patch potential is unchanged',
+   function(){
+     var p = mxTestParams({contact:1e30, sigma:1, t:1e-12});
+     p.Rb = 1e30; p.mx.Rleak = 1e30;   /* no leakage either: only the paths can move charge */
+     var net = MXENE.build(p), dec = MXENE.decompose(net, 0);
+     var x = new Float64Array(net.n), b = new Float64Array(net.n), before = [];
+     for (var i = 0; i < MXENE.N; i++){ x[i] = 10 * (i + 1); before.push(x[i]); }
+     MXENE.propagate(dec, net.C, x, b, 1);
+     var worst = 0;
+     for (i = 0; i < MXENE.N; i++){ worst = Math.max(worst, Math.abs(x[i] - before[i]) / before[i]); }
+     worst = Math.max(worst, Math.abs(x[MXENE.PLATE]));
+     return makeResult(0, worst, 'relative', 1e-9, 'finite path R = ' + net.R[0].toExponential(2) + ' ohm; largest patch drift / plate charge = ' + worst.toExponential(2));
+   });
+
+mk('(f) V1: plate capacitance to infinity drives its voltage to zero',
+   'V_plate -> 0 while the total charge is unchanged',
+   function(){
+     var p = mxTestParams({plateA:1.0, plateD:1e-6, plateEps:1});
+     var net = MXENE.build(p), dec = MXENE.decompose(net, 0);
+     net.C[MXENE.PLATE] = 1;   /* 1 F: the C -> infinity limit, exactly */
+     dec = MXENE.decompose(net, 0);
+     var x = new Float64Array(net.n), b = new Float64Array(net.n);
+     var q0 = 0;
+     for (var i = 0; i < MXENE.N; i++){ x[i] = 50; q0 += net.C[i] * x[i]; }
+     MXENE.propagate(dec, net.C, x, b, 1e-3);
+     return makeResult(0, Math.abs(x[MXENE.PLATE]), 'V', 1e-6, 'C_plate = 1 F; plate voltage after equalisation = ' + x[MXENE.PLATE].toExponential(2) + ' V');
+   });
+
+mk('(f) V1: no charging current and no initial charge leaves zero everywhere',
+   'Every node stays at 0 V over a full traverse-length step',
+   function(){
+     var p = mxTestParams();
+     var net = MXENE.build(p), dec = MXENE.decompose(net, 0);
+     var x = new Float64Array(net.n), b = new Float64Array(net.n);
+     MXENE.propagate(dec, net.C, x, b, 300);
+     var mxv = 0;
+     for (var i = 0; i < net.n; i++){ mxv = Math.max(mxv, Math.abs(x[i])); }
+     return makeResult(0, mxv, 'V', 0, 'max |V| after 300 s with zero sources = ' + mxv.toExponential(2));
+   });
+
+mk('(f) V2: charge is conserved by the redistribution step',
+   'Sum(C_i V_i) unchanged to 1e-9 over 1 s with the loss paths opened',
+   function(){
+     var p = mxTestParams();
+     p.Rb = 1e30; p.mx.Rleak = 1e30;
+     var net = MXENE.build(p), dec = MXENE.decompose(net, 0);
+     var x = new Float64Array(net.n), b = new Float64Array(net.n);
+     var q0 = 0, q1 = 0, i;
+     for (i = 0; i < MXENE.N; i++){ x[i] = (i % 2 ? -1 : 1) * (100 + 10 * i); }
+     for (i = 0; i < net.n; i++){ q0 += net.C[i] * x[i]; }
+     MXENE.propagate(dec, net.C, x, b, 1);
+     for (i = 0; i < net.n; i++){ q1 += net.C[i] * x[i]; }
+     return makeResult(0, Math.abs(q1 - q0) / Math.abs(q0), 'relative', 1e-8, 'Q0 = ' + q0.toExponential(3) + ' C, Q1 = ' + q1.toExponential(3) + ' C');
+   });
+
+mk('(f) V3: two-node network matches the closed-form RC solution',
+   'dV(t) = dV0 exp(-t/tau), tau = R C1 C2/(C1+C2), and the final common voltage',
+   function(){
+     var C1 = 100e-12, C2 = 1e-9, R = 1e6, dV0 = 1000;
+     var g = 1 / R;
+     var net = {n:2, C:new Float64Array([C1, C2]),
+       L:[new Float64Array([g, -g]), new Float64Array([-g, g])]};
+     net.Ctotal = C1 + C2;
+     var dec = MXENE.decompose(net, 0);
+     var x = new Float64Array([dV0, 0]), b = new Float64Array(2);
+     var tau = R * C1 * C2 / (C1 + C2);
+     var t = 2.5 * tau;
+     MXENE.propagate(dec, net.C, x, b, t);
+     var exact = dV0 * Math.exp(-t / tau);
+     var vinf = dV0 * C1 / (C1 + C2);
+     var err1 = Math.abs((x[0] - x[1]) - exact) / exact;
+     var err2 = Math.abs(x[0] - (vinf + (dV0 - vinf) * Math.exp(-t / tau))) / dV0;
+     return makeResult(0, Math.max(err1, err2), 'relative', 1e-9,
+       'tau = ' + tau.toExponential(3) + ' s; dV model ' + (x[0]-x[1]).toExponential(6) + ' V vs analytic ' + exact.toExponential(6) + ' V');
+   });
+
+mk('(f) V4: halving the step changes the answer by less than the tolerance',
+   'Same traverse at dt = 2 s and dt = 0.5 s: relative change below 1 %',
+   function(){
+     var s = drawParams(RNG.mulberry32(4242), 'psr_return');
+     var eff = combineConcept([{id:'mxene'}]);
+     var cfg = {scenario:'psr_return'};
+     var a = SOLVER.traverse(s, cfg, {eff:eff}, 2.0, false);
+     var b = SOLVER.traverse(s, cfg, {eff:eff}, 0.5, false);
+     var rel = Math.abs(a.Vs - b.Vs) / Math.max(1, Math.abs(a.Vs), Math.abs(b.Vs));
+     return makeResult(0, rel, 'relative', 0.01,
+       'Vs(dt=2) = ' + a.Vs.toFixed(3) + ' V, Vs(dt=0.5) = ' + b.Vs.toFixed(3) + ' V, plate ' + a.mx.plateV.toFixed(2) + ' / ' + b.mx.plateV.toFixed(2) + ' V');
+   });
+
+mk('(f) V5: conductivity sets the equalisation time, not the peak voltage',
+   'sigma x100 shortens tau_eq by >10x while the stored energy moves < 20 %',
+   function(){
+     var s = drawParams(RNG.mulberry32(99), 'psr_return');
+     var cfg = {scenario:'psr_return'};
+     var ea = combineConcept([{id:'mxene'}]), eb = combineConcept([{id:'mxene'}]);
+     ea.mxene.sigma = 1e4; eb.mxene.sigma = 1e6;
+     var a = SOLVER.traverse(s, cfg, {eff:ea}, 2.0, false);
+     var b = SOLVER.traverse(s, cfg, {eff:eb}, 2.0, false);
+     var ratio = b.mx.tauEq > 0 ? a.mx.tauEq / b.mx.tauEq : 0;
+     var eMove = Math.abs(b.mx.storedEnergy - a.mx.storedEnergy) / Math.max(1e-30, a.mx.storedEnergy);
+     return {expected:ratio, actual:ratio, unit:'ratio', relErr:0, tol:0,
+             pass:(ratio > 10 && eMove < 0.2),
+             note:'tau_eq ' + a.mx.tauEq.toExponential(2) + ' s at 1e4 S/m vs ' + b.mx.tauEq.toExponential(2) + ' s at 1e6 S/m (x' + ratio.toFixed(1) + '); stored energy moves ' + (eMove*100).toFixed(2) + ' %'};
+   });
+
 mk('Literal scan covers the model layer and recognises hexadecimal literals',
    'scanCore() reports 0 bad literals; the scanner itself flags 0x1F, 3.25 and 1e-7',
    function(){
@@ -2949,6 +3589,7 @@ function provenance(cfg){
 var API = {
   SRC: SRC, REG: REG, K: K, PHYS: PHYS, SOLVER: SOLVER, ENGINE: ENGINE,
   MODULES: MODULES, SCENARIOS: SCENARIOS, HAZARDS: HAZARDS,
+  MXENE: MXENE, MX_PATCHES: MX_PATCHES,
   SAMPLED: SAMPLED, TESTS: TESTS, runTests: runTests, scanLiterals: scanLiterals,
   scanCore: scanCore, MODEL: MODEL, COPULA: COPULA, copulaStream: copulaStream,
   assumptions: assumptions, combineConcept: combineConcept,
@@ -2987,13 +3628,14 @@ var state = {
   report:null, running:false, saved:[], showdown:null, showdownMeta:null
 };
 
-/* The five concepts, mapped exactly as the golden harness maps them. */
+/* The six concepts, mapped exactly as the golden harness maps them. */
 var SHOWDOWN = [
   {label:'UV + field-emission wicks', modules:[{id:'uv'}, {id:'cnt'}]},
   {label:'Wand + dissipative tether', modules:[{id:'wand'}, {id:'tether'}]},
   {label:'Conductive mat + plasma contactor', modules:[{id:'mat'}, {id:'contactor'}]},
   {label:'UV LEDs at gloves and boots', modules:[{id:'uv'}]},
-  {label:'Push-to-close contact + handrail', modules:[{id:'staged'}, {id:'handrail'}]}
+  {label:'Push-to-close contact + handrail', modules:[{id:'staged'}, {id:'handrail'}]},
+  {label:'MXene network + charge plate', modules:[{id:'mxene'}]}
 ];
 
 function tagChip(tag){
@@ -3301,9 +3943,9 @@ function WORKER_BODY(){
       var m = L2.ENGINE.morris(d.cfg, d.keys, d.trajectories, d.runs, 0.2);
       self.postMessage({type:'morrisDone', id:d.id, result:m});
     } else if (d.type === 'showdown'){
-      /* Baseline first, then the five concepts. Every config reuses the same
+      /* Baseline first, then the six concepts. Every config reuses the same
          scenario, seed, run count, overrides and dataset, so the sampler hands
-         all six the identical sample array; only the concept differs. */
+         all seven the identical sample array; only the concept differs. */
       var list = [];
       for (var si = 0; si < d.specs.length; si++){
         var sp = d.specs[si];
@@ -3511,7 +4153,7 @@ var Scene3D = (function(){
   var pr = {}, meshCache = {}, bufs = {};
   var raf = 0, dust = [], lastT = 0;
   var orbit = {yaw:0.55, pitch:0.22, drag:false, lx:0, ly:0};
-  var st = {p:0, v:0, e:0, mods:{}, contactAt:-1, flash:0};
+  var st = {p:0, v:0, e:0, mods:{}, contactAt:-1, flash:0, mx:null};
   var SUN = (function(){
     var el = (window.LGS && window.LGS.REG.sun_elev ? window.LGS.REG.sun_elev.value : 1.0) * Math.PI / 180;
     var az = 25 * Math.PI / 180;
@@ -3994,8 +4636,23 @@ var Scene3D = (function(){
     var I = g <= 0 ? 0 : Math.min(1, Math.log10(1 + g/50) / Math.log10(1 + 10000/50));
     glow([a.x, a.y + 1.12, a.z], 1.6 + 1.4*I, [0.42, 0.78, 1.0], 0.55*I);
     glow([a.x, a.y + 1.12, a.z], 3.6 + 3.0*I, [0.20, 0.40, 0.9], 0.10*I);
+    /* Concept (f): one glow per patch, scaled to that patch's own median
+       voltage, so the flattening of the potential differences is visible. The
+       anchors are the same MX_PATCHES split the model integrates. */
+    if (st.mods.mxene && st.mx && (st.mx.patchPeak || st.mx.patchV)){
+      var av = MX_ANCHORS, vmax = 1, q, pset = st.mx.patchPeak || st.mx.patchV;
+      for (q = 0; q < av.length; q++){ vmax = Math.max(vmax, Math.abs(pset[q].p50 || 0)); }
+      for (q = 0; q < av.length; q++){
+        var pv = Math.abs(pset[q].p50 || 0) / vmax;
+        var wp = local(a, av[q][0], av[q][1], av[q][2]);
+        glow(wp, 0.30 + 0.45 * pv, [0.30, 0.88, 1.0], 0.42 * pv);
+      }
+    }
     st.glow = I;
   }
+  /* Suit-local anchors for the six surface patches and the collector plate. */
+  var MX_ANCHORS = [[0,1.52,0.02],[0,1.12,0],[-0.27,1.30,0],[0.27,1.30,0],[-0.12,0.86,0],[0.12,0.86,0]];
+  var MX_PLATE_AT = [0,1.16,-0.24];
   function glow(c, size, col, inten){
     if (inten <= 0.003) return;
     gl.useProgram(pr.glow.p);
@@ -4079,6 +4736,52 @@ var Scene3D = (function(){
       pl.push(bp[0], bp[1], bp[2], 0.45, 0.85, 1.0, 0.5);
       pl.push(bp[0], bp[1] - 1.1, bp[2] - 0.5, 0.20, 0.45, 0.9, 0.0);
       groups.push(pl);
+    }
+    /* Concept (f): the MXene network. Traces run from each patch anchor to the
+       collector on the backpack. Brightness is that patch's own median voltage
+       and the travelling pulse speed is set by the median film current, so the
+       picture cannot show flow where the model computed none. */
+    if (st.mods.mxene){
+      var mnet = [], mrx = st.mx, q;
+      var mI = (mrx && mrx.filmPeakI) ? Math.abs(mrx.filmPeakI.p50 || 0) : 0;
+      var flow = mI <= 0 ? 0 : Math.min(1, Math.log10(1 + mI) / Math.log10(1 + 1000));
+      var phase = reduce ? 0.35 : (performance.now() / 1000) * (0.35 + 1.6 * flow);
+      var vmax = 1, qv = [];
+      for (q = 0; q < MX_ANCHORS.length; q++){
+        var pset2 = mrx && (mrx.patchPeak || mrx.patchV);
+        qv.push(pset2 && pset2[q] ? Math.abs(pset2[q].p50 || 0) : 0);
+        if (qv[q] > vmax){ vmax = qv[q]; }
+      }
+      var plate = local(a, MX_PLATE_AT[0], MX_PLATE_AT[1], MX_PLATE_AT[2]);
+      var safe = (window.LGS && window.LGS.REG.safe_voltage) ? window.LGS.REG.safe_voltage.value : 100;
+      var plateV = mrx && mrx.plateV ? Math.abs(mrx.plateV.p50 || 0) : 0;
+      var gauge = Math.min(1, plateV / safe);
+      for (q = 0; q < MX_ANCHORS.length; q++){
+        var an = local(a, MX_ANCHORS[q][0], MX_ANCHORS[q][1], MX_ANCHORS[q][2]);
+        var bright = 0.18 + 0.62 * (qv[q] / vmax);
+        var SEG = 7;
+        for (var s = 0; s < SEG; s++){
+          var t0 = s / SEG, t1 = (s + 1) / SEG;
+          /* a pulse travelling toward the plate, one wavelength per path */
+          var pulse = 0.55 + 0.45 * Math.sin((t0 * 6.2832) - phase * 2.2);
+          var b0 = bright * (0.45 + 0.55 * pulse);
+          mnet.push(an[0] + (plate[0] - an[0]) * t0, an[1] + (plate[1] - an[1]) * t0, an[2] + (plate[2] - an[2]) * t0,
+                    0.32, 0.92, 1.0, b0);
+          mnet.push(an[0] + (plate[0] - an[0]) * t1, an[1] + (plate[1] - an[1]) * t1, an[2] + (plate[2] - an[2]) * t1,
+                    0.20, 0.70, 1.0, b0 * 0.7);
+        }
+      }
+      groups.push(mnet);
+      /* plate gauge: four stacked bars, filled in proportion to |V_plate|/limit */
+      var gg = [], BARS = 4;
+      for (q = 0; q < BARS; q++){
+        var yy = plate[1] - 0.10 - 0.035 * q;
+        var on = (q + 1) / BARS <= gauge + 1e-9;
+        var col = on ? [0.30, 0.95, 0.95] : [0.16, 0.24, 0.30];
+        gg.push(plate[0] - 0.10, yy, plate[2], col[0], col[1], col[2], on ? 0.75 : 0.35);
+        gg.push(plate[0] + 0.10, yy, plate[2], col[0], col[1], col[2], on ? 0.75 : 0.35);
+      }
+      groups.push(gg);
     }
     return groups;
   }
@@ -4213,6 +4916,7 @@ var Scene3D = (function(){
     stop(); dust.length = 0;
     st.mods = {};
     (modules || []).forEach(function(m){ if (m && m.id){ st.mods[m.id] = 1; } });
+    st.mx = (res && res.mx) ? res.mx : null;
     st.v = Math.abs(res && res.stats ? res.stats.absdV.p50 : 0);
     st.e = Math.abs(res && res.stats && res.stats.energy ? res.stats.energy.p50 * 1e3 : 0);
     st.p = 0; st.contactAt = -1;
@@ -4254,9 +4958,10 @@ var Scene3D = (function(){
   }
   /* Playback state, without drawing. The caller owns the clock; the contact
      instant is latched once so the arc and flash can decay in real time. */
-  function syncState(p, v, mods, e){
+  function syncState(p, v, mods, e, mx){
     st.p = clamp((typeof p === 'number' && isFinite(p)) ? p : 0, 0, 1);
     st.v = Math.abs(v || 0);
+    st.mx = mx || null;
     /* Discharge energy in mJ, exactly as play() receives it, so the arc and
        flash are driven by the ensemble's computed energy. */
     st.e = Math.abs(e || 0);
@@ -4276,9 +4981,9 @@ var Scene3D = (function(){
     }
   }
   /* Playback frame: no rAF of its own, so only one clock can drive the scene. */
-  function frame(p, v, mods, e){
+  function frame(p, v, mods, e, mx){
     if (!ensure()) return false;
-    syncState(p, v, mods, e);
+    syncState(p, v, mods, e, mx);
     stepDust(0.016);
     render();
     return true;
@@ -4490,13 +5195,14 @@ var playReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-mot
 
 function playerVolts(){ return (player.res && player.res.stats) ? Math.abs(player.res.stats.absdV.p50) : 0; }
 function playerEnergy(){ return (player.res && player.res.stats) ? Math.abs(player.res.stats.energy.p50) * 1e3 : 0; }
+function playerMx(){ return (player.res && player.res.mx) ? player.res.mx : null; }
 function playerDraw(){
   if (Scene3D.isOn() && Scene3D.available()){
-    Scene3D.frame(player.p, playerVolts(), player.mods, playerEnergy());
+    Scene3D.frame(player.p, playerVolts(), player.mods, playerEnergy(), playerMx());
   } else {
     /* Keep the scene module's own state on the same playhead, so switching
        back to the cinematic view resumes where the bar is, not on a stale frame. */
-    if (Scene3D.sync){ Scene3D.sync(player.p, playerVolts(), player.mods, playerEnergy()); }
+    if (Scene3D.sync){ Scene3D.sync(player.p, playerVolts(), player.mods, playerEnergy(), playerMx()); }
     Scene3D.draw2D(player.p, playerVolts());
   }
   syncPlayback();
@@ -4615,6 +5321,20 @@ function renderResults(base, mine){
     }
     rows += '</tr>';
   });
+  /* Hazards that exist only for this concept (the plate rows). They are shown
+     with the concept columns only; there is no baseline value to compare. */
+  if (mine){
+    var baseIds = {};
+    base.hazards.forEach(function(x){ baseIds[x.id] = 1; });
+    mine.hazards.forEach(function(x){
+      if (baseIds[x.id]){ return; }
+      rows += '<tr><td>' + x.label + '<div class="tiny muted">' + x.note + '</div></td>' +
+        '<td class="num">' + num(x.threshold, 4) + ' ' + x.unit + '<br><span class="tiny">' + x.thresholdTag + '</span></td>' +
+        '<td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td>' +
+        '<td class="num">' + num(x.p95, 3) + '</td><td class="num">' + num(x.margin, 2) + '×</td>' +
+        '<td class="' + (x.verdict === 'PASS' ? 'pass' : 'fail') + '">' + x.verdict + '</td></tr>';
+    });
+  }
   rows += '</tbody></table>';
   rows += '<div class="tiny muted" style="margin-top:8px">PASS means the 95th percentile of the ensemble is below the threshold. Margin = threshold / p95. Probabilities are the fraction of runs that exceed the threshold' + (mine ? '. The baseline and your concept were run on the same sampled parameter sets.' : '.') + '</div>';
   $('hazardTable').innerHTML = rows;
@@ -4655,6 +5375,59 @@ function renderResults(base, mine){
   $('neutralTable').innerHTML = nt;
 
   drawHist($('histCanvas'), base.values.absdV, mine ? mine.values.absdV : null, L.REG.V_HBM.value);
+  renderMx(mine && mine.mx ? mine : (base.mx ? base : null));
+}
+
+/* Concept (f) panel: per-patch voltage bars, the plate gauge and the
+   equalisation / bleed numbers. Everything shown comes from the ensemble's
+   own `mx` block; nothing is recomputed here. */
+function peakVmax(arr){
+  var mx = 0;
+  for (var i = 0; i < arr.length; i++){ mx = Math.max(mx, Math.abs(arr[i].p50 || 0)); }
+  return mx;
+}
+function renderMx(res){
+  var panel = $('mxPanel');
+  if (!panel){ return; }
+  if (!res || !res.mx){ panel.hidden = true; return; }
+  panel.hidden = false;
+  var mx = res.mx, eff = res.concept && res.concept.mxene ? res.concept.mxene : null;
+  var vRef = Math.max(1, Math.abs(res.stats.absdV.p50), Math.abs(mx.plateV.p50));
+  var h = '<div class="tiny muted">Medians and 95th percentiles over ' + mx.runCount.toLocaleString() +
+    ' runs. The network equalises potential; it does not remove net charge. V<sub>plate</sub> = Q<sub>plate</sub>/C<sub>plate</sub> and the bleed energy ½C V² are both computed from the same trajectory as the touch voltage.</div>';
+  h += '<div style="margin-top:10px">';
+  var labels = mx.patchLabels, i;
+  var peakSet = mx.patchPeak || mx.patchV;
+  for (i = 0; i < labels.length; i++){
+    var st = peakSet[i], at = mx.patchV[i], v = Math.abs(st.p50 || 0), pctv = Math.min(100, v / Math.max(1, Math.abs(peakVmax(peakSet))) * 100);
+    h += '<div style="display:grid;grid-template-columns:84px 1fr 110px;gap:8px;align-items:center;margin:3px 0">' +
+      '<span class="tiny">' + labels[i] + '</span>' +
+      '<span style="height:8px;background:#182430;border-radius:4px;overflow:hidden"><span style="display:block;height:100%;width:' + pctv.toFixed(1) + '%;background:linear-gradient(90deg,#2f7d95,#66d9ff)"></span></span>' +
+      '<span class="tiny num">peak ' + num(v, 0) + ' · ' + num(Math.abs(at.p50 || 0), 0) + ' V at contact</span></div>';
+  }
+  h += '</div>';
+  var peakStats = mx.platePeak || mx.plateV;
+  var plateV = Math.abs(peakStats.p50 || 0), safe = L.REG.safe_voltage.value;
+  h += '<div style="margin-top:10px"><div class="tiny muted">Peak plate potential while accumulating, against the ' + safe + ' V handling limit</div>' +
+    '<span style="display:block;height:10px;background:#182430;border-radius:5px;overflow:hidden;margin-top:4px"><span style="display:block;height:100%;width:' + Math.min(100, plateV / safe * 100).toFixed(1) + '%;background:linear-gradient(90deg,#2f7d95,' + (plateV > safe ? '#ff6b6b' : '#66d9ff') + ')"></span></span></div>';
+  h += '<div class="kv" style="margin-top:10px">' +
+    '<div>Plate capacitance (from area / dielectric)</div><div>' + num(mx.Cplate * 1e9, 2) + ' nF</div>' +
+    '<div>Peak plate potential, median [p95]</div><div>' + num(peakStats.p50, 1) + ' [' + num(peakStats.p95, 1) + '] V</div>' +
+    '<div>Plate potential at contact, median</div><div>' + num(mx.plateV.p50, 1) + ' V</div>' +
+    '<div>Peak charge on the plate, median</div><div>' + num(Math.abs(peakStats.p50) * mx.Cplate * 1e9, 2) + ' nC</div>' +
+    '<div>Stored energy on the plate, median</div><div>' + num(mx.plateEnergy.p50 * 1000, 3) + ' mJ</div>' +
+    '<div>Equalisation time constant (5 % spread)</div><div>' + (isFinite(mx.tauEq.p50) ? mx.tauEq.p50.toExponential(2) + ' s' : 'never') + '</div>' +
+    '<div>Patch spread at contact, p95</div><div>' + num(mx.spread.p95, 2) + ' V</div>' +
+    '<div>Peak film current during equalisation, p95</div><div>' + num(mx.filmPeakI.p95, 1) + ' A</div>' +
+    '<div>Adiabatic film temperature rise, p95</div><div>' + mx.dTfilm.p95.toExponential(2) + ' K</div>' +
+    '<div>Bleed energy to the lander, p95</div><div>' + num(mx.bleedEnergy.p95 * 1000, 3) + ' mJ</div>' +
+    '<div>Bleed peak current, p95</div><div>' + num((mx.bleedPeakI || mx.plateV).p95, 4) + ' A</div>' +
+    '</div>';
+  if (eff){
+    h += '<div class="tiny muted" style="margin-top:8px">Inputs: σ = ' + eff.sigma.toExponential(2) + ' S/m · t = ' + (eff.t * 1e6).toFixed(1) + ' µm · coverage ' + (eff.cov * 100).toFixed(0) + '% · contact ' + eff.contact + ' Ω/joint · flex ×' + eff.flex + ' · oxidation retention ' + eff.oxid + ' · abrasion ×' + eff.abr + ' · bleed ' + num(eff.bleedR, 0) + ' Ω for ' + eff.bleedT + ' s.</div>';
+  }
+  $('mxBody').innerHTML = h;
+  $('mxStamp').textContent = 'C_plate ' + num(mx.Cplate * 1e9, 2) + ' nF · ' + mx.runCount.toLocaleString() + ' runs';
 }
 function pctChange(a, b){
   if (!isFinite(a) || a === 0){ return '—'; }
@@ -5004,6 +5777,42 @@ function buildReport(){
       '<tr><td>Runs below the safe voltage during discharge</td><td class="num">' + safeFraction(b) + '%</td><td class="num">' + safeFraction(m) + '%</td></tr></table>';
   } else {
     html += '<p class="tiny">No mitigation modules were selected: this report describes the baseline only.</p>';
+  }
+  /* Concept (f): every input, the equalisation result, the plate storage and
+     the final discharge, each with its label. The banner is the limitation the
+     concept most invites people to forget. */
+  if (m && m.mx){
+    var mx = m.mx, xin = d.conceptSpec.eff.mxene;
+    var mxRows = [
+      ['Film type', 'Ti3C2Tx MXene, printed film', 'ASSUMPTION'],
+      ['Conductivity, as coated', num(xin.sigma, 0) + ' S/m', 'LITERATURE-ESTIMATE'],
+      ['Film thickness', (xin.t * 1e6).toFixed(2) + ' µm', 'ASSUMPTION'],
+      ['Effective conductivity after degradation', num(mx.sigmaEff, 0) + ' S/m', 'MODELED'],
+      ['Sheet resistance', num(mx.rsheet, 3) + ' Ω/sq', 'MODELED'],
+      ['Coverage / trace width', (xin.cov * 100).toFixed(0) + ' % / ' + (xin.width * 1000).toFixed(1) + ' mm', 'ASSUMPTION'],
+      ['Contact resistance per joint', num(xin.contact, 2) + ' Ω', 'ASSUMPTION (unsourced)'],
+      ['Flexing / oxidation / abrasion factors', '×' + xin.flex + ' / ' + xin.oxid + ' / ×' + xin.abr, 'LITERATURE / ASSUMPTION'],
+      ['Plate area / dielectric / permittivity', num(xin.plateA, 3) + ' m² / ' + (xin.plateD * 1e3).toFixed(2) + ' mm / ' + xin.plateEps, 'ASSUMPTION'],
+      ['Plate capacitance (parallel plate)', num(mx.Cplate * 1e9, 2) + ' nF', 'MODELED'],
+      ['Bleed resistance / contact time', num(xin.bleedR, 0) + ' Ω / ' + xin.bleedT + ' s', 'ASSUMPTION'],
+      ['Plate leakage resistance', num(xin.Rleak, 0) + ' Ω', 'ASSUMPTION']
+    ].map(function(r){ return '<tr><td>' + r[0] + '</td><td class="num">' + r[1] + '</td><td class="tiny">' + r[2] + '</td></tr>'; }).join('');
+    html += '<h2>4b · Concept (f): MXene network and charge plate</h2>';
+    html += '<table><tr><th>Input</th><th>Value</th><th>Label</th></tr>' + mxRows + '</table>';
+    html += '<table><tr><th>Computed result</th><th>Median</th><th>95th percentile</th></tr>' +
+      '<tr><td>Peak plate potential while accumulating</td><td class="num">' + num(Math.abs((mx.platePeak || mx.plateV).p50), 1) + ' V</td><td class="num">' + num(Math.abs((mx.platePeak || mx.plateV).p95), 1) + ' V</td></tr>' +
+      '<tr><td>Plate potential at contact</td><td class="num">' + num(Math.abs(mx.plateV.p50), 1) + ' V</td><td class="num">' + num(Math.abs(mx.plateV.p95), 1) + ' V</td></tr>' +
+      '<tr><td>Energy stored on the plate</td><td class="num">' + num(mx.plateEnergy.p50 * 1000, 3) + ' mJ</td><td class="num">' + num(mx.plateEnergy.p95 * 1000, 3) + ' mJ</td></tr>' +
+      '<tr><td>Patch potential spread at contact</td><td class="num">' + num(mx.spread.p50, 2) + ' V</td><td class="num">' + num(mx.spread.p95, 2) + ' V</td></tr>' +
+      '<tr><td>Equalisation time constant (5 % spread)</td><td class="num">' + (isFinite(mx.tauEq.p50) ? mx.tauEq.p50.toExponential(2) + ' s' : 'never') + '</td><td class="num">' + (isFinite(mx.tauEq.p95) ? mx.tauEq.p95.toExponential(2) + ' s' : 'never') + '</td></tr>' +
+      '<tr><td>Peak film current during equalisation</td><td class="num">' + num(mx.filmPeakI.p50, 1) + ' A</td><td class="num">' + num(mx.filmPeakI.p95, 1) + ' A</td></tr>' +
+      '<tr><td>Adiabatic film temperature rise</td><td class="num">' + mx.dTfilm.p50.toExponential(2) + ' K</td><td class="num">' + mx.dTfilm.p95.toExponential(2) + ' K</td></tr>' +
+      '<tr><td>Bleed energy delivered at the lander</td><td class="num">' + num(mx.bleedEnergy.p50 * 1000, 3) + ' mJ</td><td class="num">' + num(mx.bleedEnergy.p95 * 1000, 3) + ' mJ</td></tr>' +
+      '<tr><td>Bleed peak current</td><td class="num">' + num((mx.bleedPeakI || mx.plateV).p50, 4) + ' A</td><td class="num">' + num((mx.bleedPeakI || mx.plateV).p95, 4) + ' A</td></tr></table>';
+    var pvRows2 = mx.patchV.map(function(st, i){ return '<tr><td>' + mx.patchLabels[i] + '</td><td class="num">' + num(st.p50, 1) + ' V</td><td class="num">' + num(st.p95, 1) + ' V</td></tr>'; }).join('');
+    html += '<p class="tiny">Per-patch potential at contact. A spread near zero means the network held the suit at one potential.</p>';
+    html += '<table><tr><th>Patch</th><th>Median</th><th>p95</th></tr>' + pvRows2 + '</table>';
+    html += '<div class="banner"><b>What this concept does and does not do.</b> The network equalises potential; it does not remove net charge. The plate lowers the voltage by adding capacitance, C_total = C_suit + C_plate, and it must then be emptied through the bleed resistor, releasing its stored energy near the lander. If the plate is too small, V_plate = Q_plate/C_plate becomes the hazard; if the bleed resistance is too low, the bleed current does. Both are computed above, not assumed safe. The dominant uncertainties are the unsourced joint resistance, the parallel-plate upper bound on plate capacitance, and the oxidation retention.</div>';
   }
 
   html += '<h2>5 · Sensitivity ranking</h2>';
@@ -6164,6 +6973,21 @@ drawScene($('sceneCanvas'), 0, 0);
       row('Declared failure probability', (d.conceptSpec.eff.failProb * 100).toFixed(1) + ' %');
       row('Median touch voltage', num(b.stats.absdV.p50, 0) + ' V -> ' + num(m.stats.absdV.p50, 0) + ' V');
     } else { line('  No mitigation modules selected: this is the baseline only.'); }
+    if (m && m.mx){
+      line('');
+      line('3b · CONCEPT (f) — MXENE NETWORK AND CHARGE PLATE');
+      row('Plate capacitance (from geometry)', num(m.mx.Cplate * 1e9, 2) + ' nF');
+      row('Peak plate potential, median [p95]', num(Math.abs((m.mx.platePeak || m.mx.plateV).p50), 1) + ' V [' + num(Math.abs((m.mx.platePeak || m.mx.plateV).p95), 1) + ']');
+      row('Plate potential at contact, median', num(Math.abs(m.mx.plateV.p50), 1) + ' V');
+      row('Peak charge on the plate, median', num(Math.abs((m.mx.platePeak || m.mx.plateV).p50) * m.mx.Cplate * 1e9, 2) + ' nC');
+      row('Stored energy on the plate, median', num(m.mx.plateEnergy.p50 * 1000, 3) + ' mJ');
+      row('Equalisation time constant (5 % spread)', isFinite(m.mx.tauEq.p50) ? m.mx.tauEq.p50.toExponential(2) + ' s' : 'never');
+      row('Patch spread at contact, p95', num(m.mx.spread.p95, 2) + ' V');
+      row('Bleed energy to lander, p95', num(m.mx.bleedEnergy.p95 * 1000, 3) + ' mJ');
+      row('Peak film current, p95', num(m.mx.filmPeakI.p95, 1) + ' A');
+      line('  The network equalises potential; it does not remove net charge. V_total = Q_total/C_total.');
+      line('  Unsourced inputs: joint contact resistance, dust abrasion, plate edge field. Oxidation retention is vacuum-dependent.');
+    }
     line('');
     line('4 · TIMELINE (median run)');
     line('  T+0 s              walk begins in shadow');

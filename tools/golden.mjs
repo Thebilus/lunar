@@ -5,7 +5,7 @@
  *   node tools/golden.mjs --write    # record/refresh tests/golden.json
  *   node tools/golden.mjs --list     # print the recorded cases
  *
- * Twelve cases: two scenarios x (baseline + the five mitigation concepts).
+ * Fourteen cases: two scenarios x (baseline + the six mitigation concepts).
  * Each case records the contact potential, peak suit potential, charge at
  * contact, discharge energy, time to the safe voltage and the verdict.
  * The core is extracted from lunar_ground_sim.html exactly as the self-test
@@ -47,7 +47,8 @@ const CONFIGS = {
   'b_wand_tether': [{ id: 'wand' }, { id: 'tether' }],
   'c_conductive_network_emitter': [{ id: 'mat' }, { id: 'contactor' }],
   'd_uv_gloves_boots': [{ id: 'uv' }],
-  'e_push_to_close': [{ id: 'staged' }, { id: 'handrail' }]
+  'e_push_to_close': [{ id: 'staged' }, { id: 'handrail' }],
+  'f_mxene_network': [{ id: 'mxene' }]
 };
 const SCENARIOS = ['psr_return', 'sunlit'];
 
