@@ -8,6 +8,10 @@
  * Fourteen cases: two scenarios x (baseline + the six mitigation concepts).
  * Each case records the contact potential, peak suit potential, charge at
  * contact, discharge energy, time to the safe voltage and the verdict.
+ * The concept-(f) cases additionally record the five numbers that concept is
+ * judged on, so a change in the plate model cannot pass unnoticed: plate peak
+ * potential (p95), bleed energy (p95), bleed peak current (p95), equalisation
+ * time constant (median) and film peak current (p95).
  * The core is extracted from lunar_ground_sim.html exactly as the self-test
  * does, so this runs headless with no browser, no npm and no dependencies.
  *
@@ -66,6 +70,21 @@ function statsOf(e) {
   };
 }
 
+/* The concept-(f) verdict is decided by these five numbers (platev, bleed and
+   bleedI hazard rows, the equalisation time and the film heating screen), so
+   they are part of the freeze, p95 where the hazard is a tail event. Cases
+   without concept (f) have no mx block and record nothing here. */
+function mxStatsOf(e) {
+  if (!e.mx) return {};
+  return {
+    platePeakV95: e.mx.platePeak.p95,
+    bleedEnergyMJ95: e.mx.bleedEnergy.p95 * 1e3,
+    bleedPeakIA95: e.mx.bleedPeakI.p95,
+    tauEqS: e.mx.tauEq.p50,
+    filmPeakIA95: e.mx.filmPeakI.p95
+  };
+}
+
 /* Same classification the verdict banner uses (max exceedance + ignition margin). */
 function verdictOf(e) {
   let p = 0, ign = null;
@@ -95,6 +114,7 @@ for (const scenario of SCENARIOS) {
     const e = L.ENGINE.runEnsemble(cfg, null);
     const out = { id: `${scenario}/${name}`, scenario, concept: name, modules: mods.map(m => m.id), runs: RUNS, seed: SEED, hash: e.hash };
     for (const [k, v] of Object.entries(statsOf(e))) out[k] = round(v);
+    for (const [k, v] of Object.entries(mxStatsOf(e))) out[k] = round(v);
     out.verdict = verdictOf(e);
     cases.push(out);
   }
@@ -127,7 +147,9 @@ if (write || !fs.existsSync(goldenPath)) {
 const prev = JSON.parse(fs.readFileSync(goldenPath, 'utf8'));
 const byId = new Map(prev.cases.map(c => [c.id, c]));
 let diffs = 0;
-const numeric = ['contactV', 'contactV95', 'peakV', 'peakVmax', 'chargeNC', 'energyMJ', 'energyP95MJ', 'tSafeS', 'tSafeNever'];
+const numeric = ['contactV', 'contactV95', 'peakV', 'peakVmax', 'chargeNC', 'energyMJ', 'energyP95MJ', 'tSafeS', 'tSafeNever',
+  /* concept (f) only; absent on both sides for the other cases */
+  'platePeakV95', 'bleedEnergyMJ95', 'bleedPeakIA95', 'tauEqS', 'filmPeakIA95'];
 for (const c of cases) {
   const p = byId.get(c.id);
   if (!p) { console.log(`MISSING  ${c.id}`); diffs++; continue; }

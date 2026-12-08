@@ -544,6 +544,12 @@ safe voltage or verdict. `tests/golden.json` was re-recorded with `--write` and 
 fourteen cases (the twelve plus concept (f) in both scenarios). The old→new hashes are in the
 commit message.
 
+The concept-(f) cases also freeze the five numbers the concept is judged on, so the plate model
+cannot drift while the suit voltage stays put: `platePeakV95` (the `platev` hazard exposure),
+`bleedEnergyMJ95` and `bleedPeakIA95` (the `bleed` and `bleedI` hazard rows), `tauEqS` (the
+equalisation time constant, median) and `filmPeakIA95` (the film heating screen). They are absent
+from the other twelve cases and compare as equal only when both sides are absent.
+
 ### 13.7 What concept (f) does, and when it helps
 
 Default inputs, `psr_return`, 500 runs: the touch voltage falls from 1224 V (median) to 28 V and

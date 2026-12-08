@@ -153,6 +153,11 @@
       "energyP95MJ": 0.000523628534169,
       "tSafeS": 0,
       "tSafeNever": 0,
+      "platePeakV95": 2913.50013101,
+      "bleedEnergyMJ95": 8.53930725571,
+      "bleedPeakIA95": 0.00288529018015,
+      "tauEqS": 1.46779926762e-8,
+      "filmPeakIA95": 29.5453451415,
       "verdict": "UNSAFE"
     },
     {
@@ -302,6 +307,11 @@
       "energyP95MJ": 0.000540579758034,
       "tSafeS": 0,
       "tSafeNever": 1,
+      "platePeakV95": 2744.70780758,
+      "bleedEnergyMJ95": 7.64370598421,
+      "bleedPeakIA95": 0.00274469980886,
+      "tauEqS": 1.46779926762e-8,
+      "filmPeakIA95": 29.545647505,
       "verdict": "UNSAFE"
     }
   ]
