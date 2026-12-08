@@ -568,3 +568,43 @@ bleed rows make visible. Where it does not: a small plate turns the same charge 
 voltage, and a fast bleed turns the stored energy into a spark at the lander. The network itself
 equalises the suit in tens of nanoseconds at the default film, so its contribution is to make the
 whole suit one node, not to remove charge.
+
+### 13.8 Scene visuals: what was wrong and what they show now
+
+The first build drew the (f) overlay only in world space and only ever looked at it in a 341 px
+canvas, where the suit is about 40 px tall. Inspected at 1440 x 1000 with the suit at ~110 px,
+three things were wrong, and all three are fixed:
+
+1. **The plate gauge could not be seen or read.** It was four 0.2 m bars on the backpack, behind
+   the torso and drawn with the depth test on, so it was occluded; it was also driven by
+   `plateV` (the potential *at contact*, which is ~5e-8 V once the bleed has emptied the plate),
+   so it was empty at every playhead even when the plate had peaked at 738 V. It is now a DOM
+   readout inside the scene figure: `Plate peak` in volts plus four bars, one per decade from
+   10 V to 10 kV, with the 100 V handling limit bar turning amber. It shows the accumulation
+   peak, which is the quantity the `platev` hazard is about, and it stays legible at every camera
+   and every window size.
+2. **The traces were invisible.** Single-pixel additive lines drawn straight from each patch to
+   the backpack ran through the white suit, where they wash out; nothing was visible at any zoom.
+   They are now routed through a point pushed 0.42 m away from the plate, so each trace arcs
+   outside the silhouette, and they are drawn as an overlay (depth test off) with a bead at the
+   midpoint of each segment. Brightness still follows that patch's own median voltage, and the
+   travelling pulse speed follows the median film current, so the picture cannot show flow where
+   the model computed none.
+3. **Two anchors were in the wrong place.** "Gloves" sat at shoulder height on the right arm and
+   "boots" at thigh height, because the six anchors had been spread left/right to avoid overlap.
+   They are now at the helmet, chest, upper arm, hand, thigh and foot.
+
+A **Close-up** camera was added to the existing camera row for the same reason: at the landscape
+framing (Cinematic, Wide) the whole suit is 40-110 px, so a per-patch overlay is a few pixels by
+construction. The overlay is unchanged in the other views; the readout appears only when a
+concept-(f) result is loaded and disappears when it is not.
+
+Not shown: per-run variation (the scene uses medians), the bleed current pulse in time (only the
+report and the panel show it), and any geometry of the printed traces that the model does not
+have. The overlay is labelled "Illustration" in the figure.
+
+Checked in the Cloud browser at 1440 x 1000: readout renders `Plate peak 755 V` with two of four
+bars lit and the 100 V bar amber for a 300-run (f) ensemble; six patch bars at the medians
+(47 % x4, 55 %, 100 % of the largest); traces visible in Close-up; readout hidden after clearing
+the concept and re-running. Not checked: Firefox or Safari WebGL, touch devices, and the readout
+at the 360 px breakpoint beyond its placement rules.

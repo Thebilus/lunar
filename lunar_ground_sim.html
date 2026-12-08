@@ -270,6 +270,20 @@ footer .disclaimer{color:#c3d2e6;font-size:11.5px}
 .scene-tag{font:10px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:3px;
   background:rgba(2,5,10,.66);border:1px solid rgba(120,160,210,.35);color:#cfe0f7}
 .scene-tag.live{color:#7ef0b0;border-color:#1d4c36}
+.scene-mx{position:absolute;right:8px;top:32px;z-index:2;pointer-events:none;
+  font:10px/1.45 var(--mono);color:#bfe9ff;background:rgba(6,14,22,.72);
+  border:1px solid #1b3a4b;border-radius:6px;padding:5px 7px;min-width:150px}
+.scene-mx[hidden]{display:none}
+.scene-mx b{color:#eaf6ff;font-weight:600}
+.scene-mx .mx-bars{display:flex;gap:3px;margin:3px 0 2px}
+.scene-mx .mx-bars i{display:block;width:23px;height:7px;border-radius:2px;background:#16232e;border:1px solid #22394a}
+.scene-mx .mx-bars i.on{background:#63e2ff;border-color:#63e2ff}
+.scene-mx .mx-bars i.warn{background:#ffa64d;border-color:#ffa64d}
+.scene-mx .mx-scale{color:#7f9db1;font-size:9px}
+.scene-mx .mx-patch{display:grid;grid-template-columns:46px 1fr;gap:2px 6px;margin-top:4px}
+.scene-mx .mx-patch span{color:#93b7cc}
+.scene-mx .mx-patch u{display:block;height:4px;margin-top:4px;background:#16232e;border-radius:2px;text-decoration:none;overflow:hidden}
+.scene-mx .mx-patch u b{display:block;height:100%;background:#63e2ff}
 .scene-cam{position:absolute;left:8px;bottom:8px;display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100% - 16px);z-index:2}
 .scene-cam .cam{appearance:none;font:10.5px/1.4 var(--mono);letter-spacing:.04em;padding:3px 7px;border-radius:5px;cursor:pointer;
   background:rgba(6,12,20,.78);border:1px solid #2a4364;color:#a9bdd6}
@@ -478,10 +492,17 @@ footer .disclaimer{color:#c3d2e6;font-size:11.5px}
             <span class="scene-tag">Illustration</span>
             <span class="scene-tag live" id="sceneLive">idle</span>
           </div>
+          <div class="scene-mx" id="sceneMx" hidden>
+            <div><span>Plate peak</span> <b id="sceneMxV">—</b></div>
+            <div class="mx-bars" id="sceneMxBars"><i></i><i></i><i></i><i></i></div>
+            <div class="mx-scale">10 V · 100 V limit · 1 kV · 10 kV</div>
+            <div class="mx-patch" id="sceneMxPatch"></div>
+          </div>
           <div class="scene-cam" role="group" aria-label="Scene camera">
             <button type="button" class="cam" data-cam="cinematic" aria-pressed="true">Cinematic</button>
             <button type="button" class="cam" data-cam="wide" aria-pressed="false">Wide</button>
             <button type="button" class="cam" data-cam="helmet" aria-pressed="false">Helmet</button>
+            <button type="button" class="cam" data-cam="close" aria-pressed="false">Close-up</button>
             <button type="button" class="cam" data-cam="orbit" aria-pressed="false">Orbit</button>
             <button type="button" class="cam" id="sceneReplay">Replay</button>
             <button type="button" class="cam" id="sceneSimple" aria-pressed="false">Simple view</button>
@@ -4509,6 +4530,11 @@ var Scene3D = (function(){
       var f = norm([hp[0]-head[0], hp[1]-head[1], hp[2]-head[2]]);
       return {eye:[head[0] + f[0]*0.22, head[1] + 0.02, head[2] + f[2]*0.22], target:hp, fov: 76};
     }
+    if (mode === 'close'){
+      /* Close-up of the suit: the traces, the patch glows and the plate gauge
+         are a few pixels at the landscape framing, so they need their own view. */
+      return {eye:[a.x + 1.35, a.y + 1.75, a.z + 2.35], target:[a.x, a.y + 1.02, a.z], fov: 46};
+    }
     if (mode === 'orbit'){
       var r = 7.5, y = orbit.pitch, x = orbit.yaw;
       return {eye:[a.x + r*Math.cos(y)*Math.sin(x), a.y + 1.0 + r*Math.sin(y), a.z + r*Math.cos(y)*Math.cos(x)],
@@ -4642,16 +4668,29 @@ var Scene3D = (function(){
     if (st.mods.mxene && st.mx && (st.mx.patchPeak || st.mx.patchV)){
       var av = MX_ANCHORS, vmax = 1, q, pset = st.mx.patchPeak || st.mx.patchV;
       for (q = 0; q < av.length; q++){ vmax = Math.max(vmax, Math.abs(pset[q].p50 || 0)); }
+      var platePt = local(a, MX_PLATE_AT[0], MX_PLATE_AT[1], MX_PLATE_AT[2]);
       for (q = 0; q < av.length; q++){
         var pv = Math.abs(pset[q].p50 || 0) / vmax;
         var wp = local(a, av[q][0], av[q][1], av[q][2]);
-        glow(wp, 0.30 + 0.45 * pv, [0.30, 0.88, 1.0], 0.42 * pv);
+        glow(wp, 0.16 + 0.10 * pv, [0.30, 0.88, 1.0], 0.10 + 0.32 * pv);
+        /* beads on the same outside-the-body path as the line, so the conduit
+           reads at any zoom instead of being one blended pixel */
+        var ox = wp[0] - platePt[0], oz = wp[2] - platePt[2], ol = Math.sqrt(ox*ox + oz*oz) || 1;
+        var mid = [wp[0] + ox/ol*0.42, wp[1] + 0.06, wp[2] + oz/ol*0.42];
+        var beads = [
+          [(wp[0] + mid[0])/2, (wp[1] + mid[1])/2, (wp[2] + mid[2])/2],
+          mid,
+          [(mid[0] + platePt[0])/2, (mid[1] + platePt[1])/2, (mid[2] + platePt[2])/2]
+        ];
+        for (var bi = 0; bi < beads.length; bi++){
+          glow(beads[bi], 0.042, [0.32, 0.92, 1.0], (0.12 + 0.26 * pv));
+        }
       }
     }
     st.glow = I;
   }
   /* Suit-local anchors for the six surface patches and the collector plate. */
-  var MX_ANCHORS = [[0,1.52,0.02],[0,1.12,0],[-0.27,1.30,0],[0.27,1.30,0],[-0.12,0.86,0],[0.12,0.86,0]];
+  var MX_ANCHORS = [[0,1.54,0.02],[0,1.15,0.04],[-0.28,1.22,0],[0.30,0.92,0.06],[-0.13,0.62,0],[0.13,0.12,0.05]];
   var MX_PLATE_AT = [0,1.16,-0.24];
   function glow(c, size, col, inten){
     if (inten <= 0.003) return;
@@ -4683,6 +4722,10 @@ var Scene3D = (function(){
       var verts = groups[i];
       if (!verts.length) continue;
       pushLine(b, verts);
+      /* Overlay groups (the concept-(f) traces) are drawn on top of the suit
+         instead of being hidden by it: they are an instrument reading, not
+         geometry. */
+      if (verts.overlay){ gl.disable(gl.DEPTH_TEST); } else { gl.enable(gl.DEPTH_TEST); }
       var A0 = A(pr.line,'aPos'), A1 = A(pr.line,'aCol'), A2 = A(pr.line,'aA');
       gl.bindBuffer(gl.ARRAY_BUFFER, b.b);
       gl.enableVertexAttribArray(A0); gl.vertexAttribPointer(A0, 3, gl.FLOAT, false, 28, 0);
@@ -4690,6 +4733,7 @@ var Scene3D = (function(){
       gl.enableVertexAttribArray(A2); gl.vertexAttribPointer(A2, 1, gl.FLOAT, false, 28, 24);
       gl.drawArrays(gl.LINES, 0, b.n);
     }
+    gl.enable(gl.DEPTH_TEST);
     gl.depthMask(true); gl.disable(gl.BLEND);
   }
   function fieldLines(a){
@@ -4753,35 +4797,30 @@ var Scene3D = (function(){
         if (qv[q] > vmax){ vmax = qv[q]; }
       }
       var plate = local(a, MX_PLATE_AT[0], MX_PLATE_AT[1], MX_PLATE_AT[2]);
-      var safe = (window.LGS && window.LGS.REG.safe_voltage) ? window.LGS.REG.safe_voltage.value : 100;
-      var plateV = mrx && mrx.plateV ? Math.abs(mrx.plateV.p50 || 0) : 0;
-      var gauge = Math.min(1, plateV / safe);
       for (q = 0; q < MX_ANCHORS.length; q++){
         var an = local(a, MX_ANCHORS[q][0], MX_ANCHORS[q][1], MX_ANCHORS[q][2]);
         var bright = 0.18 + 0.62 * (qv[q] / vmax);
-        var SEG = 7;
+        /* Route each trace through a point pushed away from the plate, so it
+           runs outside the suit silhouette instead of through it: a conductor
+           drawn inside a white body is invisible at any sane zoom. */
+        var ox = an[0] - plate[0], oz = an[2] - plate[2], ol = Math.sqrt(ox*ox + oz*oz) || 1;
+        var mid = [an[0] + ox/ol*0.42, an[1] + 0.06, an[2] + oz/ol*0.42];
+        var path = [an, mid, plate], SEG = 10;
         for (var s = 0; s < SEG; s++){
-          var t0 = s / SEG, t1 = (s + 1) / SEG;
+          var seg = s < SEG/2 ? 0 : 1;
+          var t0 = (s % (SEG/2)) / (SEG/2), t1 = (s % (SEG/2) + 1) / (SEG/2);
+          var p0 = path[seg], p1 = path[seg + 1];
           /* a pulse travelling toward the plate, one wavelength per path */
           var pulse = 0.55 + 0.45 * Math.sin((t0 * 6.2832) - phase * 2.2);
-          var b0 = bright * (0.45 + 0.55 * pulse);
-          mnet.push(an[0] + (plate[0] - an[0]) * t0, an[1] + (plate[1] - an[1]) * t0, an[2] + (plate[2] - an[2]) * t0,
-                    0.32, 0.92, 1.0, b0);
-          mnet.push(an[0] + (plate[0] - an[0]) * t1, an[1] + (plate[1] - an[1]) * t1, an[2] + (plate[2] - an[2]) * t1,
-                    0.20, 0.70, 1.0, b0 * 0.7);
+          var b0 = bright * (0.34 + 0.30 * pulse);
+          mnet.push(p0[0] + (p1[0] - p0[0]) * t0, p0[1] + (p1[1] - p0[1]) * t0, p0[2] + (p1[2] - p0[2]) * t0,
+                    0.34, 0.94, 1.0, b0);
+          mnet.push(p0[0] + (p1[0] - p0[0]) * t1, p0[1] + (p1[1] - p0[1]) * t1, p0[2] + (p1[2] - p0[2]) * t1,
+                    0.22, 0.72, 1.0, b0 * 0.75);
         }
       }
+      mnet.overlay = true;
       groups.push(mnet);
-      /* plate gauge: four stacked bars, filled in proportion to |V_plate|/limit */
-      var gg = [], BARS = 4;
-      for (q = 0; q < BARS; q++){
-        var yy = plate[1] - 0.10 - 0.035 * q;
-        var on = (q + 1) / BARS <= gauge + 1e-9;
-        var col = on ? [0.30, 0.95, 0.95] : [0.16, 0.24, 0.30];
-        gg.push(plate[0] - 0.10, yy, plate[2], col[0], col[1], col[2], on ? 0.75 : 0.35);
-        gg.push(plate[0] + 0.10, yy, plate[2], col[0], col[1], col[2], on ? 0.75 : 0.35);
-      }
-      groups.push(gg);
     }
     return groups;
   }
@@ -4873,6 +4912,40 @@ var Scene3D = (function(){
     cv2d.style.display = 'block';
   }
 
+
+  /* Concept-(f) instrument: a crisp DOM readout inside the figure. The suit is
+     only ~70 px tall at the landscape framing, so a plate gauge drawn in world
+     space was a handful of blended pixels nobody could read; this follows the
+     established scene-tag overlay and stays legible at every camera and size. */
+  var mxSig = '';
+  function renderSceneMx(){
+    var el = document.getElementById('sceneMx');
+    if (!el) return;
+    var on = !!(st.mods.mxene && st.mx);
+    el.hidden = !on;
+    if (!on) return;
+    var pk = st.mx.platePeak ? Math.abs(st.mx.platePeak.p50 || 0) : 0;
+    var ps = st.mx.patchPeak || st.mx.patchV || [];
+    var lbl = st.mx.patchLabels || [];
+    var sig = pk.toPrecision(3) + '|' + ps.map(function(x){ return (x.p50 || 0).toPrecision(3); }).join(',');
+    if (sig === mxSig) return;
+    mxSig = sig;
+    document.getElementById('sceneMxV').textContent = (pk >= 10000 ? (pk/1000).toFixed(1) + ' kV' : (pk >= 1000 ? (pk/1000).toFixed(2) + ' kV' : pk.toFixed(0) + ' V'));
+    var bars = document.getElementById('sceneMxBars').children;
+    var th = [10, 100, 1000, 10000];
+    for (var i = 0; i < bars.length; i++){
+      bars[i].className = pk >= th[i] ? (i === 1 ? 'warn' : 'on') : '';
+    }
+    var vmax = 1;
+    for (var j = 0; j < ps.length; j++){ vmax = Math.max(vmax, Math.abs(ps[j].p50 || 0)); }
+    var rows = [];
+    for (var j2 = 0; j2 < ps.length; j2++){
+      var pc = Math.min(100, Math.abs(ps[j2].p50 || 0) / vmax * 100);
+      rows.push('<span>' + (lbl[j2] || '') + '</span><u><b style="width:' + pc.toFixed(0) + '%"></b></u>');
+    }
+    document.getElementById('sceneMxPatch').innerHTML = rows.join('');
+  }
+
   function render(){
     if (!gl) return;
     var a = astro();
@@ -4900,6 +4973,7 @@ var Scene3D = (function(){
         flash.style.opacity = age < dur ? String((0.10 + 0.55*Aamp) * Math.sin(Math.PI * age / dur)) : '0';
       }
     }
+    renderSceneMx();
     var live = document.getElementById('sceneLive');
     if (live){
       live.textContent = st.contactAt >= 0 ? ('contact · ' + st.v.toFixed(0) + ' V · ' + st.e.toPrecision(2) + ' mJ') :
@@ -4965,6 +5039,7 @@ var Scene3D = (function(){
     /* Discharge energy in mJ, exactly as play() receives it, so the arc and
        flash are driven by the ensemble's computed energy. */
     st.e = Math.abs(e || 0);
+    if (typeof renderSceneMx === 'function'){ renderSceneMx(); }
     if (mods){
       st.mods = {};
       for (var i = 0; i < mods.length; i++){ if (mods[i] && mods[i].id){ st.mods[mods[i].id] = 1; } }
