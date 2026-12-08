@@ -608,3 +608,33 @@ bars lit and the 100 V bar amber for a 300-run (f) ensemble; six patch bars at t
 (47 % x4, 55 %, 100 % of the largest); traces visible in Close-up; readout hidden after clearing
 the concept and re-running. Not checked: Firefox or Safari WebGL, touch devices, and the readout
 at the 360 px breakpoint beyond its placement rules.
+
+### 13.9 Phone width (320 and 360 px)
+
+At 360 px the figure is 343 px wide and, with the 3:1 canvas, only 219 px tall. The first readout
+was 194 x 152 px: it covered most of the picture, sat on top of the camera row (hiding the new
+Close-up button), and the live tag pill wrapped so that "CONTACT" spilled outside its border.
+The 1:1 canvas also meant the suit was about 10 px tall, so no camera could make the traces
+readable.
+
+Fixes, all in the `max-width:600px` rules plus one 2D guard:
+
+- The readout becomes one line: `Plate peak` value plus the four decade bars, 9 px type, no
+  padding-heavy box. The per-patch bars and the scale legend are hidden at this size; the
+  Results panel still shows them.
+- It is placed at `top:52px`, below the tag row, because at 320 px the two tag pills stack into
+  two rows; tags get `white-space:nowrap` so they wrap as whole pills instead of splitting a word
+  across the border.
+- The WebGL and 2D canvases use a 4:3 frame below 600 px instead of 3:1, so the same Close-up
+  camera frames a suit about 90 px tall instead of 10 px.
+- The camera row already left the artwork and flowed underneath it at this width; tighter padding
+  keeps all seven buttons in two rows so Close-up is visible and not pushed off.
+- The 2D schematic no longer draws its own charge meter, its two captions or the lander label
+  when the canvas is narrower than 420 px, because those sat exactly under the overlay tags and
+  readout; the live pill carries the same numbers there.
+
+Checked at 320, 360 and 1440 px in the Cloud browser: no element rect intersects another
+(readout vs tags vs camera row vs canvas bounds), the document does not scroll horizontally, the
+readout renders `Plate peak 696 V` with two of four bars lit and the 100 V bar amber, and the
+desktop layout is unchanged (full readout with patch bars at `top:32px`). The core digest is still
+`b652a77c95d0`, so the golden cases were not re-recorded.
