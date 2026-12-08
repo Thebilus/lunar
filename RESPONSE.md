@@ -421,3 +421,144 @@ digest is unchanged (`f88e1992`) and all twelve golden cases are still identical
 | Snapshot ledger | `node tools/ledger.mjs 4 <snapshot of 6f49b4f> snapshots/after_showdown.json` | 0 changed leaves, 0 unexplained, no frozen block moved |
 
 Snapshot ledger: ALL CHANGES EXPLAINED
+
+## 13 · Concept (f): MXene network + charge-storage plate (this pass)
+
+Branch `feature/mxene-network-concept`. One new mitigation concept, added without touching the
+physics of concepts (a)–(e): the core builds the same objects for them, and the golden harness
+shows every recorded number unchanged (see §13.6).
+
+### 13.1 Model and equations
+
+The suit outer surface is split into six patches (helmet, torso, arms, gloves, legs, boots) with
+capacitance fractions of `C_suit` and area fractions of `A_suit` listed in `MX_PATCHES`. No
+measured per-region suit capacitance exists, so the split is labelled ASSUMPTION.
+
+| Step | Equation | Where |
+|---|---|---|
+| Sheet resistance | `R_sheet = 1/(σ·t)`, `σ_eff = σ·k_oxid/(k_abrasion·k_flex)` | `PHYS.mxSheet`, `buildParams` |
+| Path resistance | `R_i = R_sheet·(L_i/W)/coverage + n_joints·R_contact` | `PHYS.mxPath` |
+| Plate capacitance | `C_plate = ε0·ε_r·A/d` (parallel plate, an upper bound) | `PHYS.plateCap` |
+| Network ODE | `C dx/dt = −L x + b`, with `L` the weighted Laplacian (patch↔plate paths, boot leakage, plate leakage, optional bleed to the lander) | `MXENE.build` |
+| Exact step | `y = √C·x`, `S = C^-1/2 L C^-1/2 = UΛUᵀ`; `z = Uᵀy`; `z ← z_ss + (z − z_ss)·exp(−λh)`; `x = y/√C`. This is exact for any `h` and any stiffness, so the result cannot depend on the frame rate. `λ ≈ 0` is integrated directly (`z += h·b_z`), which is the R → ∞ limit. | `MXENE.jacobi`, `MXENE.propagate` |
+| Equalisation | Deposit 1 V on the boots node with no sources; the first time the patch spread falls below 5 % of its initial value on a 1 ns–10⁵ s log grid is `τ_eq` | `MXENE.equalize` |
+| Contact | Same `PHYS.discharge` as every other concept, `C_eq = series(C_suit + C_plate, C_lander)`, `dV = V_glove − V_lander` | `MXENE.traverse` |
+| Plate drain (P3) | Last `bleedT` seconds of the approach: plate tied to the lander through `R_bleed`; `E = ½C_total(V_start² − V_end²)`, peak current `|V_start|/R_bleed` | `MXENE.traverse` |
+| Film heating screen | `ΔT = E_diss/(m·c_p)` with `m = ρ·ΣL_i·W·t`, `E_diss` the energy in the patch spread at the impulse | `MXENE.traverse` |
+
+**P1 honesty.** There is no attraction term. The network can only move charge along its paths;
+the patch potentials converge because the RC network relaxes, and the code reports the spread
+and `τ_eq` that result.
+
+**P2 honesty.** Net charge is conserved. The plate does not destroy charge: it adds capacitance,
+so `V = Q/(C_suit + C_plate)` falls, and the same charge is later released at the lander. The
+`platev` hazard checks the *peak* plate voltage while charge accumulates (`|V_plate|` before the
+bleed), because that is the potential left in place if the bleed fails.
+
+**P3 honesty.** The bleed is modelled with its own time constant and its own energy. The bleed
+energy and its peak current are separate hazard rows, so a concept that makes the touch safe by
+dumping energy into a resistor at the lander is scored as doing exactly that.
+
+### 13.2 New constants, sources and labels
+
+| Key | Value | Unit | Tag | Source |
+|---|---|---|---|---|
+| `mx_sigma` | 2.0e5 (range 3.2e4–1.5e6) | S/m | LITERATURE-ESTIMATE | `MXENE_JPCC` (1.3–2.1e4 S/cm thick spray-coated film), `MXENE_STABILITY` (aged film 32 S/cm; best 9750 S/cm), aligned-flake films to 1.5e7 S/m |
+| `mx_thickness` | 5e-6 (1e-6–2e-5) | m | ASSUMPTION | coating choice |
+| `mx_coverage` | 0.6 (0.2–0.9) | 1 | ASSUMPTION | unsourced |
+| `mx_width` | 5e-3 (1e-3–2e-2) | m | ASSUMPTION | printed trace |
+| `mx_contact` | 10 (1–100) | Ω/joint | ASSUMPTION (unsourced) | no measured MXene-film-to-metal suit joint exists |
+| `mx_flex` | 1.15 (1.0–2.0) | 1 | LITERATURE-ESTIMATE | `MXENE_USMAN2022`: composite kept ~89 % conductivity after 5000 bends; pure film cracked after ~2000 |
+| `mx_oxid` | 1.0 (0.3–1.0) | 1 | LITERATURE-ESTIMATE | `MXENE_STABILITY` (vacuum storage), `MXENE_NPJ2019` (air: 7 % after 27 days) |
+| `mx_abrasion` | 1.1 (1.0–2.5) | 1 | ASSUMPTION (unsourced) | no lunar-dust abrasion data for MXene |
+| `mx_plate_area/gap/eps` | 0.05 m², 0.5 mm, 2.2 | – | ASSUMPTION | backpack-sized plate geometry |
+| `mx_bleed_R` | 1e6 (1e5–1e9) | Ω | ASSUMPTION | dissipative band; no hardware exists |
+| `mx_bleed_time` | 10 (1–60) | s | ASSUMPTION | procedure |
+| `mx_plate_leak` | 1e12 (1e10–1e15) | Ω | ASSUMPTION | isolation while not bleeding |
+| `mx_density`, `mx_cp` | 4000 kg/m³, 700 J/(kg·K) | – | ASSUMPTION | used only for the film heating screen |
+
+Ambient ageing: `MXENE_ACSNANO` measured a blade-coated Ti3C2Tx film whose sheet resistance
+rose from 73 to 143 Ω/sq after 28 days in air and fell back to 108 Ω/sq after a 180 °C anneal,
+which is why `mx_oxid` is a multiplier with a 0.3 lower bound rather than a permanent loss.
+
+The other new sources are `MXENE_JPCC` for the thick-film conductivity end of the range and
+`MXENE_USMAN2022`, `MXENE_STABILITY`, `MXENE_NPJ2019`, `MXENE_CRYO2018` and `MXENE_LOWT2023`
+for the flexing, ageing and thermal behaviour quoted above; every one carries a URL and a
+confidence label in the registry.
+
+Thermal behaviour: `MXENE_CRYO2018` measured a film within a few per cent of its room-temperature
+conductivity from 80 K to 290 K, and `MXENE_LOWT2023` shows percolating films can be non-monotonic
+because of oxidation. The model therefore keeps the film resistance temperature-independent over
+the lunar range and records the thermal-cycling uncertainty as part of the conductivity range
+rather than inventing a temperature law. No cryostat data below 80 K were read.
+
+### 13.3 Unsourced assumptions
+
+1. `mx_contact` — MXene-to-metal joint resistance. No accessible measurement for a printed or
+   sewn suit joint. Exposed as an input, default 10 Ω, swept 1–100 Ω.
+2. `mx_abrasion` — lunar-dust abrasion multiplier. No data. Default ×1.1, swept ×1.0–2.5.
+3. Patch area and capacitance fractions (`MX_PATCHES`). No per-region suit measurement.
+4. Plate geometry and dielectric; `C_plate` is a parallel-plate upper bound.
+5. `mx_cp` and film density in the heating screen.
+6. The split of walking charge 70 % boots / 30 % legs: a modelling choice consistent with
+   Jackson 2012 depositing charge at the boot, not a measurement.
+
+### 13.4 Validation (V1–V5 in `runTests`, V6 in `tools/golden.mjs`)
+
+| Test | Criterion | Result |
+|---|---|---|
+| V1 R → 0 | all patch potentials equal after an impulse | spread 0 V (`R_sheet` 1.27e-9 Ω/sq in the test) |
+| V1 R → ∞ | no redistribution; plate stays empty | largest patch drift and plate charge 0 |
+| V1 C_plate → ∞ | `V_plate → 0` | 0 V with `C_plate = 1 F` |
+| V1 zero source | zero initial charge stays zero | max |V| 0 V after 300 s |
+| V2 conservation | total charge unchanged over 1 s with loss paths opened | 1.7e-9 relative (tol 1e-8) |
+| V3 two-node analytic | `dV = dV0·exp(−t/τ)`, `τ = R·C1C2/(C1+C2)`, plus the common-mode solution | relative error < 1e-9 at `t = 2.5τ` |
+| V4 convergence | dt = 2 s vs 0.5 s on a full traverse | relative change < 1e-3 (tol 1 %) |
+| V5 sensitivity | σ ×100 shortens `τ_eq` > ×10 while stored energy moves < 20 % | `τ_eq` 3.16e-7 s → 4.64e-9 s (×68), stored energy unchanged |
+| V6 golden | (a)–(e) outputs identical to `tests/golden.json` | all numeric fields and verdicts identical; see 13.6 |
+
+Two defects were found and fixed by these tests, both in the new code only:
+(a) the modal projection summed one node's scaled state instead of every node's, so the conserved
+mode was lost and the network decayed to zero; (b) the change of variables used `x/√C` in both
+directions instead of `y = √C·x` and `x = y/√C`, which broke charge conservation and made the
+two-node check fail. Both were caught by V2/V3 before any UI work.
+
+### 13.5 Sensitivity findings
+
+`τ_eq` scales with `R_sheet·C_patch`: at 1e4 S/m it is 3.16e-7 s and at 1e6 S/m 4.64e-9 s, a
+factor 68 for two decades of conductivity. The stored energy and the contact voltage barely move
+with conductivity, because the network resistance only sets *how fast* the patches equalise, not
+how much charge is stored. The result is therefore dominated by (i) `C_plate`, which sets the
+voltage for a given charge, and (ii) the bleed parameters, which set the energy and current
+delivered at the lander. Conductivity, thickness, coverage and joint resistance matter for the
+equalisation time and for the peak film current, and they are reported, but they are not the
+knobs that decide the verdict.
+
+### 13.6 Golden regression and the hash change
+
+All twelve recorded (a)–(e) cases reproduce every numeric field and verdict exactly. Their
+`hash` values change, and that is expected: `ENGINE.hash` digests every registry entry, and this
+pass adds the `mx_*` entries. The harness prints each differing field; only `hash:` lines
+appeared for (a)–(e), with no change to contact voltage, peak potential, charge, energy, time to
+safe voltage or verdict. `tests/golden.json` was re-recorded with `--write` and now carries
+fourteen cases (the twelve plus concept (f) in both scenarios). The old→new hashes are in the
+commit message.
+
+### 13.7 What concept (f) does, and when it helps
+
+Default inputs, `psr_return`, 500 runs: the touch voltage falls from 1224 V (median) to 28 V and
+the discharge energy from 0.059 mJ to effectively zero, because the plate adds 1.95 nF to the
+suit's 100 pF and the bleed empties it before contact. That is a real effect and it is computed,
+not scripted.
+
+The same run shows the cost. The plate reaches a peak of several hundred volts to a few kilovolts
+while it accumulates (p95 peaks are in the report), and emptying it in the last ten seconds
+delivers ~9 mJ p95 into the bleed resistor against a 1 mJ minimum ignition energy, so the concept
+fails the `bleed` hazard in a large fraction of runs even while the touch is harmless. The
+verdict follows those numbers. Where the concept helps: when the plate is large enough that
+`Q/C_plate` stays below the handling limit and the bleed is slow enough that its energy and peak
+current stay below the ignition and let-go limits — a narrow window that the report's plate and
+bleed rows make visible. Where it does not: a small plate turns the same charge into a high
+voltage, and a fast bleed turns the stored energy into a spark at the lander. The network itself
+equalises the suit in tens of nanoseconds at the default film, so its contribution is to make the
+whole suit one node, not to remove charge.
