@@ -1,0 +1,5316 @@
+{
+ "best": {
+  "genes": [
+   4888422.188845913,
+   3926451.497275454,
+   2.280176688860209e-08,
+   0.01700136750100414,
+   0.000176582249611385,
+   0.0013889390762093785,
+   125.60336721418938,
+   2.444262096634835,
+   1.4816226647206792,
+   1.0,
+   149.0
+  ],
+  "spec": {
+   "R_series_ohm": 4888422.188845913,
+   "R_sq_ohm_sq": 3926451.497275454,
+   "t_s_m": 2.280176688860209e-08,
+   "D_layer_m": 0.01700136750100414,
+   "d_clamp_m": 0.000176582249611385,
+   "r_tip_m": 0.0013889390762093785,
+   "V_clamp_V": 125.60336721418938,
+   "P_uv_W": 2.444262096634835,
+   "L_wand_m": 1.4816226647206792,
+   "n_cart": 1,
+   "mask": 149,
+   "topology": "skin+clamp+tether+reuse",
+   "modules": [
+    "dissipative skin",
+    "field-emission clamp",
+    "wand/tether bond",
+    "reusable interface"
+   ]
+  },
+  "round": 1
+ },
+ "round": 5,
+ "three_priors": {
+  "pessimistic": {
+   "R": 0.9835642359800876,
+   "ci_lo": 0.9797965452466133,
+   "ci_hi": 0.9873713018187353,
+   "se": 0.0019323713680125588,
+   "ess": 3043.250765806574,
+   "n": 3072,
+   "prior": "pessimistic",
+   "Emax_worst": 5.498858293085266,
+   "Emax_device_worst": 2.9172951969185174e-05,
+   "worst": {
+    "scenario": [
+     181030.01330580024,
+     3.329891967773438e-10,
+     18.104610649090596,
+     21.982827176030643,
+     1.6903262128664471,
+     0.8654321289062501,
+     11367.476432980342,
+     0.0019505681692464452,
+     19050415.74253596,
+     9105360812.443623,
+     121.19946388982899,
+     703.9884881459835,
+     0.15000000000000002
+    ],
+    "result": {
+     "E_max": 5.498858293085266,
+     "E_tip": 2.492838413415859e-07,
+     "E_exposed": 5.498858293085266,
+     "E_flash": 0.0,
+     "E_pre": 0.0,
+     "E_rail": 0.0,
+     "p_direct": 0.009949998779296868,
+     "V_body": 1611.177177957954,
+     "I_peak": 5.5024530828387635e-06,
+     "duration": 0.487514010821351,
+     "mass": 3.987648648662323,
+     "power": 1.7082057941129756e-06,
+     "V_eff": 1611.177177957954,
+     "V_gap": 181734.00179394623,
+     "arc_length": 0.0,
+     "C_node": 1.9206026372628033e-13,
+     "C_sheet": 3.751994971047244e-14,
+     "pass": false,
+     "fail": [
+      "direct-contact",
+      "energy"
+     ],
+     "target_met": true
+    }
+   },
+   "fail_counts": {
+    "direct-contact": 50,
+    "energy": 50
+   },
+   "n_energy_fail_device": 0,
+   "I_peak_worst": 0.0002994115358808016,
+   "duration_worst": 21.950524973852424,
+   "mass": 4.495241360005852,
+   "target_R": 0.998685138878407
+  },
+  "nominal": {
+   "R": 0.9957267013548227,
+   "ci_lo": 0.993696412961761,
+   "ci_hi": 0.9977663886241356,
+   "se": 0.0010382781761496499,
+   "ess": 3043.250765806574,
+   "n": 3072,
+   "prior": "nominal",
+   "Emax_worst": 1.6544756314073428,
+   "Emax_device_worst": 1.9038382699238398e-05,
+   "worst": {
+    "scenario": [
+     128530.70506929263,
+     2.00206298828125e-10,
+     4.613329287965399,
+     5.7868852143649345,
+     19.00777435583745,
+     0.45368041992187497,
+     11205686.718283165,
+     0.010141611670808386,
+     21623324.846610088,
+     7259657882.8512945,
+     260.0421017736436,
+     29.4290315666229,
+     0.05
+    ],
+    "result": {
+     "E_max": 1.6544756314073428,
+     "E_tip": 4.462250755440638e-08,
+     "E_exposed": 1.6544756314073428,
+     "E_flash": 0.0,
+     "E_pre": 0.0,
+     "E_rail": 0.0,
+     "p_direct": 0.008875314331054686,
+     "V_body": 750.9315178893985,
+     "I_peak": 8.572354912021209e-07,
+     "duration": 0.8768956804342962,
+     "mass": 2.433173333071208,
+     "power": 1.7082057941129756e-06,
+     "V_eff": 750.9315178893985,
+     "V_gap": 128560.13410085926,
+     "arc_length": 0.0,
+     "C_node": 1.582644241159906e-13,
+     "C_sheet": 3.7241101001827196e-15,
+     "pass": false,
+     "fail": [
+      "direct-contact",
+      "energy"
+     ],
+     "target_met": true
+    }
+   },
+   "fail_counts": {
+    "direct-contact": 13,
+    "energy": 13
+   },
+   "n_energy_fail_device": 0,
+   "I_peak_worst": 0.00029939837704135716,
+   "duration_worst": 15.671186112468291,
+   "mass": 4.495241360005852,
+   "target_R": 0.998685138878407
+  },
+  "optimistic": {
+   "R": 0.9990138541588053,
+   "ci_lo": 0.9979337064859499,
+   "ci_hi": 1.0,
+   "se": 0.0005509120961291637,
+   "ess": 3043.250765806574,
+   "n": 3072,
+   "prior": "optimistic",
+   "Emax_worst": 1.0579221695838192,
+   "Emax_device_worst": 1.4102192048285032e-05,
+   "worst": {
+    "scenario": [
+     88136.06393921096,
+     2.7223083496093753e-10,
+     1.028670308221211,
+     19.046101017996584,
+     0.6806836935313214,
+     0.749859619140625,
+     1022913012.3784963,
+     0.0005596192772818577,
+     9391486.22741269,
+     5709165914.607823,
+     159.45616826925144,
+     24.26447462279201,
+     0.015
+    ],
+    "result": {
+     "E_max": 1.0579221695838192,
+     "E_tip": 1.244450662589597e-07,
+     "E_exposed": 1.0579221695838192,
+     "E_flash": 0.0,
+     "E_pre": 0.0,
+     "E_rail": 0.0,
+     "p_direct": 0.0014630685424804684,
+     "V_body": 1224.623746572788,
+     "I_peak": 1.0878572888539268e-06,
+     "duration": 1.5322797781394772,
+     "mass": 3.5513308151924576,
+     "power": 1.7082057941129756e-06,
+     "V_eff": 1224.623746572788,
+     "V_gap": 88160.32841383375,
+     "arc_length": 0.0,
+     "C_node": 1.6595957952985739e-13,
+     "C_sheet": 1.1419265514049491e-14,
+     "pass": false,
+     "fail": [
+      "direct-contact",
+      "energy"
+     ],
+     "target_met": true
+    }
+   },
+   "fail_counts": {
+    "direct-contact": 3,
+    "energy": 3
+   },
+   "n_energy_fail_device": 0,
+   "I_peak_worst": 0.00039962078544569617,
+   "duration_worst": 5.154716633647468,
+   "mass": 4.495241360005852,
+   "target_R": 0.9953979860744244
+  }
+ },
+ "leaderboard": [
+  {
+   "genes": [
+    85788802.40201259,
+    1512112.2934142041,
+    2e-08,
+    0.01578015030062216,
+    0.00016236455131670075,
+    0.0002,
+    444.82241561447324,
+    1.096707785140529,
+    0.5503161960085716,
+    4.0,
+    29.0
+   ],
+   "topology": "skin+clamp+uv+tether",
+   "mask": 29,
+   "R_pess": 0.986211417844422,
+   "Emax": 3.356720030885208e-05,
+   "Emax_any": 6.6126094311570425,
+   "mass": 4.126641958657659,
+   "obj": [
+    -0.986211417844422,
+    0.8203728721819045,
+    4.126641958657659,
+    8.8
+   ],
+   "spec": {
+    "R_series_ohm": 85788802.40201259,
+    "R_sq_ohm_sq": 1512112.2934142041,
+    "t_s_m": 2e-08,
+    "D_layer_m": 0.01578015030062216,
+    "d_clamp_m": 0.00016236455131670075,
+    "r_tip_m": 0.0002,
+    "V_clamp_V": 444.82241561447324,
+    "P_uv_W": 1.096707785140529,
+    "L_wand_m": 0.5503161960085716,
+    "n_cart": 4,
+    "mask": 29,
+    "topology": "skin+clamp+uv+tether",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond"
+    ]
+   }
+  },
+  {
+   "genes": [
+    85788802.40201259,
+    1512112.2934142041,
+    2e-08,
+    0.01578015030062216,
+    0.00016236455131670075,
+    0.00020516879660661497,
+    444.82241561447324,
+    1.096707785140529,
+    0.5503161960085716,
+    4.0,
+    29.0
+   ],
+   "topology": "skin+clamp+uv+tether",
+   "mask": 29,
+   "R_pess": 0.986211417844422,
+   "Emax": 3.358041003360137e-05,
+   "Emax_any": 6.6126094311570425,
+   "mass": 4.126641958657659,
+   "obj": [
+    -0.986211417844422,
+    0.8203728721819045,
+    4.126641958657659,
+    8.8
+   ],
+   "spec": {
+    "R_series_ohm": 85788802.40201259,
+    "R_sq_ohm_sq": 1512112.2934142041,
+    "t_s_m": 2e-08,
+    "D_layer_m": 0.01578015030062216,
+    "d_clamp_m": 0.00016236455131670075,
+    "r_tip_m": 0.00020516879660661497,
+    "V_clamp_V": 444.82241561447324,
+    "P_uv_W": 1.096707785140529,
+    "L_wand_m": 0.5503161960085716,
+    "n_cart": 4,
+    "mask": 29,
+    "topology": "skin+clamp+uv+tether",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond"
+    ]
+   }
+  },
+  {
+   "genes": [
+    428821145.6222544,
+    4703325.887248433,
+    4.4649161534004226e-08,
+    0.01774130423894061,
+    0.0001477399636441953,
+    0.00022529076121325384,
+    375.87460444762564,
+    0.09571347534413116,
+    0.8488387959339811,
+    4.0,
+    31.0
+   ],
+   "topology": "skin+cart+clamp+uv+tether",
+   "mask": 31,
+   "R_pess": 0.984375,
+   "Emax": 7.248454873874269e-07,
+   "Emax_any": 2.0409582042068304,
+   "mass": 6.273203430602522,
+   "obj": [
+    -0.984375,
+    -6.139754560500274,
+    6.273203430602522,
+    23.34326044090507
+   ],
+   "spec": {
+    "R_series_ohm": 428821145.6222544,
+    "R_sq_ohm_sq": 4703325.887248433,
+    "t_s_m": 4.4649161534004226e-08,
+    "D_layer_m": 0.01774130423894061,
+    "d_clamp_m": 0.0001477399636441953,
+    "r_tip_m": 0.00022529076121325384,
+    "V_clamp_V": 375.87460444762564,
+    "P_uv_W": 0.09571347534413116,
+    "L_wand_m": 0.8488387959339811,
+    "n_cart": 4,
+    "mask": 31,
+    "topology": "skin+cart+clamp+uv+tether",
+    "modules": [
+     "dissipative skin",
+     "swap cartridge",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond"
+    ]
+   }
+  },
+  {
+   "genes": [
+    103423141.54861479,
+    4466044.145295099,
+    2.3313910439566806e-08,
+    0.015216342785607356,
+    0.00010891944435391135,
+    0.0003324951826350372,
+    505.47456100207245,
+    1.2027003881503768,
+    0.7466827030434634,
+    4.0,
+    31.0
+   ],
+   "topology": "skin+cart+clamp+uv+tether",
+   "mask": 31,
+   "R_pess": 0.984375,
+   "Emax": 1.434237522938453e-06,
+   "Emax_any": 2.0409582042068304,
+   "mass": 5.856181800236835,
+   "obj": [
+    -0.984375,
+    -5.843378919547352,
+    5.856181800236835,
+    23.34326044090507
+   ],
+   "spec": {
+    "R_series_ohm": 103423141.54861479,
+    "R_sq_ohm_sq": 4466044.145295099,
+    "t_s_m": 2.3313910439566806e-08,
+    "D_layer_m": 0.015216342785607356,
+    "d_clamp_m": 0.00010891944435391135,
+    "r_tip_m": 0.0003324951826350372,
+    "V_clamp_V": 505.47456100207245,
+    "P_uv_W": 1.2027003881503768,
+    "L_wand_m": 0.7466827030434634,
+    "n_cart": 4,
+    "mask": 31,
+    "topology": "skin+cart+clamp+uv+tether",
+    "modules": [
+     "dissipative skin",
+     "swap cartridge",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond"
+    ]
+   }
+  },
+  {
+   "genes": [
+    85788802.40201259,
+    1512112.2934142041,
+    2.720720323993709e-08,
+    0.01578015030062216,
+    0.00016236455131670075,
+    0.00041033759321322993,
+    444.82241561447324,
+    1.096707785140529,
+    0.5503161960085716,
+    4.0,
+    29.0
+   ],
+   "topology": "skin+clamp+uv+tether",
+   "mask": 29,
+   "R_pess": 0.984375,
+   "Emax": 8.403963857682955e-06,
+   "Emax_any": 2.0409582042068304,
+   "mass": 4.108624739845013,
+   "obj": [
+    -0.984375,
+    -5.075515824000807,
+    4.108624739845013,
+    18.95483146021291
+   ],
+   "spec": {
+    "R_series_ohm": 85788802.40201259,
+    "R_sq_ohm_sq": 1512112.2934142041,
+    "t_s_m": 2.720720323993709e-08,
+    "D_layer_m": 0.01578015030062216,
+    "d_clamp_m": 0.00016236455131670075,
+    "r_tip_m": 0.00041033759321322993,
+    "V_clamp_V": 444.82241561447324,
+    "P_uv_W": 1.096707785140529,
+    "L_wand_m": 0.5503161960085716,
+    "n_cart": 4,
+    "mask": 29,
+    "topology": "skin+clamp+uv+tether",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond"
+    ]
+   }
+  },
+  {
+   "genes": [
+    4888422.188845913,
+    3926451.497275454,
+    2.280176688860209e-08,
+    0.01700136750100414,
+    0.000176582249611385,
+    0.0013889390762093785,
+    125.60336721418938,
+    2.444262096634835,
+    1.4816226647206792,
+    1.0,
+    149.0
+   ],
+   "topology": "skin+clamp+tether+reuse",
+   "mask": 149,
+   "R_pess": 0.984375,
+   "Emax": 1.1204357286595923e-05,
+   "Emax_any": 4.86721070796435,
+   "mass": 4.4746644603740195,
+   "obj": [
+    -0.984375,
+    -4.950613050765728,
+    4.4746644603740195,
+    18.165227545
+   ],
+   "spec": {
+    "R_series_ohm": 4888422.188845913,
+    "R_sq_ohm_sq": 3926451.497275454,
+    "t_s_m": 2.280176688860209e-08,
+    "D_layer_m": 0.01700136750100414,
+    "d_clamp_m": 0.000176582249611385,
+    "r_tip_m": 0.0013889390762093785,
+    "V_clamp_V": 125.60336721418938,
+    "P_uv_W": 2.444262096634835,
+    "L_wand_m": 1.4816226647206792,
+    "n_cart": 1,
+    "mask": 149,
+    "topology": "skin+clamp+tether+reuse",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "wand/tether bond",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    3307402.7495110766,
+    1409760.0016531171,
+    2.0000000000000004e-08,
+    0.008762798877106372,
+    6.63059999907469e-05,
+    0.0023187418377363417,
+    100.00000000000004,
+    2.6326877187052267,
+    1.0531768534548176,
+    4.0,
+    173.0
+   ],
+   "topology": "skin+clamp+uv+rail+reuse",
+   "mask": 173,
+   "R_pess": 0.984375,
+   "Emax": 2.640323084837622e-05,
+   "Emax_any": 4.86721070796435,
+   "mass": 3.6289856852606435,
+   "obj": [
+    -0.984375,
+    -4.578342927154028,
+    3.6289856852606435,
+    22.293940547691264
+   ],
+   "spec": {
+    "R_series_ohm": 3307402.7495110766,
+    "R_sq_ohm_sq": 1409760.0016531171,
+    "t_s_m": 2.0000000000000004e-08,
+    "D_layer_m": 0.008762798877106372,
+    "d_clamp_m": 6.63059999907469e-05,
+    "r_tip_m": 0.0023187418377363417,
+    "V_clamp_V": 100.00000000000004,
+    "P_uv_W": 2.6326877187052267,
+    "L_wand_m": 1.0531768534548176,
+    "n_cart": 4,
+    "mask": 173,
+    "topology": "skin+clamp+uv+rail+reuse",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "lander-side contacts",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    1198635.0665367157,
+    19899240.372067947,
+    1.820983559144909e-07,
+    0.02765975130083294,
+    9.51834092624402e-05,
+    0.002245924508251786,
+    682.7523481653591,
+    2.9074424060215316,
+    0.8654731390584944,
+    1.0,
+    197.0
+   ],
+   "topology": "skin+clamp+contactor+reuse",
+   "mask": 197,
+   "R_pess": 0.9791666666666666,
+   "Emax": 5.2166122464029945e-06,
+   "Emax_any": 4.86721070796435,
+   "mass": 14.224069775319958,
+   "obj": [
+    -0.9791666666666666,
+    -5.282611443420612,
+    14.224069775319958,
+    21.649057025592708
+   ],
+   "spec": {
+    "R_series_ohm": 1198635.0665367157,
+    "R_sq_ohm_sq": 19899240.372067947,
+    "t_s_m": 1.820983559144909e-07,
+    "D_layer_m": 0.02765975130083294,
+    "d_clamp_m": 9.51834092624402e-05,
+    "r_tip_m": 0.002245924508251786,
+    "V_clamp_V": 682.7523481653591,
+    "P_uv_W": 2.9074424060215316,
+    "L_wand_m": 0.8654731390584944,
+    "n_cart": 1,
+    "mask": 197,
+    "topology": "skin+clamp+contactor+reuse",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "plasma contactor",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    23430632.02317226,
+    7563659.23872348,
+    2.1446272172743677e-06,
+    0.0018631572505625883,
+    3.643027061450261e-05,
+    0.0024535128397906916,
+    509.12010237614237,
+    1.6837191023614442,
+    2.224849955697953,
+    6.0,
+    215.0
+   ],
+   "topology": "skin+cart+clamp+tether+contactor+reuse",
+   "mask": 215,
+   "R_pess": 0.9791666666666666,
+   "Emax": 8.793366594010652e-06,
+   "Emax_any": 4.86721070796435,
+   "mass": 12.349682318660403,
+   "obj": [
+    -0.9791666666666666,
+    -5.0558448207987805,
+    12.349682318660403,
+    25.90890504457912
+   ],
+   "spec": {
+    "R_series_ohm": 23430632.02317226,
+    "R_sq_ohm_sq": 7563659.23872348,
+    "t_s_m": 2.1446272172743677e-06,
+    "D_layer_m": 0.0018631572505625883,
+    "d_clamp_m": 3.643027061450261e-05,
+    "r_tip_m": 0.0024535128397906916,
+    "V_clamp_V": 509.12010237614237,
+    "P_uv_W": 1.6837191023614442,
+    "L_wand_m": 2.224849955697953,
+    "n_cart": 6,
+    "mask": 215,
+    "topology": "skin+cart+clamp+tether+contactor+reuse",
+    "modules": [
+     "dissipative skin",
+     "swap cartridge",
+     "field-emission clamp",
+     "wand/tether bond",
+     "plasma contactor",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    9318093847.67235,
+    2300500.1412994796,
+    8.897216296359873e-08,
+    0.006638750192511909,
+    3.894986134059898e-05,
+    0.0002940068289137323,
+    2534.0133307992974,
+    0.39729322086637225,
+    1.3813381888328442,
+    2.0,
+    223.0
+   ],
+   "topology": "skin+cart+clamp+uv+tether+contactor+reuse",
+   "mask": 223,
+   "R_pess": 0.96875,
+   "Emax": 1.2254961890257822e-05,
+   "Emax_any": 4.754211632158573,
+   "mass": 11.328335709340722,
+   "obj": [
+    -0.96875,
+    -4.911688034952618,
+    11.328335709340722,
+    27.49582920425018
+   ],
+   "spec": {
+    "R_series_ohm": 9318093847.67235,
+    "R_sq_ohm_sq": 2300500.1412994796,
+    "t_s_m": 8.897216296359873e-08,
+    "D_layer_m": 0.006638750192511909,
+    "d_clamp_m": 3.894986134059898e-05,
+    "r_tip_m": 0.0002940068289137323,
+    "V_clamp_V": 2534.0133307992974,
+    "P_uv_W": 0.39729322086637225,
+    "L_wand_m": 1.3813381888328442,
+    "n_cart": 2,
+    "mask": 223,
+    "topology": "skin+cart+clamp+uv+tether+contactor+reuse",
+    "modules": [
+     "dissipative skin",
+     "swap cartridge",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond",
+     "plasma contactor",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    2897522847.3891683,
+    2999009.952322512,
+    3.566932415462058e-07,
+    0.006191641361654132,
+    3.73261770012427e-05,
+    0.000631839236596859,
+    2059.4811244441717,
+    0.4903153826818817,
+    1.5235813630259123,
+    3.0,
+    189.0
+   ],
+   "topology": "skin+clamp+uv+tether+rail+reuse",
+   "mask": 189,
+   "R_pess": 0.96875,
+   "Emax": 2.482975575518372e-05,
+   "Emax_any": 4.754211632158573,
+   "mass": 3.284274710777088,
+   "obj": [
+    -0.96875,
+    -4.6050275524831985,
+    3.284274710777088,
+    23.1985946560322
+   ],
+   "spec": {
+    "R_series_ohm": 2897522847.3891683,
+    "R_sq_ohm_sq": 2999009.952322512,
+    "t_s_m": 3.566932415462058e-07,
+    "D_layer_m": 0.006191641361654132,
+    "d_clamp_m": 3.73261770012427e-05,
+    "r_tip_m": 0.000631839236596859,
+    "V_clamp_V": 2059.4811244441717,
+    "P_uv_W": 0.4903153826818817,
+    "L_wand_m": 1.5235813630259123,
+    "n_cart": 3,
+    "mask": 189,
+    "topology": "skin+clamp+uv+tether+rail+reuse",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond",
+     "lander-side contacts",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    1655527377.9057386,
+    1485771.272738815,
+    7.465848610033397e-08,
+    0.010617886386959681,
+    3.837848672119183e-05,
+    0.00022236799401189318,
+    6312.419527050834,
+    0.6245044223684817,
+    1.0899181010462344,
+    2.0,
+    213.0
+   ],
+   "topology": "skin+clamp+tether+contactor+reuse",
+   "mask": 213,
+   "R_pess": 0.96875,
+   "Emax": 9.845167655934846e-05,
+   "Emax_any": 4.754211632158573,
+   "mass": 11.107148706480512,
+   "obj": [
+    -0.96875,
+    -4.006776883748576,
+    11.107148706480512,
+    22.955050884456508
+   ],
+   "spec": {
+    "R_series_ohm": 1655527377.9057386,
+    "R_sq_ohm_sq": 1485771.272738815,
+    "t_s_m": 7.465848610033397e-08,
+    "D_layer_m": 0.010617886386959681,
+    "d_clamp_m": 3.837848672119183e-05,
+    "r_tip_m": 0.00022236799401189318,
+    "V_clamp_V": 6312.419527050834,
+    "P_uv_W": 0.6245044223684817,
+    "L_wand_m": 1.0899181010462344,
+    "n_cart": 2,
+    "mask": 213,
+    "topology": "skin+clamp+tether+contactor+reuse",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "wand/tether bond",
+     "plasma contactor",
+     "reusable interface"
+    ]
+   }
+  }
+ ],
+ "history": [
+  {
+   "round": 1,
+   "time": "2026-12-09T09:18:11Z",
+   "seconds": 17.3,
+   "R_pess": 0.9829230230519929,
+   "ci": [
+    0.9786165877372173,
+    0.9871344002457767
+   ],
+   "ess": 3046.0329144073644,
+   "Emax": 3.4575232350845493e-05,
+   "Emax_any": 6.757099402958482,
+   "topology": "skin+clamp+tether+reuse",
+   "mask": 149,
+   "mass": 4.495153798730823,
+   "mistakes": 1,
+   "new_mistakes": 0,
+   "gate": true,
+   "regressions": 1.0,
+   "archive": 24,
+   "evals": 448
+  },
+  {
+   "round": 2,
+   "time": "2026-12-09T09:18:27Z",
+   "seconds": 16.4,
+   "R_pess": 0.9835538235966365,
+   "ci": [
+    0.9789319755783353,
+    0.988176923957862
+   ],
+   "ess": 3041.3960043270954,
+   "Emax": 2.9704091728879184e-05,
+   "Emax_any": 6.983841968858986,
+   "topology": "skin+clamp+tether+reuse",
+   "mask": 149,
+   "mass": 4.495153798730823,
+   "mistakes": 1,
+   "new_mistakes": 0,
+   "gate": true,
+   "regressions": 1.0,
+   "archive": 40,
+   "evals": 453
+  },
+  {
+   "round": 3,
+   "time": "2026-12-09T09:18:43Z",
+   "seconds": 16.2,
+   "R_pess": 0.9812394737335863,
+   "ci": [
+    0.9766220760587013,
+    0.985834969777632
+   ],
+   "ess": 3039.5412462589566,
+   "Emax": 2.6797759813708696e-05,
+   "Emax_any": 6.9344821441534075,
+   "topology": "skin+clamp+tether+reuse",
+   "mask": 149,
+   "mass": 4.495241360005852,
+   "mistakes": 1,
+   "new_mistakes": 0,
+   "gate": true,
+   "regressions": 1.0,
+   "archive": 40,
+   "evals": 452
+  },
+  {
+   "round": 4,
+   "time": "2026-12-09T09:19:02Z",
+   "seconds": 18.1,
+   "R_pess": 0.9796002794454453,
+   "ci": [
+    0.9755010804719998,
+    0.9837348522776103
+   ],
+   "ess": 3040.4686248661887,
+   "Emax": 4.2283890808093294e-05,
+   "Emax_any": 5.983207125243563,
+   "topology": "skin+clamp+uv+tether",
+   "mask": 29,
+   "mass": 4.127788508945738,
+   "mistakes": 2,
+   "new_mistakes": 1,
+   "gate": true,
+   "regressions": 1.0,
+   "archive": 40,
+   "evals": 453
+  },
+  {
+   "round": 5,
+   "time": "2026-12-09T09:19:22Z",
+   "seconds": 20.4,
+   "R_pess": 0.9786470257435286,
+   "ci": [
+    0.9752939161321154,
+    0.9819254256426772
+   ],
+   "ess": 3045.105530690678,
+   "Emax": 4.283238346631331e-05,
+   "Emax_any": 6.658893882687186,
+   "topology": "skin+clamp+uv+tether",
+   "mask": 29,
+   "mass": 4.127788508945738,
+   "mistakes": 3,
+   "new_mistakes": 1,
+   "gate": true,
+   "regressions": 1.0,
+   "archive": 40,
+   "evals": 449
+  }
+ ],
+ "mistakes": [
+  {
+   "id": "MISTAKE-000",
+   "round": 1,
+   "time": "2026-12-09T09:18:06Z",
+   "mask": 149,
+   "topology": "skin+clamp+tether+reuse",
+   "what": "bare-metal touch releases the whole 200 pF (no device in the path)",
+   "why": "first contact can be a glove or a tool on the lander, not the wand; 1/2 C V^2 at the Pessimistic potential is 1.44 J",
+   "severity": 4.159086014805812,
+   "evidence": {
+    "E_max": 1.442401,
+    "V": 120100.0,
+    "C": 2e-10,
+    "path": "direct contact"
+   },
+   "fix_tried": "dissipative glove coverage and a deliberate wand first contact reduce the probability, but cannot remove it",
+   "result": "accepted residual risk; it caps R and is reported in every dossier"
+  },
+  {
+   "id": "MISTAKE-002",
+   "round": 4,
+   "time": "2026-12-09T09:18:57Z",
+   "mask": 29,
+   "topology": "skin+clamp+uv+tether",
+   "what": "single-discharge energy above the criterion",
+   "why": "adversarial search over the full pessimistic uncertainty box found this environment: V=6e+04 V, dust=40.00, coverage=0.889, E_fl=3e+07 V/m, beta=20, gap=0.000264 m",
+   "severity": 0.1797545258229251,
+   "evidence": {
+    "E_max": 0.000151270598723619,
+    "E_tip": 0.000151270598723619,
+    "E_exposed": 0.0,
+    "E_flash": 0.0,
+    "E_pre": 0.0,
+    "I_peak": 0.001034374445997797,
+    "duration": 0.01692446716375089,
+    "mass": 3.7379970149368513,
+    "fail": [
+     "energy",
+     "current"
+    ]
+   },
+   "fix_tried": "reduce tip radius or sheet thickness, raise sheet resistance",
+   "result": "repair insufficient: E_max 0.000151 J -> 6.61 J (still above criteria)"
+  },
+  {
+   "id": "MISTAKE-003",
+   "round": 5,
+   "time": "2026-12-09T09:19:16Z",
+   "mask": 29,
+   "topology": "skin+clamp+uv+tether",
+   "what": "single-discharge energy above the criterion",
+   "why": "adversarial search over the full pessimistic uncertainty box found this environment: V=9.79e+04 V, dust=40.00, coverage=0.947, E_fl=2.6e+07 V/m, beta=20, gap=0.0585 m",
+   "severity": 0.04440796894039601,
+   "evidence": {
+    "E_max": 0.00011076638161875881,
+    "E_tip": 0.00011076638161875881,
+    "E_exposed": 0.0,
+    "E_flash": 0.0,
+    "E_pre": 0.0,
+    "I_peak": 8.96987838114976e-07,
+    "duration": 5.62981531582525,
+    "mass": 3.940090770388928,
+    "fail": [
+     "energy"
+    ]
+   },
+   "fix_tried": "reduce tip radius or sheet thickness, raise sheet resistance",
+   "result": "repair insufficient: E_max 0.000111 J -> 6.61 J (still above criteria)"
+  }
+ ],
+ "regressions": [
+  {
+   "id": "REG-001",
+   "genes": [
+    85788802.40201259,
+    1512112.2934142041,
+    2.720720323993709e-08,
+    0.01578015030062216,
+    0.00016236455131670075,
+    0.00041033759321322993,
+    444.82241561447324,
+    1.096707785140529,
+    0.5503161960085716,
+    4.0,
+    29.0
+   ],
+   "prior": "pessimistic",
+   "seed": 4242,
+   "Emax_bound": 0.000151270598723619,
+   "note": "single-discharge energy above the criterion"
+  },
+  {
+   "id": "REG-002",
+   "genes": [
+    85788802.40201259,
+    1512112.2934142041,
+    2e-08,
+    0.01578015030062216,
+    0.00016236455131670075,
+    0.00020516879660661497,
+    444.82241561447324,
+    1.096707785140529,
+    0.5503161960085716,
+    4.0,
+    29.0
+   ],
+   "prior": "pessimistic",
+   "seed": 4243,
+   "Emax_bound": 0.00011076638161875881,
+   "note": "single-discharge energy above the criterion"
+  }
+ ],
+ "regressions_detail": [
+  {
+   "id": "REG-001",
+   "pass": true,
+   "worst": 2.029626372756959e-05,
+   "bound": 0.000151270598723619,
+   "note": "single-discharge energy above the criterion"
+  },
+  {
+   "id": "REG-002",
+   "pass": true,
+   "worst": 1.8656438214828068e-05,
+   "bound": 0.00011076638161875881,
+   "note": "single-discharge energy above the criterion"
+  }
+ ],
+ "research_log": [
+  {
+   "round": 1,
+   "library_id": "M-CART",
+   "module": "swap cartridge",
+   "source": "NASA-HDBK-4002B (2022), charging mitigation; ICES-2024-475 conclusion on grounding/bonding",
+   "tier": "T1",
+   "delta_R": 0.0,
+   "delta_Emax_log10": 0.0,
+   "adopted": false,
+   "targets_weakest": true
+  },
+  {
+   "round": 2,
+   "library_id": "M-UV",
+   "module": "UV photoemission bleed",
+   "source": "Poppe, Halekas & Horanyi 2011, GRL 38 L15103 (photoelectron current 4.5e-6 A/m^2, T_ph 2.2 eV)",
+   "tier": "T1",
+   "delta_R": 0.0,
+   "delta_Emax_log10": 0.0,
+   "adopted": false,
+   "targets_weakest": true
+  },
+  {
+   "round": 3,
+   "library_id": "M-RAIL",
+   "module": "lander-side contacts",
+   "source": "NASA tournament page (attachment points on the lander are a stated design assumption)",
+   "tier": "T1",
+   "delta_R": -0.0703125,
+   "delta_Emax_log10": 0.0,
+   "adopted": false,
+   "targets_weakest": true
+  },
+  {
+   "round": 4,
+   "library_id": "M-CONT",
+   "module": "plasma contactor",
+   "source": "ISS plasma contactor heritage (qualitative only; no mass or power source read)",
+   "tier": "A",
+   "delta_R": 0.0,
+   "delta_Emax_log10": 0.0,
+   "adopted": false,
+   "targets_weakest": true
+  }
+ ],
+ "sensitivity": [
+  {
+   "key": "beta_field",
+   "S1": 1.551566133248111,
+   "ST": 1.5854124236339093
+  },
+  {
+   "key": "f_dust",
+   "S1": -0.004927810288646019,
+   "ST": 0.006842661361301453
+  },
+  {
+   "key": "f_age",
+   "S1": 0.0024670408329938755,
+   "ST": 0.002736349074787213
+  },
+  {
+   "key": "f_cryo",
+   "S1": 0.003352857005617586,
+   "ST": 0.0007220432044082532
+  },
+  {
+   "key": "V_suit_mag",
+   "S1": 0.0,
+   "ST": 0.0
+  },
+  {
+   "key": "C_suit_u",
+   "S1": 0.0,
+   "ST": 0.0
+  },
+  {
+   "key": "f_cov",
+   "S1": 0.0,
+   "ST": 0.0
+  },
+  {
+   "key": "R_contact",
+   "S1": 0.0,
+   "ST": 0.0
+  },
+  {
+   "key": "gap_arc",
+   "S1": 0.0,
+   "ST": 0.0
+  },
+  {
+   "key": "E_fl",
+   "S1": 0.0,
+   "ST": 0.0
+  },
+  {
+   "key": "E_vac_gap",
+   "S1": 0.0,
+   "ST": 0.0
+  },
+  {
+   "key": "V_lander_u",
+   "S1": 0.0,
+   "ST": 0.0
+  }
+ ],
+ "critical": [
+  {
+   "id": "p_direct_base",
+   "name": "Probability that the first contact is a bare-metal touch (no device in the path)",
+   "group": "uncertainty",
+   "tier": "A",
+   "range": [
+    0.01,
+    0.2
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     1.0,
+     1.0
+    ],
+    "high": [
+     0.9284666715553268,
+     0.9284666715553268
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      1.0,
+      1.0
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9284666715553268,
+      0.9284666715553268
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.04377184620273311,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": true,
+   "survives": true
+  }
+ ],
+ "assumption_sweep": [
+  {
+   "id": "p_direct_base",
+   "name": "Probability that the first contact is a bare-metal touch (no device in the path)",
+   "group": "uncertainty",
+   "tier": "A",
+   "range": [
+    0.01,
+    0.2
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     1.0,
+     1.0
+    ],
+    "high": [
+     0.9284666715553268,
+     0.9284666715553268
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      1.0,
+      1.0
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9284666715553268,
+      0.9284666715553268
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.04377184620273311,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": true,
+   "survives": true
+  },
+  {
+   "id": "fault_mul_pess",
+   "name": "Widening of the bare-metal-touch probability in the Pessimistic prior",
+   "group": "fault",
+   "tier": "A",
+   "range": [
+    1.0,
+    10.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9920681479308743,
+     0.9920681479308743
+    ],
+    "high": [
+     0.9443303756935783,
+     0.9443303756935783
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9920681479308743,
+      0.9920681479308743
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9443303756935783,
+      0.9443303756935783
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.027908142064481667,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "f_fault_device",
+   "name": "Multiplier on the touch probability when a device makes the first contact",
+   "group": "fault",
+   "tier": "A",
+   "range": [
+    0.02,
+    1.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     1.0,
+     1.0
+    ],
+    "high": [
+     0.9443303756935783,
+     0.9443303756935783
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      1.0,
+      1.0
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9443303756935783,
+      0.9443303756935783
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.027908142064481667,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "f_cov",
+   "name": "Fraction of the outer garment covered by the dissipative layer",
+   "group": "uncertainty",
+   "tier": "A",
+   "range": [
+    0.05,
+    1.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9601940798318297,
+     0.9601940798318297
+    ],
+    "high": [
+     1.0,
+     1.0
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9601940798318297,
+      0.9601940798318297
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      1.0,
+      1.0
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.027761482241940083,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "f_fault_cov",
+   "name": "Reduction of the touch probability by the covered fraction of the suit",
+   "group": "fault",
+   "tier": "A",
+   "range": [
+    0.0,
+    1.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9601940798318297,
+     0.9601940798318297
+    ],
+    "high": [
+     0.9801703698271856,
+     0.9801703698271856
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9601940798318297,
+      0.9601940798318297
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9801703698271856,
+      0.9801703698271856
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.012044437926230223,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "V_suit_mag",
+   "name": "Astronaut potential magnitude at contact",
+   "group": "uncertainty",
+   "tier": "A",
+   "range": [
+    60000.0,
+    150000.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "V_lander_u",
+   "name": "Lander potential magnitude",
+   "group": "uncertainty",
+   "tier": "A",
+   "range": [
+    20.0,
+    500.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "C_suit_u",
+   "name": "Suited-astronaut capacitance, physical spread",
+   "group": "uncertainty",
+   "tier": "A",
+   "range": [
+    1.5e-10,
+    2.6e-10
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "f_dust",
+   "name": "Dust-bridge enhancement of the effective contact area / arc range",
+   "group": "uncertainty",
+   "tier": "A",
+   "range": [
+    1.0,
+    20.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "f_uv",
+   "name": "UV / solar-exposure conductivity loss factor",
+   "group": "uncertainty",
+   "tier": "A",
+   "range": [
+    1.0,
+    10.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "f_cryo",
+   "name": "Cryogenic resistivity increase factor at 55-238 K",
+   "group": "uncertainty",
+   "tier": "A",
+   "range": [
+    0.5,
+    20.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "E_fl",
+   "name": "Vacuum surface-flashover field of the insulating layer",
+   "group": "uncertainty",
+   "tier": "A",
+   "range": [
+    5000000.0,
+    30000000.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "E_vac_gap",
+   "name": "Metal-vacuum gap breakdown field (short gaps)",
+   "group": "uncertainty",
+   "tier": "A",
+   "range": [
+    5300000000.0,
+    9900000000.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "phi_metal",
+   "name": "Work function of the tip metal",
+   "group": "materials",
+   "tier": "A",
+   "range": [
+    4.1,
+    5.2
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "beta_field",
+   "name": "Field-enhancement factor at the emitter/tip",
+   "group": "uncertainty",
+   "tier": "A",
+   "range": [
+    20.0,
+    2000.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "R_contact",
+   "name": "Contact resistance between the probe tip and the suit attachment point",
+   "group": "uncertainty",
+   "tier": "A",
+   "range": [
+    1000.0,
+    10000000000.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "gap_arc",
+   "name": "Standoff distance before first contact",
+   "group": "uncertainty",
+   "tier": "A",
+   "range": [
+    0.0001,
+    0.05
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "R_sq_composite",
+   "name": "Sheet resistance of a dissipative MXene/polymer composite",
+   "group": "materials",
+   "tier": "A",
+   "range": [
+    10000.0,
+    1000000000000.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "t_s_default",
+   "name": "Dissipative layer thickness (seed design point)",
+   "group": "materials",
+   "tier": "A",
+   "range": [
+    2e-08,
+    0.002
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "D_layer",
+   "name": "Bulk insulating standoff under the dissipative layer",
+   "group": "materials",
+   "tier": "A",
+   "range": [
+    0.0001,
+    0.01
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "E_spark_train_max",
+   "name": "Maximum number of separate micro-sparks in one 30 s contact",
+   "group": "spark",
+   "tier": "A",
+   "range": [
+    1.0,
+    500.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "m_areal_skin",
+   "name": "Areal mass of the dissipative skin + topcoat + harness",
+   "group": "mass",
+   "tier": "A",
+   "range": [
+    0.05,
+    0.4
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "m_cartridge",
+   "name": "Mass of one swap cartridge (plate + resistor + sensor)",
+   "group": "mass",
+   "tier": "A",
+   "range": [
+    0.2,
+    1.2
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "m_wand_per_m",
+   "name": "Wand mass per metre",
+   "group": "mass",
+   "tier": "A",
+   "range": [
+    0.1,
+    0.6
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "P_uv_per_w",
+   "name": "UV-bleed mass per watt of lamp power",
+   "group": "mass",
+   "tier": "A",
+   "range": [
+    0.05,
+    0.3
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "m_clamp",
+   "name": "Mass of a field-emission clamp assembly",
+   "group": "mass",
+   "tier": "A",
+   "range": [
+    0.15,
+    0.9
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "m_standoff",
+   "name": "Mass of the insulating standoff under the dissipative layer",
+   "group": "mass",
+   "tier": "A",
+   "range": [
+    0.03,
+    0.2
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "E_erosion_budget",
+   "name": "Erosion energy budget per contact surface over 4 EVAs",
+   "group": "mass",
+   "tier": "A",
+   "range": [
+    0.05,
+    20.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "m_contactor",
+   "name": "Mass of a plasma-contactor class device",
+   "group": "mass",
+   "tier": "A",
+   "range": [
+    4.0,
+    15.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "fault_mul_opt",
+   "name": "Narrowing of the bare-metal-touch probability in the Optimistic prior",
+   "group": "fault",
+   "tier": "A",
+   "range": [
+    0.05,
+    1.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "R_tether_ohm",
+   "name": "Series resistance of the tether or wand strap",
+   "group": "circuit",
+   "tier": "A",
+   "range": [
+    10000.0,
+    10000000000.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "R_bleed_ohm",
+   "name": "Bleed resistance from suit to structure for the UV photoemission path",
+   "group": "circuit",
+   "tier": "A",
+   "range": [
+    10000000.0,
+    1000000000000.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "dt_charge_s",
+   "name": "Time between two charging steps of the walking model",
+   "group": "circuit",
+   "tier": "A",
+   "range": [
+    0.5,
+    20.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "dv_step_v",
+   "name": "Voltage gained per charging step",
+   "group": "circuit",
+   "tier": "A",
+   "range": [
+    20.0,
+    1000.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "f_flash_floor",
+   "name": "Fraction of stored energy released by a standoff flashover with no exposed area",
+   "group": "circuit",
+   "tier": "A",
+   "range": [
+    0.0,
+    1.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "f_lander_patch",
+   "name": "Fraction of the lander capacitance that discharges in one touch",
+   "group": "circuit",
+   "tier": "A",
+   "range": [
+    0.0001,
+    0.5
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "n_tau_5",
+   "name": "Time constants counted as a completed discharge",
+   "group": "circuit",
+   "tier": "A",
+   "range": [
+    3.0,
+    10.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "uv_area_m2",
+   "name": "Illuminated area of the UV bleed lamp",
+   "group": "uv",
+   "tier": "A",
+   "range": [
+    0.005,
+    0.5
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "uv_yield",
+   "name": "Photoelectrons per incident photon on a dusty suit surface",
+   "group": "uv",
+   "tier": "A",
+   "range": [
+    1e-06,
+    0.01
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "P_sensor_w",
+   "name": "Cartridge sensor power",
+   "group": "power",
+   "tier": "A",
+   "range": [
+    0.05,
+    5.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  },
+  {
+   "id": "P_contactor_w",
+   "name": "Plasma contactor power",
+   "group": "power",
+   "tier": "A",
+   "range": [
+    2.0,
+    200.0
+   ],
+   "base_R": [
+    0.9722385177580599,
+    0.9722385177580599
+   ],
+   "base_conclusions": {
+    "energy": true,
+    "ignition": true,
+    "current": true,
+    "mass": true,
+    "duration": true
+   },
+   "variants": {
+    "low": [
+     0.9722385177580599,
+     0.9722385177580599
+    ],
+    "high": [
+     0.9722385177580599,
+     0.9722385177580599
+    ]
+   },
+   "ends": {
+    "low": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    },
+    "high": {
+     "R": [
+      0.9722385177580599,
+      0.9722385177580599
+     ],
+     "conclusions": {
+      "energy": true,
+      "ignition": true,
+      "current": true,
+      "mass": true,
+      "duration": true
+     }
+    }
+   },
+   "max_delta_R": 0.0,
+   "ranking_flip": false,
+   "broken": [],
+   "critical": false,
+   "survives": true
+  }
+ ],
+ "conclusion_survival": [
+  {
+   "key": "energy",
+   "text": "device E_max <= E_crit (100 uJ)",
+   "total": 41,
+   "held": 41,
+   "breaks": []
+  },
+  {
+   "key": "ignition",
+   "text": "device E_max < cited 9 mJ ignition energy",
+   "total": 41,
+   "held": 41,
+   "breaks": []
+  },
+  {
+   "key": "current",
+   "text": "peak current <= 1.0 mA",
+   "total": 41,
+   "held": 41,
+   "breaks": []
+  },
+  {
+   "key": "mass",
+   "text": "mass < 20 kg",
+   "total": 41,
+   "held": 41,
+   "breaks": []
+  },
+  {
+   "key": "duration",
+   "text": "discharge duration <= 30 s",
+   "total": 41,
+   "held": 41,
+   "breaks": []
+  }
+ ],
+ "compliance": [
+  {
+   "requirement": "Single-discharge spark energy",
+   "limit": "1.00e-04 J (project criterion)",
+   "design": "2.92e-05 J (device path)",
+   "pass": true,
+   "status": "PASS"
+  },
+  {
+   "requirement": "Discharge current at the suit interface",
+   "limit": "<= 1.0 mA hard, <= 0.2 mA target",
+   "design": "3.0e-04 A peak",
+   "pass": true,
+   "status": "PASS"
+  },
+  {
+   "requirement": "Worst-case discharge duration",
+   "limit": "<= 30 s",
+   "design": "22 s",
+   "pass": true,
+   "status": "PASS"
+  },
+  {
+   "requirement": "Mass",
+   "limit": "< 20 kg",
+   "design": "4.5 kg",
+   "pass": true,
+   "status": "PASS"
+  },
+  {
+   "requirement": "Four EVAs over 10 days",
+   "limit": "consumables or reuse",
+   "design": "1 cartridges / reusable: yes",
+   "pass": true,
+   "status": "PASS"
+  },
+  {
+   "requirement": "No arc reaching the suit or the lander",
+   "limit": "arc contained",
+   "design": "standoff 0.017 m, no arc-to-garment case in the sample",
+   "pass": true,
+   "status": "PASS (model)"
+  }
+ ],
+ "budget": {
+  "E_tip": 2.5914179854546857e-05,
+  "E_flash": 0.0,
+  "E_pre": 0.0,
+  "E_exposed": 3.558350392428236
+ },
+ "gate": {
+  "time": "2026-12-09T09:19:17Z",
+  "round": 5,
+  "passed": true,
+  "results": [
+   {
+    "id": "V01",
+    "name": "dimensional analysis and unit sanity",
+    "pass": true,
+    "detail": "energy_unit_J=True; sphere_C_in_pF=True; sheet_C_unit_s_per_ohm=True; paschen_returns_volts=True"
+   },
+   {
+    "id": "V02",
+    "name": "seed numbers of the earlier analysis reproduced",
+    "pass": true,
+    "detail": "1J@100kV/200pF=1; 25mJ@5pF=0.025; Ceff(100nm,1Gohm/sq)=1.257e-15 F; E=6.283e-06 J; V_safe(200pF,100uJ)=1000.0 V"
+   },
+   {
+    "id": "V03",
+    "name": "first-discharge energy independent of field and speed",
+    "pass": true,
+    "detail": "distinct fired energies over 3 fields x 3 speeds: 1"
+   },
+   {
+    "id": "V04",
+    "name": "energy conservation <= 0.1 %",
+    "pass": true,
+    "detail": "worst energy-conservation error 0; ICES Eq.1 gives 0.00185 J"
+   },
+   {
+    "id": "V05",
+    "name": "analytic capacitance and RC benchmarks",
+    "pass": true,
+    "detail": "C(1m sphere)=111.3 pF (err 5e-08), tau=1.5e-07 s"
+   },
+   {
+    "id": "V06",
+    "name": "Paschen minimum for air = 327 V at 0.7 Torr cm",
+    "pass": true,
+    "detail": "V(0.7)=327.000 V, numeric min at pd=0.700, V(0.2)=1000000000.0, V(5)=787.5"
+   },
+   {
+    "id": "V07",
+    "name": "Fowler-Nordheim reference slope and image correction",
+    "pass": true,
+    "detail": "slope err 1.17e-16, monotone True, image-charge raises J True"
+   },
+   {
+    "id": "V08",
+    "name": "human-body-model waveform (100 pF, 1.5 kOhm)",
+    "pass": true,
+    "detail": "Ipk=0.666667 A, tau=1.5e-07 s, E=5e-05 J"
+   },
+   {
+    "id": "V09",
+    "name": "QMC uniformity and agreement with plain Monte Carlo",
+    "pass": true,
+    "detail": "worst KS=0.0015, R_qmc=0.0000, R_mc=0.0000 (3se=0.0000)"
+   },
+   {
+    "id": "V10",
+    "name": "registry integrity and tier mix",
+    "pass": true,
+    "detail": "tier counts: A=42, T1=20, T2=5, T3=0; registry digest b954da67"
+   }
+  ]
+ },
+ "registry": [
+  {
+   "id": "R_bleed_ohm",
+   "name": "Bleed resistance from suit to structure for the UV photoemission path",
+   "group": "circuit",
+   "value": 1000000000.0,
+   "unit": "ohm",
+   "range": [
+    10000000.0,
+    1000000000000.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Project (LunarGround-Forge) (2026). No measured bleed resistance for a suit shell in vacuum. data gap GAP-07",
+   "url": "",
+   "verified": false,
+   "note": "The UV current flows through this resistance to give the held voltage. 1 GOhm is a made-up value."
+  },
+  {
+   "id": "R_tether_ohm",
+   "name": "Series resistance of the tether or wand strap",
+   "group": "circuit",
+   "value": 1000000.0,
+   "unit": "ohm",
+   "range": [
+    10000.0,
+    10000000000.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Project (LunarGround-Forge) (2026). No measured resistance for a flight tether strap of this length in dust. data gap GAP-07",
+   "url": "",
+   "verified": false,
+   "note": "The strap is in the discharge path, so it sets the peak current together with the cartridge resistor. 1 MOhm is a made-up value; the sweep covers 1e4 to 1e10 ohm."
+  },
+  {
+   "id": "dt_charge_s",
+   "name": "Time between two charging steps of the walking model",
+   "group": "circuit",
+   "value": 2.0,
+   "unit": "s",
+   "range": [
+    0.5,
+    20.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Project (LunarGround-Forge) (2026). No measured charge-step cadence for a walking astronaut. data gap GAP-07",
+   "url": "",
+   "verified": false,
+   "note": "The charging current is C dV/dt. 136 V per 2 s comes from the Jackson et al. 2012 walking model; the 2 s cadence is a made-up cadence."
+  },
+  {
+   "id": "dv_step_v",
+   "name": "Voltage gained per charging step",
+   "group": "circuit",
+   "value": 136.0,
+   "unit": "V",
+   "range": [
+    20.0,
+    1000.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Project (LunarGround-Forge) (2026). No measured step voltage at the 100 kV design case. data gap GAP-07",
+   "url": "",
+   "verified": false,
+   "note": "Jackson et al. 2012 give about 136 V per step. The bounds are a made-up widening."
+  },
+  {
+   "id": "f_flash_floor",
+   "name": "Fraction of stored energy released by a standoff flashover with no exposed area",
+   "group": "circuit",
+   "value": 0.4,
+   "unit": "1",
+   "range": [
+    0.0,
+    1.0
+   ],
+   "dist": "linear",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Project (LunarGround-Forge) (2026). No measurement of how much charge a standoff flashover releases. data gap GAP-07",
+   "url": "",
+   "verified": false,
+   "note": "The flashover branch is scaled from f_flash_floor (no exposed area) to 1.0 (fully exposed). 0.4 is made up."
+  },
+  {
+   "id": "f_lander_patch",
+   "name": "Fraction of the lander capacitance that discharges in one touch",
+   "group": "circuit",
+   "value": 0.01,
+   "unit": "1",
+   "range": [
+    0.0001,
+    0.5
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Project (LunarGround-Forge) (2026). No data on the contact patch capacitance of the Artemis lander. data gap GAP-07",
+   "url": "",
+   "verified": false,
+   "note": "Only a small patch of the lander structure is touched. 1 % is a made-up fraction."
+  },
+  {
+   "id": "n_tau_5",
+   "name": "Time constants counted as a completed discharge",
+   "group": "circuit",
+   "value": 5.0,
+   "unit": "1",
+   "range": [
+    3.0,
+    10.0
+   ],
+   "dist": "linear",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Project (LunarGround-Forge) (2026). Reporting convention in this project. data gap GAP-07",
+   "url": "",
+   "verified": false,
+   "note": "5 tau leaves 0.67 % of the charge. This is a reporting convention, not data."
+  },
+  {
+   "id": "e_charge",
+   "name": "Elementary charge",
+   "group": "constants",
+   "value": 1.602176634e-19,
+   "unit": "C",
+   "range": [
+    1.602176634e-19,
+    1.602176634e-19
+   ],
+   "dist": "fixed",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "Tiesinga, E. et al. (2021). CODATA 2018 recommended values of the fundamental physical constants (NIST SP 961). Table of fundamental constants",
+   "url": "https://physics.nist.gov/cuu/Constants/",
+   "verified": true,
+   "note": "Exact."
+  },
+  {
+   "id": "eps0",
+   "name": "Vacuum permittivity",
+   "group": "constants",
+   "value": 8.8541878128e-12,
+   "unit": "F/m",
+   "range": [
+    8.8541878128e-12,
+    8.8541878128e-12
+   ],
+   "dist": "fixed",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "Tiesinga, E. et al. (2021). CODATA 2018 recommended values of the fundamental physical constants (NIST SP 961). Table of fundamental constants",
+   "url": "https://physics.nist.gov/cuu/Constants/",
+   "verified": true,
+   "note": "Exact by the 2019 SI definition."
+  },
+  {
+   "id": "C_suit",
+   "name": "Suited-astronaut capacitance (challenge design assumption)",
+   "group": "criterion",
+   "value": 2e-10,
+   "unit": "F",
+   "range": [
+    2e-10,
+    2e-10
+   ],
+   "dist": "fixed",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "NASA Tournament Lab (CrowdPlat) (2026). Lunar Grounding Challenge. Design Assumptions",
+   "url": "https://work.crowdplat.com/challenge/lunar-grounding-challenge",
+   "verified": true,
+   "note": "This is NASA's stated design assumption, not a measurement. Physical cross-check: an isolated 1 m sphere is 111 pF (C_suit_sphere_1m)."
+  },
+  {
+   "id": "E_crit",
+   "name": "Spark-energy criterion (max single-discharge energy)",
+   "group": "criterion",
+   "value": 0.0001,
+   "unit": "J",
+   "range": [
+    0.0001,
+    0.0001
+   ],
+   "dist": "fixed",
+   "tier": "A",
+   "class": "CRITERION",
+   "source": "Project definition (2026). Mission definition of the LunarGround-Forge study (E_crit = 100 uJ). Not a published NASA limit.. Mission brief, DEFINITIONS",
+   "url": "",
+   "verified": false,
+   "note": "Set by the project, not by NASA. It is never loosened silently: changing it is a human decision and the CLI refuses a run whose E_crit differs from the recorded value without --allow-criterion-change."
+  },
+  {
+   "id": "E_ign_lo",
+   "name": "Lowest cited ignition energy for a suit-relevant textile in 100% oxygen",
+   "group": "criterion",
+   "value": 0.009,
+   "unit": "J",
+   "range": [
+    0.009,
+    0.02
+   ],
+   "dist": "log",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "Campbell, C.; Buhler, C.; Toth, J. R. III; Abney, M. (2024). Electrostatic Discharge Hazard in Spacesuits. ICES-2024-475, Section II, sentence immediately above Table 2 (PDF p. 6)",
+   "url": "https://ntrs.nasa.gov/api/citations/20240006152/downloads/ICES-2024-475%20-%20ESD%20in%20Spacesuits%20-%20Final.pdf",
+   "verified": true,
+   "note": "9 mJ is the low end of a 9-20 mJ series at 16.5 psia (1.12 atm, not 1 atm) in 100% O2; 2.5-20 mJ at 30 sparks/min clean cotton is also cited there (ref. 6). The primary Apollo source is NASA TN D-5579, p. 5 and Table II."
+  },
+  {
+   "id": "I_limit",
+   "name": "Discharge current limit at the suit interface",
+   "group": "criterion",
+   "value": 0.001,
+   "unit": "A",
+   "range": [
+    0.001,
+    0.001
+   ],
+   "dist": "fixed",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "NASA Tournament Lab (CrowdPlat) (2026). Lunar Grounding Challenge. Description, paragraph 2",
+   "url": "https://work.crowdplat.com/challenge/lunar-grounding-challenge",
+   "verified": true,
+   "note": "Hard limit. Target is 0.2 mA (I_target)."
+  },
+  {
+   "id": "I_target",
+   "name": "Discharge current design target at the suit interface",
+   "group": "criterion",
+   "value": 0.0002,
+   "unit": "A",
+   "range": [
+    0.0002,
+    0.0002
+   ],
+   "dist": "fixed",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "NASA Tournament Lab (CrowdPlat) (2026). Lunar Grounding Challenge. Description, paragraph 2",
+   "url": "https://work.crowdplat.com/challenge/lunar-grounding-challenge",
+   "verified": true,
+   "note": "Reported separately from the hard 1.0 mA limit. A design at 0.5 mA passes NASA but misses the target."
+  },
+  {
+   "id": "V_lander",
+   "name": "Sunlit lander potential",
+   "group": "criterion",
+   "value": 100.0,
+   "unit": "V",
+   "range": [
+    100.0,
+    100.0
+   ],
+   "dist": "fixed",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "NASA Tournament Lab (CrowdPlat) (2026). Lunar Grounding Challenge. Description, paragraph 2",
+   "url": "https://work.crowdplat.com/challenge/lunar-grounding-challenge",
+   "verified": true,
+   "note": "Approximate. Its uncertainty is V_lander_u (class ASSUMPTION)."
+  },
+  {
+   "id": "V_suit_design",
+   "name": "Design-case astronaut potential",
+   "group": "criterion",
+   "value": -100000.0,
+   "unit": "V",
+   "range": [
+    -100000.0,
+    -100000.0
+   ],
+   "dist": "fixed",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "NASA Tournament Lab (CrowdPlat) (2026). Lunar Grounding Challenge. Description, paragraph 2",
+   "url": "https://work.crowdplat.com/challenge/lunar-grounding-challenge",
+   "verified": true,
+   "note": "Design case. The distribution over this value is V_suit_mag (class ASSUMPTION)."
+  },
+  {
+   "id": "g_lunar",
+   "name": "Lunar surface gravity",
+   "group": "criterion",
+   "value": 1.62,
+   "unit": "m/s^2",
+   "range": [
+    1.62,
+    1.62
+   ],
+   "dist": "fixed",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "NASA Tournament Lab (CrowdPlat) (2026). Lunar Grounding Challenge. Design and environmental considerations (0.165g)",
+   "url": "https://work.crowdplat.com/challenge/lunar-grounding-challenge",
+   "verified": true,
+   "note": "0.165 x 9.80665 = 1.618 m/s^2."
+  },
+  {
+   "id": "m_limit",
+   "name": "Solution mass limit",
+   "group": "criterion",
+   "value": 20.0,
+   "unit": "kg",
+   "range": [
+    20.0,
+    20.0
+   ],
+   "dist": "fixed",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "NASA Tournament Lab (CrowdPlat) (2026). Lunar Grounding Challenge. Description, paragraph 3",
+   "url": "https://work.crowdplat.com/challenge/lunar-grounding-challenge",
+   "verified": true,
+   "note": "Strict inequality in the challenge text ('less than 20kg')."
+  },
+  {
+   "id": "n_eva",
+   "name": "Required EVA count",
+   "group": "criterion",
+   "value": 4.0,
+   "unit": "1",
+   "range": [
+    4.0,
+    4.0
+   ],
+   "dist": "fixed",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "NASA Tournament Lab (CrowdPlat) (2026). Lunar Grounding Challenge. Description, paragraph 3",
+   "url": "https://work.crowdplat.com/challenge/lunar-grounding-challenge",
+   "verified": true,
+   "note": "Four EVAs over 10 days with no servicing."
+  },
+  {
+   "id": "t_discharge",
+   "name": "Worst-case discharge duration",
+   "group": "criterion",
+   "value": 30.0,
+   "unit": "s",
+   "range": [
+    30.0,
+    30.0
+   ],
+   "dist": "fixed",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "NASA Tournament Lab (CrowdPlat) (2026). Lunar Grounding Challenge. Design and environmental considerations",
+   "url": "https://work.crowdplat.com/challenge/lunar-grounding-challenge",
+   "verified": true,
+   "note": "The whole charge transfer must be finished inside 30 s."
+  },
+  {
+   "id": "T_op_hi",
+   "name": "Operating temperature, high end",
+   "group": "environment",
+   "value": 238.2,
+   "unit": "K",
+   "range": [
+    238.2,
+    238.2
+   ],
+   "dist": "fixed",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "NASA Tournament Lab (CrowdPlat) (2026). Lunar Grounding Challenge. Design and environmental considerations",
+   "url": "https://work.crowdplat.com/challenge/lunar-grounding-challenge",
+   "verified": true,
+   "note": "Converted from the quoted -31 F."
+  },
+  {
+   "id": "T_op_lo",
+   "name": "Operating temperature, low end",
+   "group": "environment",
+   "value": 54.8,
+   "unit": "K",
+   "range": [
+    54.8,
+    54.8
+   ],
+   "dist": "fixed",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "NASA Tournament Lab (CrowdPlat) (2026). Lunar Grounding Challenge. Design and environmental considerations",
+   "url": "https://work.crowdplat.com/challenge/lunar-grounding-challenge",
+   "verified": true,
+   "note": "Converted from the quoted -361 F. This is the Artemis IV average range, not a south-pole PSR minimum (Diviner cold traps reach ~40 K)."
+  },
+  {
+   "id": "tau_dissipation_lit",
+   "name": "Charge dissipation time constant in sunlight (reference)",
+   "group": "environment",
+   "value": 0.001,
+   "unit": "s",
+   "range": [
+    0.001,
+    100.0
+   ],
+   "dist": "log",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "Farrell, W. M.; Stubbs, T. J.; Delory, G. T.; Vondrak, R. R.; Collier, M. R.; Halekas, J. S.; Lin, R. P. (2008). Concerning the dissipation of electrically charged objects in the shadowed lunar polar regions. GRL 35, L19104, abstract and Section 2",
+   "url": "http://sprg.ssl.berkeley.edu/adminstuff/webpubs/2008_grl_L19104.pdf",
+   "verified": true,
+   "note": "~1 ms in weakly sunlit/terminator conditions up to hundreds of seconds in current-starved shadow. Used as the baseline bleed rate for the 'operational' topologies."
+  },
+  {
+   "id": "f_fault_cov",
+   "name": "Reduction of the touch probability by the covered fraction of the suit",
+   "group": "fault",
+   "value": 0.9,
+   "unit": "1",
+   "range": [
+    0.0,
+    1.0
+   ],
+   "dist": "linear",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Project (LunarGround-Forge) (2026). No data on the bare-touch rate of a gloved hand versus a bare hand. data gap GAP-06",
+   "url": "",
+   "verified": false,
+   "note": "A dissipative glove is still dissipative, so a covered hand is less likely to be a bare-metal touch. 0.9 is made up. At 0.0 the skin gives no fault reduction."
+  },
+  {
+   "id": "f_fault_device",
+   "name": "Multiplier on the touch probability when a device makes the first contact",
+   "group": "fault",
+   "value": 0.3,
+   "unit": "1",
+   "range": [
+    0.02,
+    1.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Project (LunarGround-Forge) (2026). No human-factors study of how a deliberate first contact changes the bare-touch rate. data gap GAP-06",
+   "url": "",
+   "verified": false,
+   "note": "A wand, tether or clamp makes the first contact deliberate, so a bare hand should reach the lander less often. The 0.3 is a made-up factor; the sweep shows whether the conclusion depends on it."
+  },
+  {
+   "id": "fault_mul_opt",
+   "name": "Narrowing of the bare-metal-touch probability in the Optimistic prior",
+   "group": "fault",
+   "value": 0.3,
+   "unit": "1",
+   "range": [
+    0.05,
+    1.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Project (LunarGround-Forge) (2026). No data on a favourable human-factors rate. data gap GAP-06",
+   "url": "",
+   "verified": false,
+   "note": "Multiplies p_direct_base in the Optimistic prior only. Never used for the headline."
+  },
+  {
+   "id": "fault_mul_pess",
+   "name": "Widening of the bare-metal-touch probability in the Pessimistic prior",
+   "group": "fault",
+   "value": 3.0,
+   "unit": "1",
+   "range": [
+    1.0,
+    10.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Project (LunarGround-Forge) (2026). No data on how far a worst-case crew would exceed a nominal human-factors rate. data gap GAP-06",
+   "url": "",
+   "verified": false,
+   "note": "Multiplies p_direct_base. It is a prior-design choice, not data; the sweep pins it to 1x and 10x."
+  },
+  {
+   "id": "Paschen_A_air",
+   "name": "Townsend first coefficient A for air",
+   "group": "gas",
+   "value": 15.0,
+   "unit": "1/(cm*Torr)",
+   "range": [
+    15.0,
+    15.0
+   ],
+   "dist": "fixed",
+   "tier": "T2",
+   "class": "METHOD",
+   "source": "Lieberman, M. A.; Lichtenberg, A. J. (2005). Principles of Plasma Discharges and Materials Processing, 2nd ed. (A = 15 cm^-1 Torr^-1, B = 365 V cm^-1 Torr^-1 for air). Paschen-law section",
+   "url": "https://www.wiley.com/en-us/Principles+of+Plasma+Discharges+and+Materials+Processing%2C+2nd+Edition-p-9780471720010",
+   "verified": true,
+   "note": "Carried from the earlier LunarGround-Sim build. B and gamma are then fitted to the two T1 benchmark points so the module reproduces them exactly; the fit is recorded as METHOD and its consequence (a ~2x over-prediction at 1 atm, 1 cm) is a stated model limit."
+  },
+  {
+   "id": "Paschen_Vmin_air",
+   "name": "Paschen minimum for air, dc",
+   "group": "gas",
+   "value": 327.0,
+   "unit": "V",
+   "range": [
+    327.0,
+    327.0
+   ],
+   "dist": "fixed",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "NASA (2020). NASA-HDBK-4007 W/CHANGE 3, Spacecraft High-Voltage Paschen and Corona Design Handbook. Table 1 p. 34; text p. 51; Table 9 p. 109",
+   "url": "https://standards.nasa.gov/sites/default/files/standards/NASA/Baseline-w/CHANGE-3/3/2020_12_29_nasa-hdbk-4007_w-change_3_revalidated.pdf",
+   "verified": true,
+   "note": "Benchmark for the validation gate."
+  },
+  {
+   "id": "Paschen_pd_min_air",
+   "name": "pd at the Paschen minimum for air",
+   "group": "gas",
+   "value": 0.7,
+   "unit": "Torr*cm",
+   "range": [
+    0.7,
+    0.7
+   ],
+   "dist": "fixed",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "NASA (2020). NASA-HDBK-4007 W/CHANGE 3. text p. 51",
+   "url": "https://standards.nasa.gov/sites/default/files/standards/NASA/Baseline-w/CHANGE-3/3/2020_12_29_nasa-hdbk-4007_w-change_3_revalidated.pdf",
+   "verified": true,
+   "note": "0.7 Torr cm = 7.56 Torr mm = 93.3 Pa cm."
+  },
+  {
+   "id": "E_perception",
+   "name": "Human ESD perception energy (100 pF body)",
+   "group": "hazard",
+   "value": 0.0002,
+   "unit": "J",
+   "range": [
+    0.0001,
+    0.00045
+   ],
+   "dist": "log",
+   "tier": "T2",
+   "class": "DATA",
+   "source": "ESDA (2020). ESDA, Fundamentals of Electrostatic Discharge, Part 5 - Device Sensitivity and Testing. human-body section",
+   "url": "https://www.esda.org/assets/Documents/Fundamentals-of-ESD-Part-5-Device-Sensitivity-and-Testing.pdf",
+   "verified": true,
+   "note": "Perception at ~2-3 kV on 100 pF -> 0.2-0.45 mJ. The challenge's 0.2 mA target is the NASA expression of the same concern."
+  },
+  {
+   "id": "C_lander",
+   "name": "Lander structure capacitance",
+   "group": "lander",
+   "value": 4e-10,
+   "unit": "F",
+   "range": [
+    1e-10,
+    2e-09
+   ],
+   "dist": "log",
+   "tier": "T2",
+   "class": "DATA",
+   "source": "Buhler, C. R. (2024). Mitigating Electrostatics on the Moon (C ~ 100 pF per metre of object size). presentation slide, capacitance scaling",
+   "url": "https://ntrs.nasa.gov/api/citations/20240006930/downloads/Buhler%20presentation%20ESA%202024v2.pdf",
+   "verified": true,
+   "note": "A 4 m lander gives ~400 pF. Carried from the earlier LunarGround-Sim build, which read the source."
+  },
+  {
+   "id": "E_erosion_budget",
+   "name": "Erosion energy budget per contact surface over 4 EVAs",
+   "group": "mass",
+   "value": 1.0,
+   "unit": "J",
+   "range": [
+    0.05,
+    20.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "project (2026). No measured erosion-rate limit for a dissipative contact pad; the budget is an engineering allowance. data gap",
+   "url": "",
+   "verified": false,
+   "note": "Total energy that one contact surface may absorb before it must be replaced. Sets whether n_cart >= 4 is enough."
+  },
+  {
+   "id": "P_uv_per_w",
+   "name": "UV-bleed mass per watt of lamp power",
+   "group": "mass",
+   "value": 0.1,
+   "unit": "kg/W",
+   "range": [
+    0.05,
+    0.3
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "project (2026). Project estimate for a lamp, driver and shield. data gap",
+   "url": "",
+   "verified": false,
+   "note": ""
+  },
+  {
+   "id": "m_areal_skin",
+   "name": "Areal mass of the dissipative skin + topcoat + harness",
+   "group": "mass",
+   "value": 0.15,
+   "unit": "kg/m^2",
+   "range": [
+    0.05,
+    0.4
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "n/a (2026). No published areal mass for a space-rated dissipative coating stack. data gap",
+   "url": "",
+   "verified": false,
+   "note": "Includes the conductive bus and the topcoat. 2.5 m^2 at 0.15 kg/m^2 = 0.375 kg."
+  },
+  {
+   "id": "m_cartridge",
+   "name": "Mass of one swap cartridge (plate + resistor + sensor)",
+   "group": "mass",
+   "value": 0.45,
+   "unit": "kg",
+   "range": [
+    0.2,
+    1.2
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "project (2026). Project mass estimate from the seed concept; no hardware exists. data gap",
+   "url": "",
+   "verified": false,
+   "note": "A 100 MOhm high-voltage resistor plus housing. Erosion drives the cartridge count."
+  },
+  {
+   "id": "m_clamp",
+   "name": "Mass of a field-emission clamp assembly",
+   "group": "mass",
+   "value": 0.35,
+   "unit": "kg",
+   "range": [
+    0.15,
+    0.9
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "project (2026). Project estimate. data gap",
+   "url": "",
+   "verified": false,
+   "note": ""
+  },
+  {
+   "id": "m_contactor",
+   "name": "Mass of a plasma-contactor class device",
+   "group": "mass",
+   "value": 8.0,
+   "unit": "kg",
+   "range": [
+    4.0,
+    15.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "n/a (2026). ISS plasma contactor heritage mass is not published in a source read by this build. data gap",
+   "url": "",
+   "verified": false,
+   "note": "A hollow-cathode plasma contactor needs gas. On the Moon that gas is a consumable, which is a strong argument against topology G."
+  },
+  {
+   "id": "m_standoff",
+   "name": "Mass of the insulating standoff under the dissipative layer",
+   "group": "mass",
+   "value": 0.08,
+   "unit": "kg/(mm*m^2)",
+   "range": [
+    0.03,
+    0.2
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "n/a (2026). No published areal mass for a vacuum-rated high-voltage standoff layer on a suit. data gap",
+   "url": "",
+   "verified": false,
+   "note": "The seed analysis requires t >= V/E for a dissipative layer over a conductor. At 100 kV and 20 MV/m that is 5 mm, i.e. 5 x 2.5 m^2 x 0.08 = 1 kg. This term is what makes the thick-standoff topologies expensive."
+  },
+  {
+   "id": "m_wand_per_m",
+   "name": "Wand mass per metre",
+   "group": "mass",
+   "value": 0.25,
+   "unit": "kg/m",
+   "range": [
+    0.1,
+    0.6
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "project (2026). Project mass estimate. data gap",
+   "url": "",
+   "verified": false,
+   "note": ""
+  },
+  {
+   "id": "mass_ev_budget",
+   "name": "Mass budget allocated to the grounding solution",
+   "group": "mass",
+   "value": 20.0,
+   "unit": "kg",
+   "range": [
+    20.0,
+    20.0
+   ],
+   "dist": "fixed",
+   "tier": "T1",
+   "class": "CRITERION",
+   "source": "NASA Tournament Lab (CrowdPlat) (2026). Lunar Grounding Challenge. Description, paragraph 3",
+   "url": "https://work.crowdplat.com/challenge/lunar-grounding-challenge",
+   "verified": true,
+   "note": "Same as m_limit; kept separate so the mass model and the limit cannot be confused."
+  },
+  {
+   "id": "D_layer",
+   "name": "Bulk insulating standoff under the dissipative layer",
+   "group": "materials",
+   "value": 0.005,
+   "unit": "m",
+   "range": [
+    0.0001,
+    0.01
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "project (2026). Seed analysis: a dissipative layer over a conductor needs t >= V/E_strength (5 mm at 100 kV, 20 MV/m) or it punches through. OPEN item",
+   "url": "",
+   "verified": false,
+   "note": "Design variable. If V/D_layer exceeds E_fl the layer flashes over and the design degrades to the exposed-conductor case."
+  },
+  {
+   "id": "R_sq_composite",
+   "name": "Sheet resistance of a dissipative MXene/polymer composite",
+   "group": "materials",
+   "value": 1000000000.0,
+   "unit": "ohm/sq",
+   "range": [
+    10000.0,
+    1000000000000.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "n/a (2026). No measured sheet resistance at 1e6-1e12 ohm/sq was found for a space-rated MXene composite. data gap",
+   "url": "",
+   "verified": false,
+   "note": "The seed design point (1 GOhm/sq) is an assumption. E ~ 1/R_sq, so this single assumption spans 8 decades of spark energy. It is the number-one experiment."
+  },
+  {
+   "id": "R_sq_min",
+   "name": "Best measured sheet resistance of a Ti3C2Tx MXene film",
+   "group": "materials",
+   "value": 0.37,
+   "unit": "ohm/sq",
+   "range": [
+    0.37,
+    58.1
+   ],
+   "dist": "log",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "Shankar, S.; Murphy, B. B.; Driscoll, N.; Gogotsi, Y.; Vitale, F. et al. (2023). Effect of the deposition process on the stability of Ti3C2Tx MXene films for bioelectronics. 2D Materials 10 044001, Section 2.1, Fig. 2(a)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10373437/",
+   "verified": true,
+   "note": "0.37 +- 0.12 (blade), 2.21 +- 0.19 (thick spray), 58.1 +- 6.45 ohm/sq (thin spray, 25 nm). A pure MXene film is CONDUCTIVE, not dissipative: 1 GOhm/sq needs a composite. That is the central materials data gap."
+  },
+  {
+   "id": "phi_metal",
+   "name": "Work function of the tip metal",
+   "group": "materials",
+   "value": 4.5,
+   "unit": "eV",
+   "range": [
+    4.1,
+    5.2
+   ],
+   "dist": "linear",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "project (range) / Slade 2020 (per-metal values) (2020). Handbook range for transition metals (stainless 4.4, Cu 4.5, Ni 4.6, Au 4.8 eV). No single source read for the chosen alloy.. Table 1.11",
+   "url": "https://doi.org/10.1201/9780429298912",
+   "verified": false,
+   "note": "Only used by the Fowler-Nordheim field-emission clamp. Broad range because the alloy is not chosen."
+  },
+  {
+   "id": "t_s_default",
+   "name": "Dissipative layer thickness (seed design point)",
+   "group": "materials",
+   "value": 1e-07,
+   "unit": "m",
+   "range": [
+    2e-08,
+    0.002
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "project (2026). Coating thickness is a design variable, not a datum. Seed value 100 nm.. design space",
+   "url": "",
+   "verified": false,
+   "note": "E ~ t_s / R_sq, so thin and resistive is best for energy; but the layer must also stand off V/d_layer against flashover (open item in the seed analysis)."
+  },
+  {
+   "id": "P_contactor_w",
+   "name": "Plasma contactor power",
+   "group": "power",
+   "value": 20.0,
+   "unit": "W",
+   "range": [
+    2.0,
+    200.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Project (LunarGround-Forge) (2026). No contactor datasheet read. data gap GAP-09",
+   "url": "",
+   "verified": false,
+   "note": "Reported power only. It does not enter the pass or fail decision."
+  },
+  {
+   "id": "P_sensor_w",
+   "name": "Cartridge sensor power",
+   "group": "power",
+   "value": 0.5,
+   "unit": "W",
+   "range": [
+    0.05,
+    5.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Project (LunarGround-Forge) (2026). No cartridge design read. data gap GAP-09",
+   "url": "",
+   "verified": false,
+   "note": "Reported power only. It does not enter the pass or fail decision, so the sweep shows no change in R."
+  },
+  {
+   "id": "E_spark_train_max",
+   "name": "Maximum number of separate micro-sparks in one 30 s contact",
+   "group": "spark",
+   "value": 50.0,
+   "unit": "1",
+   "range": [
+    1.0,
+    500.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Campbell, C. et al. (qualitative) + project (range) (2024). Corona-charging tests show 'multiple discharges across a single charged surface, up to five'; the hand-contact case is not measured. ICES-2024-475, Table 5 discussion",
+   "url": "https://ntrs.nasa.gov/api/citations/20240006152/downloads/ICES-2024-475%20-%20ESD%20in%20Spacesuits%20-%20Final.pdf",
+   "verified": false,
+   "note": "Used only for erosion/heating load and the spark-train hazard, not for the single-discharge spark criterion."
+  },
+  {
+   "id": "A_suit",
+   "name": "Suit outer surface area",
+   "group": "suit",
+   "value": 1.2,
+   "unit": "m^2",
+   "range": [
+    1.2,
+    2.5
+   ],
+   "dist": "linear",
+   "tier": "T2",
+   "class": "DATA",
+   "source": "Jackson, T. L.; Farrell, W. M.; Zimmerman, M. I. (2012). The discharging of roving objects in the lunar polar environment (plasma-collecting area A = 1.2 m^2 for a suited astronaut). equivalent-circuit section",
+   "url": "https://ntrs.nasa.gov/api/citations/20120012578/downloads/20120012578.pdf",
+   "verified": true,
+   "note": "Projected (plasma-collecting) area from Jackson et al.; the geometric area of a suit is larger. The upper bound 2.5 m^2 is the project's coating-area assumption."
+  },
+  {
+   "id": "q_step",
+   "name": "Triboelectric charge per step",
+   "group": "tribo",
+   "value": 1.36e-08,
+   "unit": "C",
+   "range": [
+    1.36e-09,
+    4.1e-08
+   ],
+   "dist": "log",
+   "tier": "T2",
+   "class": "DATA",
+   "source": "Jackson, T. L.; Farrell, W. M.; Zimmerman, M. I. (2012). The discharging of roving objects in the lunar polar environment (136 V per step on a 100 pF suit; the paper also prints Q = 1e-8 C, which gives 100 V). tribo-charging section",
+   "url": "https://ntrs.nasa.gov/api/citations/20120012578/downloads/20120012578.pdf",
+   "verified": true,
+   "note": "Implied by C*dV. The internal inconsistency of the source (100 V vs 136 V) is carried into the range."
+  },
+  {
+   "id": "C_suit_u",
+   "name": "Suited-astronaut capacitance, physical spread",
+   "group": "uncertainty",
+   "value": 2e-10,
+   "unit": "F",
+   "range": [
+    1.5e-10,
+    2.6e-10
+   ],
+   "dist": "linear",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Jackson, T. L. et al.; project (2025). Spread around the challenge design assumption; half from Jackson et al. 2012 C=4*pi*eps0*r model and the 2025 walking-capacitance review abstract (100-150 pF). assumption on the T1 design value",
+   "url": "https://ntrs.nasa.gov/api/citations/20120012578/downloads/20120012578.pdf",
+   "verified": false,
+   "note": "+-30 % around 200 pF. NASA's 200 pF is a design assumption, so the tolerance is the project's."
+  },
+  {
+   "id": "E_fl",
+   "name": "Vacuum surface-flashover field of the insulating layer",
+   "group": "uncertainty",
+   "value": 10000000.0,
+   "unit": "V/m",
+   "range": [
+    5000000.0,
+    30000000.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Wetzer, J. M. (1997). Vacuum Insulator Flashover: Mechanisms, Diagnostics and Design Implications (5 mm gaps: ~2.7-20 kV/mm; 10 kV/mm conditioning metric). Secondary summary; full text not opened by this build.. IEEE Trans. Dielectr. Electr. Insul. 4(4) 349-357, Fig. 7 / Table 1",
+   "url": "https://doi.org/10.1109/94.625347",
+   "verified": false,
+   "note": "Applies to the layer that must stand off the astronaut potential (seed open item: t >= V/E). Not read in full here, so class ASSUMPTION."
+  },
+  {
+   "id": "E_vac_gap",
+   "name": "Metal-vacuum gap breakdown field (short gaps)",
+   "group": "uncertainty",
+   "value": 5900000000.0,
+   "unit": "V/m",
+   "range": [
+    5300000000.0,
+    9900000000.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Slade, P. G. (2020). The Vacuum Interrupter: Theory, Design, and Application, 2nd ed., Table 1.11 (E_C for <0.2 mm gaps; stainless steel 59 x 10^8 V/m). Secondary summary; table not opened by this build.. Table 1.11, book pp. 31-32",
+   "url": "https://doi.org/10.1201/9780429298912",
+   "verified": false,
+   "note": "Values are ~5-10 GV/m, i.e. 100x the bulk-polymer '10-100 MV/m' figure. The two are often confused. Field enhancement at a tip reduces the effective gap field (beta_field)."
+  },
+  {
+   "id": "R_contact",
+   "name": "Contact resistance between the probe tip and the suit attachment point",
+   "group": "uncertainty",
+   "value": 100000.0,
+   "unit": "ohm",
+   "range": [
+    1000.0,
+    10000000000.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "project (range) / NASA-HDBK-4002B (design philosophy) (2022). Dust and oxide films make contact resistance unpredictable in vacuum; the range spans the ESDA dissipative/insulating band. data gap (no measured value)",
+   "url": "https://standards.nasa.gov/sites/default/files/standards/NASA/B/0/2022-06-07-NASA-HDBK-4002B-Approved.pdf",
+   "verified": false,
+   "note": "Sets the peak current together with R_series. A low contact resistance is the hard case: I_peak = V/(R_series+R_contact)."
+  },
+  {
+   "id": "V_lander_u",
+   "name": "Lander potential magnitude",
+   "group": "uncertainty",
+   "value": 100.0,
+   "unit": "V",
+   "range": [
+    20.0,
+    500.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "n/a (2026). No measured lander structure potential for Artemis south-pole operations. data gap",
+   "url": "",
+   "verified": false,
+   "note": "The challenge says 'approximately +100 V'. The range is an assumption. Effect on E is < 1 % at 100 kV, so this is not critical for energy but matters for the 327 V Paschen branch."
+  },
+  {
+   "id": "V_suit_mag",
+   "name": "Astronaut potential magnitude at contact",
+   "group": "uncertainty",
+   "value": 100000.0,
+   "unit": "V",
+   "range": [
+    60000.0,
+    150000.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "n/a (2026). No published distribution of an astronaut's touch potential at the lunar south pole. data gap",
+   "url": "",
+   "verified": false,
+   "note": "The challenge gives -100 kV 'or greater'. The upper bound 150 kV is a project assumption (1.5x the design case). Widened per prior. This is ASSUMPTION-CRITICAL by construction: E scales as V^2."
+  },
+  {
+   "id": "beta_field",
+   "name": "Field-enhancement factor at the emitter/tip",
+   "group": "uncertainty",
+   "value": 200.0,
+   "unit": "1",
+   "range": [
+    20.0,
+    2000.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "project (2026). Geometric enhancement of a micromachined or carbon-fibre emitter; no measurement of the actual part. data gap",
+   "url": "",
+   "verified": false,
+   "note": "A 200x enhancement turns 50 MV/m into 1e10 V/m and starts field emission. This is the mechanism a field-emission clamp depends on, so it is ASSUMPTION-CRITICAL for topology C."
+  },
+  {
+   "id": "f_age",
+   "name": "Sheet-resistance aging factor over the 10-day mission",
+   "group": "uncertainty",
+   "value": 5.0,
+   "unit": "1",
+   "range": [
+    5.0,
+    32.0
+   ],
+   "dist": "log",
+   "tier": "T1",
+   "class": "DATA",
+   "source": "Shankar, S.; Murphy, B. B.; Driscoll, N.; Gogotsi, Y.; Vitale, F. et al. (2023). Effect of the deposition process on the stability of Ti3C2Tx MXene films for bioelectronics. 2D Materials 10 044001, Section 2.1 and Fig. 2(a)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10373437/",
+   "verified": true,
+   "note": "30 days in ambient air: blade-coated 0.37 -> 0.52 ohm/sq (~1.4x), thick spray 2.21 -> 2.84 (~1.3x), thin spray 58.1 -> 302 (~5.2x); 30 days in saline: ~5x, ~6x, ~32x. The 5-32x band is taken from the saline and thin-film cases as a conservative envelope for a dust-covered, UV-exposed film. Vacuum/UV behaviour of a composite is NOT measured (see f_uv)."
+  },
+  {
+   "id": "f_cov",
+   "name": "Fraction of the outer garment covered by the dissipative layer",
+   "group": "uncertainty",
+   "value": 0.6,
+   "unit": "1",
+   "range": [
+    0.05,
+    1.0
+   ],
+   "dist": "linear",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "project (2026). Suit mobility and glove dexterity limit continuous coverage; no public AxEMU coverage figure exists. data gap",
+   "url": "",
+   "verified": false,
+   "note": "Uncovered area behaves as the exposed-conductor fault for the covered fraction. Drives mass and the exposure penalty."
+  },
+  {
+   "id": "f_cryo",
+   "name": "Cryogenic resistivity increase factor at 55-238 K",
+   "group": "uncertainty",
+   "value": 2.0,
+   "unit": "1",
+   "range": [
+    0.5,
+    20.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "n/a (2026). No measured sheet resistance of a dissipative MXene composite between 55 K and 238 K was found. data gap",
+   "url": "",
+   "verified": false,
+   "note": "For a percolating composite the sign is not even certain. Log-uniform 0.5-20 keeps both directions in the sample. A vacuum-chamber measurement at 55 K, 150 K, 238 K would retire it."
+  },
+  {
+   "id": "f_dust",
+   "name": "Dust-bridge enhancement of the effective contact area / arc range",
+   "group": "uncertainty",
+   "value": 3.0,
+   "unit": "1",
+   "range": [
+    1.0,
+    20.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "NASA Tournament Lab (qualitative) + project (quantitative) (2026). The challenge states dust increases arcing length; no quantitative factor is published. Description, paragraph 4",
+   "url": "https://work.crowdplat.com/challenge/lunar-grounding-challenge",
+   "verified": false,
+   "note": "Multiplies the effective first-discharge capacitance and reduces the gap breakdown field. ASSUMPTION-CRITICAL candidate: it can turn a 1 fF path into a 20 fF path."
+  },
+  {
+   "id": "f_uv",
+   "name": "UV / solar-exposure conductivity loss factor",
+   "group": "uncertainty",
+   "value": 3.0,
+   "unit": "1",
+   "range": [
+    1.0,
+    10.0
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Habib, T.; Zhao, X.; Shah, S. A.; Radovic, M.; Green, M. et al. (2019). Oxidation stability of Ti3C2Tx MXene nanosheets in solvents and composite films (UV 254 nm: >85 % conductivity loss in 24 h). Secondary summary; full text not opened by this build.. npj 2D Mater. Appl. 3, 8, Results and Fig. 2a",
+   "url": "https://doi.org/10.1038/s41699-019-0089-3",
+   "verified": false,
+   "note": "Not read in full by this build, therefore class ASSUMPTION with a wide factor. If true, UV exposure of an unprotected MXene film is a hard design constraint (needs a UV-blocking topcoat)."
+  },
+  {
+   "id": "gap_arc",
+   "name": "Standoff distance before first contact",
+   "group": "uncertainty",
+   "value": 0.001,
+   "unit": "m",
+   "range": [
+    0.0001,
+    0.05
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "project (2026). Glove-handling geometry of a hand approaching a wand tip or handrail. data gap",
+   "url": "",
+   "verified": false,
+   "note": "Together with E_vac_gap and f_dust it decides whether a pre-contact arc can exist at all."
+  },
+  {
+   "id": "p_direct_base",
+   "name": "Probability that the first contact is a bare-metal touch (no device in the path)",
+   "group": "uncertainty",
+   "value": 0.05,
+   "unit": "1",
+   "range": [
+    0.01,
+    0.2
+   ],
+   "dist": "linear",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "n/a (2026). No human-factors data exist for the fraction of EVA contacts that reach the suit without the grounding device. data gap",
+   "url": "",
+   "verified": false,
+   "note": "This is the one fault that nothing passive can remove: a bare glove on a bare lander handrail releases the whole 200 pF. The skin reduces it (a dissipative glove is still dissipative), a deliberate wand reduces it further. ASSUMPTION-CRITICAL for every topology, because it puts a ceiling on R."
+  },
+  {
+   "id": "uv_area_m2",
+   "name": "Illuminated area of the UV bleed lamp",
+   "group": "uv",
+   "value": 0.05,
+   "unit": "m^2",
+   "range": [
+    0.005,
+    0.5
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Project (LunarGround-Forge) (2026). No lamp design read for this concept. data gap GAP-08",
+   "url": "",
+   "verified": false,
+   "note": "The photoemission current scales with this area. 0.05 m^2 is a made-up lamp size."
+  },
+  {
+   "id": "uv_yield",
+   "name": "Photoelectrons per incident photon on a dusty suit surface",
+   "group": "uv",
+   "value": 0.0001,
+   "unit": "1",
+   "range": [
+    1e-06,
+    0.01
+   ],
+   "dist": "log",
+   "tier": "A",
+   "class": "ASSUMPTION",
+   "source": "Project (LunarGround-Forge) (2026). No measured photoemission yield for a dusty, coated suit surface. data gap GAP-08",
+   "url": "",
+   "verified": false,
+   "note": "The bleed current is proportional to this yield. 1e-4 is an order-of-magnitude assumption."
+  }
+ ],
+ "tier_counts": {
+  "T1": 20,
+  "T2": 5,
+  "T3": 0,
+  "A": 42
+ },
+ "registry_digest": "b954da67",
+ "data_gaps": [
+  {
+   "id": "GAP-01",
+   "item": "Sheet resistance of a space-rated dissipative MXene/polymer composite, 1e4-1e12 ohm/sq, at 55-238 K, after dust and UV exposure",
+   "why": "The spark energy of every dissipative topology is inversely proportional to it. It spans 8 decades of uncertainty.",
+   "experiment": "Four-point-probe sheet resistance on 10 x 10 cm coupons, 4 filler loadings x 3 temperatures x 2 UV doses, in vacuum; ASTM D257 / IEC 62631-3-2 methods."
+  },
+  {
+   "id": "GAP-02",
+   "item": "First-discharge energy of a charged 200 pF body through a dissipative glove patch to a grounded plate in vacuum",
+   "why": "The whole architecture rests on the claim that a dissipative surface splits the discharge into sub-100 uJ events. It has not been measured.",
+   "experiment": "200 pF, 100 kV source, vacuum chamber <1e-3 Pa, current probe + calibrated spark-energy calorimetry, 30 trials per material."
+  },
+  {
+   "id": "GAP-03",
+   "item": "Dust-bridge factor for arcing length (quantitative)",
+   "why": "The challenge says dust increases arcing length; no factor exists. It controls the pre-contact arc branch.",
+   "experiment": "Vacuum chamber with regolith simulant on the gap; measure breakdown voltage vs dust loading for 0.1-50 mm gaps."
+  },
+  {
+   "id": "GAP-04",
+   "item": "Lander structure potential and capacitance for the Artemis lander",
+   "why": "The +100 V figure is approximate and the capacitance is scaled from a conference slide.",
+   "experiment": "Ask NASA for the lander charging analysis; a plasma-chamber test of a scaled model would bound C."
+  },
+  {
+   "id": "GAP-05",
+   "item": "Cryogenic and UV behaviour of the chosen dissipative composite",
+   "why": "Factors f_cryo and f_uv are assumptions with 20x and 10x spread.",
+   "experiment": "Same coupons as GAP-01, plus 100 equivalent solar hours of UV in vacuum."
+  },
+  {
+   "id": "GAP-06",
+   "item": "Bare-metal-touch rate of suited crew, and how a deliberate first contact changes it",
+   "why": "p_direct_base and its three multipliers put a ceiling on R for every topology, including the best design.",
+   "experiment": "Instrumented EVA analog: count contacts that reach bare metal with and without a wand, 200 trials per condition, in dust."
+  },
+  {
+   "id": "GAP-07",
+   "item": "Tether strap resistance, suit-to-structure bleed resistance, and the charge-step cadence of a walking crew",
+   "why": "These set the peak current and the held voltage. The current headroom is small, so they can decide pass or fail.",
+   "experiment": "Four-point resistance of flight-like straps in dust; bleed-current measurement on a suit shell in a plasma chamber; step-voltage logging on a treadmill in vacuum."
+  },
+  {
+   "id": "GAP-08",
+   "item": "Photoemission yield and illuminated area of a UV bleed lamp on a dusty suit surface",
+   "why": "The UV branch holds the suit below the spark criterion only if the yield is high enough; the yield spans four decades.",
+   "experiment": "VUV lamp on coated coupons with regolith simulant; measure electron current against irradiance in vacuum."
+  },
+  {
+   "id": "GAP-09",
+   "item": "Power draw of the cartridge sensor and of a plasma contactor",
+   "why": "No pass or fail decision uses these numbers; they are reported only, so they cannot move R.",
+   "experiment": "Component datasheets or a bench measurement of a prototype cartridge."
+  }
+ ],
+ "registry_version": "1.1.0",
+ "code_side": [
+  [
+   "Fowler-Nordheim A and B",
+   "1.541e-6, 6.8309e9",
+   "Derived from CODATA constants. Gate check V08 reproduces them."
+  ],
+  [
+   "Paschen A_air",
+   "15 1/(cm Torr)",
+   "Fit constant chosen so the gate reproduces 327 V at 0.7 Torr cm."
+  ],
+  [
+   "Component failure probability per EVA",
+   "0.02-0.10",
+   "NOT in R. It orders the Pareto search only (objective f4)."
+  ],
+  [
+   "Technology readiness level per module",
+   "3-8",
+   "NOT in R. It orders the Pareto search only (objective f4)."
+  ],
+  [
+   "Complexity points per module",
+   "1-4",
+   "NOT in R. It orders the Pareto search only (objective f4)."
+  ]
+ ],
+ "E_crit": 0.0001,
+ "E_ign": 0.009,
+ "physics_rev": "forge-1.0",
+ "seeds": "run 20261209, explore 192, final 3072",
+ "judging": "not found. The NASA page and the official challenge portal state that Phase 1 and Phase 2 are scored against 'the same Judging Criteria' but do not publish the criteria text. No criteria were invented.",
+ "claim_text": "Under registered data and models, the best design has Pessimistic R = 98.4% (95% CI 98.0%-98.7%), worst-case single-discharge energy 2.92e-05 J, 3.4 times below the 100 uJ project criterion and 308.5 times below the cited 9 mJ ignition energy; assumptions p_direct_base (probability that the first contact is a bare-metal touch (no device in the path)) are untested.",
+ "generated": "2026-12-09T09:29:52Z",
+ "limitations": [
+  "R is model-conditional. It is the fraction of the registered uncertainty in which the model passes. It is not NASA's win probability and not a real-world safety probability.",
+  "No suited-astronaut measurement at 100 kV exists. The 200 pF and -100 kV figures are NASA's design case, not measurements.",
+  "The dissipative composite sheet resistance required by the design has never been measured in the range that matters (1e4-1e12 ohm/sq). The best design's energy is inversely proportional to it.",
+  "The field-emission clamp's holding voltage depends on the emitter field-enhancement factor, which is an assumption spanning two decades.",
+  "Dust behaviour is carried by one multiplicative factor with a 20x range. The challenge states that dust increases arc length but gives no number.",
+  "The bare-metal-touch fault probability is a human-factors assumption. It caps R for every topology.",
+  "No thermal model, no dust transport, no radiation-induced conductivity, no multipactor.",
+  "The model has not been checked against a vacuum-chamber measurement of a high-voltage dissipative contact, because no such measurement was available."
+ ],
+ "repro": "python3 forge.py run --hours H --resume ; python3 forge.py status ; python3 forge.py report --now ; python3 forge.py stop. Fixed seeds in every phase; checkpoint in out/checkpoint.json; full round log in out/rounds.csv; registry digest and physics revision printed above and in out/summary.json."
+}

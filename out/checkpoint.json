@@ -1,0 +1,2273 @@
+{
+ "round": 5,
+ "time": "2026-12-09T09:19:22Z",
+ "best": {
+  "genes": [
+   4888422.188845913,
+   3926451.497275454,
+   2.280176688860209e-08,
+   0.01700136750100414,
+   0.000176582249611385,
+   0.0013889390762093785,
+   125.60336721418938,
+   2.444262096634835,
+   1.4816226647206792,
+   1.0,
+   149.0
+  ],
+  "spec": {
+   "R_series_ohm": 4888422.188845913,
+   "R_sq_ohm_sq": 3926451.497275454,
+   "t_s_m": 2.280176688860209e-08,
+   "D_layer_m": 0.01700136750100414,
+   "d_clamp_m": 0.000176582249611385,
+   "r_tip_m": 0.0013889390762093785,
+   "V_clamp_V": 125.60336721418938,
+   "P_uv_W": 2.444262096634835,
+   "L_wand_m": 1.4816226647206792,
+   "n_cart": 1,
+   "mask": 149,
+   "topology": "skin+clamp+tether+reuse",
+   "modules": [
+    "dissipative skin",
+    "field-emission clamp",
+    "wand/tether bond",
+    "reusable interface"
+   ]
+  },
+  "round": 1
+ },
+ "best_R": 0.9829230230519929,
+ "history": [
+  {
+   "round": 1,
+   "time": "2026-12-09T09:18:11Z",
+   "seconds": 17.3,
+   "R_pess": 0.9829230230519929,
+   "ci": [
+    0.9786165877372173,
+    0.9871344002457767
+   ],
+   "ess": 3046.0329144073644,
+   "Emax": 3.4575232350845493e-05,
+   "Emax_any": 6.757099402958482,
+   "topology": "skin+clamp+tether+reuse",
+   "mask": 149,
+   "mass": 4.495153798730823,
+   "mistakes": 1,
+   "new_mistakes": 0,
+   "gate": true,
+   "regressions": 1.0,
+   "archive": 24,
+   "evals": 448
+  },
+  {
+   "round": 2,
+   "time": "2026-12-09T09:18:27Z",
+   "seconds": 16.4,
+   "R_pess": 0.9835538235966365,
+   "ci": [
+    0.9789319755783353,
+    0.988176923957862
+   ],
+   "ess": 3041.3960043270954,
+   "Emax": 2.9704091728879184e-05,
+   "Emax_any": 6.983841968858986,
+   "topology": "skin+clamp+tether+reuse",
+   "mask": 149,
+   "mass": 4.495153798730823,
+   "mistakes": 1,
+   "new_mistakes": 0,
+   "gate": true,
+   "regressions": 1.0,
+   "archive": 40,
+   "evals": 453
+  },
+  {
+   "round": 3,
+   "time": "2026-12-09T09:18:43Z",
+   "seconds": 16.2,
+   "R_pess": 0.9812394737335863,
+   "ci": [
+    0.9766220760587013,
+    0.985834969777632
+   ],
+   "ess": 3039.5412462589566,
+   "Emax": 2.6797759813708696e-05,
+   "Emax_any": 6.9344821441534075,
+   "topology": "skin+clamp+tether+reuse",
+   "mask": 149,
+   "mass": 4.495241360005852,
+   "mistakes": 1,
+   "new_mistakes": 0,
+   "gate": true,
+   "regressions": 1.0,
+   "archive": 40,
+   "evals": 452
+  },
+  {
+   "round": 4,
+   "time": "2026-12-09T09:19:02Z",
+   "seconds": 18.1,
+   "R_pess": 0.9796002794454453,
+   "ci": [
+    0.9755010804719998,
+    0.9837348522776103
+   ],
+   "ess": 3040.4686248661887,
+   "Emax": 4.2283890808093294e-05,
+   "Emax_any": 5.983207125243563,
+   "topology": "skin+clamp+uv+tether",
+   "mask": 29,
+   "mass": 4.127788508945738,
+   "mistakes": 2,
+   "new_mistakes": 1,
+   "gate": true,
+   "regressions": 1.0,
+   "archive": 40,
+   "evals": 453
+  },
+  {
+   "round": 5,
+   "time": "2026-12-09T09:19:22Z",
+   "seconds": 20.4,
+   "R_pess": 0.9786470257435286,
+   "ci": [
+    0.9752939161321154,
+    0.9819254256426772
+   ],
+   "ess": 3045.105530690678,
+   "Emax": 4.283238346631331e-05,
+   "Emax_any": 6.658893882687186,
+   "topology": "skin+clamp+uv+tether",
+   "mask": 29,
+   "mass": 4.127788508945738,
+   "mistakes": 3,
+   "new_mistakes": 1,
+   "gate": true,
+   "regressions": 1.0,
+   "archive": 40,
+   "evals": 449
+  }
+ ],
+ "mistakes": [
+  {
+   "id": "MISTAKE-000",
+   "round": 1,
+   "time": "2026-12-09T09:18:06Z",
+   "mask": 149,
+   "topology": "skin+clamp+tether+reuse",
+   "what": "bare-metal touch releases the whole 200 pF (no device in the path)",
+   "why": "first contact can be a glove or a tool on the lander, not the wand; 1/2 C V^2 at the Pessimistic potential is 1.44 J",
+   "severity": 4.159086014805812,
+   "evidence": {
+    "E_max": 1.442401,
+    "V": 120100.0,
+    "C": 2e-10,
+    "path": "direct contact"
+   },
+   "fix_tried": "dissipative glove coverage and a deliberate wand first contact reduce the probability, but cannot remove it",
+   "result": "accepted residual risk; it caps R and is reported in every dossier"
+  },
+  {
+   "id": "MISTAKE-002",
+   "round": 4,
+   "time": "2026-12-09T09:18:57Z",
+   "mask": 29,
+   "topology": "skin+clamp+uv+tether",
+   "what": "single-discharge energy above the criterion",
+   "why": "adversarial search over the full pessimistic uncertainty box found this environment: V=6e+04 V, dust=40.00, coverage=0.889, E_fl=3e+07 V/m, beta=20, gap=0.000264 m",
+   "severity": 0.1797545258229251,
+   "evidence": {
+    "E_max": 0.000151270598723619,
+    "E_tip": 0.000151270598723619,
+    "E_exposed": 0.0,
+    "E_flash": 0.0,
+    "E_pre": 0.0,
+    "I_peak": 0.001034374445997797,
+    "duration": 0.01692446716375089,
+    "mass": 3.7379970149368513,
+    "fail": [
+     "energy",
+     "current"
+    ]
+   },
+   "fix_tried": "reduce tip radius or sheet thickness, raise sheet resistance",
+   "result": "repair insufficient: E_max 0.000151 J -> 6.61 J (still above criteria)"
+  },
+  {
+   "id": "MISTAKE-003",
+   "round": 5,
+   "time": "2026-12-09T09:19:16Z",
+   "mask": 29,
+   "topology": "skin+clamp+uv+tether",
+   "what": "single-discharge energy above the criterion",
+   "why": "adversarial search over the full pessimistic uncertainty box found this environment: V=9.79e+04 V, dust=40.00, coverage=0.947, E_fl=2.6e+07 V/m, beta=20, gap=0.0585 m",
+   "severity": 0.04440796894039601,
+   "evidence": {
+    "E_max": 0.00011076638161875881,
+    "E_tip": 0.00011076638161875881,
+    "E_exposed": 0.0,
+    "E_flash": 0.0,
+    "E_pre": 0.0,
+    "I_peak": 8.96987838114976e-07,
+    "duration": 5.62981531582525,
+    "mass": 3.940090770388928,
+    "fail": [
+     "energy"
+    ]
+   },
+   "fix_tried": "reduce tip radius or sheet thickness, raise sheet resistance",
+   "result": "repair insufficient: E_max 0.000111 J -> 6.61 J (still above criteria)"
+  }
+ ],
+ "research_log": [
+  {
+   "round": 1,
+   "library_id": "M-CART",
+   "module": "swap cartridge",
+   "source": "NASA-HDBK-4002B (2022), charging mitigation; ICES-2024-475 conclusion on grounding/bonding",
+   "tier": "T1",
+   "delta_R": 0.0,
+   "delta_Emax_log10": 0.0,
+   "adopted": false,
+   "targets_weakest": true
+  },
+  {
+   "round": 2,
+   "library_id": "M-UV",
+   "module": "UV photoemission bleed",
+   "source": "Poppe, Halekas & Horanyi 2011, GRL 38 L15103 (photoelectron current 4.5e-6 A/m^2, T_ph 2.2 eV)",
+   "tier": "T1",
+   "delta_R": 0.0,
+   "delta_Emax_log10": 0.0,
+   "adopted": false,
+   "targets_weakest": true
+  },
+  {
+   "round": 3,
+   "library_id": "M-RAIL",
+   "module": "lander-side contacts",
+   "source": "NASA tournament page (attachment points on the lander are a stated design assumption)",
+   "tier": "T1",
+   "delta_R": -0.0703125,
+   "delta_Emax_log10": 0.0,
+   "adopted": false,
+   "targets_weakest": true
+  },
+  {
+   "round": 4,
+   "library_id": "M-CONT",
+   "module": "plasma contactor",
+   "source": "ISS plasma contactor heritage (qualitative only; no mass or power source read)",
+   "tier": "A",
+   "delta_R": 0.0,
+   "delta_Emax_log10": 0.0,
+   "adopted": false,
+   "targets_weakest": true
+  }
+ ],
+ "regressions": [
+  {
+   "id": "REG-001",
+   "genes": [
+    85788802.40201259,
+    1512112.2934142041,
+    2.720720323993709e-08,
+    0.01578015030062216,
+    0.00016236455131670075,
+    0.00041033759321322993,
+    444.82241561447324,
+    1.096707785140529,
+    0.5503161960085716,
+    4.0,
+    29.0
+   ],
+   "prior": "pessimistic",
+   "seed": 4242,
+   "Emax_bound": 0.000151270598723619,
+   "note": "single-discharge energy above the criterion"
+  },
+  {
+   "id": "REG-002",
+   "genes": [
+    85788802.40201259,
+    1512112.2934142041,
+    2e-08,
+    0.01578015030062216,
+    0.00016236455131670075,
+    0.00020516879660661497,
+    444.82241561447324,
+    1.096707785140529,
+    0.5503161960085716,
+    4.0,
+    29.0
+   ],
+   "prior": "pessimistic",
+   "seed": 4243,
+   "Emax_bound": 0.00011076638161875881,
+   "note": "single-discharge energy above the criterion"
+  }
+ ],
+ "gate": {
+  "time": "2026-12-09T09:19:17Z",
+  "round": 5,
+  "passed": true,
+  "results": [
+   {
+    "id": "V01",
+    "name": "dimensional analysis and unit sanity",
+    "pass": true,
+    "detail": "energy_unit_J=True; sphere_C_in_pF=True; sheet_C_unit_s_per_ohm=True; paschen_returns_volts=True"
+   },
+   {
+    "id": "V02",
+    "name": "seed numbers of the earlier analysis reproduced",
+    "pass": true,
+    "detail": "1J@100kV/200pF=1; 25mJ@5pF=0.025; Ceff(100nm,1Gohm/sq)=1.257e-15 F; E=6.283e-06 J; V_safe(200pF,100uJ)=1000.0 V"
+   },
+   {
+    "id": "V03",
+    "name": "first-discharge energy independent of field and speed",
+    "pass": true,
+    "detail": "distinct fired energies over 3 fields x 3 speeds: 1"
+   },
+   {
+    "id": "V04",
+    "name": "energy conservation <= 0.1 %",
+    "pass": true,
+    "detail": "worst energy-conservation error 0; ICES Eq.1 gives 0.00185 J"
+   },
+   {
+    "id": "V05",
+    "name": "analytic capacitance and RC benchmarks",
+    "pass": true,
+    "detail": "C(1m sphere)=111.3 pF (err 5e-08), tau=1.5e-07 s"
+   },
+   {
+    "id": "V06",
+    "name": "Paschen minimum for air = 327 V at 0.7 Torr cm",
+    "pass": true,
+    "detail": "V(0.7)=327.000 V, numeric min at pd=0.700, V(0.2)=1000000000.0, V(5)=787.5"
+   },
+   {
+    "id": "V07",
+    "name": "Fowler-Nordheim reference slope and image correction",
+    "pass": true,
+    "detail": "slope err 1.17e-16, monotone True, image-charge raises J True"
+   },
+   {
+    "id": "V08",
+    "name": "human-body-model waveform (100 pF, 1.5 kOhm)",
+    "pass": true,
+    "detail": "Ipk=0.666667 A, tau=1.5e-07 s, E=5e-05 J"
+   },
+   {
+    "id": "V09",
+    "name": "QMC uniformity and agreement with plain Monte Carlo",
+    "pass": true,
+    "detail": "worst KS=0.0015, R_qmc=0.0000, R_mc=0.0000 (3se=0.0000)"
+   },
+   {
+    "id": "V10",
+    "name": "registry integrity and tier mix",
+    "pass": true,
+    "detail": "tier counts: A=42, T1=20, T2=5, T3=0; registry digest b954da67"
+   }
+  ]
+ },
+ "archive": [
+  {
+   "genes": [
+    85788802.40201259,
+    1512112.2934142041,
+    2e-08,
+    0.01578015030062216,
+    0.00016236455131670075,
+    0.0002,
+    444.82241561447324,
+    1.096707785140529,
+    0.5503161960085716,
+    4.0,
+    29.0
+   ],
+   "topology": "skin+clamp+uv+tether",
+   "mask": 29,
+   "R_pess": 0.986211417844422,
+   "Emax": 3.356720030885208e-05,
+   "Emax_any": 6.6126094311570425,
+   "mass": 4.126641958657659,
+   "obj": [
+    -0.986211417844422,
+    0.8203728721819045,
+    4.126641958657659,
+    8.8
+   ],
+   "spec": {
+    "R_series_ohm": 85788802.40201259,
+    "R_sq_ohm_sq": 1512112.2934142041,
+    "t_s_m": 2e-08,
+    "D_layer_m": 0.01578015030062216,
+    "d_clamp_m": 0.00016236455131670075,
+    "r_tip_m": 0.0002,
+    "V_clamp_V": 444.82241561447324,
+    "P_uv_W": 1.096707785140529,
+    "L_wand_m": 0.5503161960085716,
+    "n_cart": 4,
+    "mask": 29,
+    "topology": "skin+clamp+uv+tether",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond"
+    ]
+   }
+  },
+  {
+   "genes": [
+    85788802.40201259,
+    1512112.2934142041,
+    2e-08,
+    0.01578015030062216,
+    0.00016236455131670075,
+    0.00020516879660661497,
+    444.82241561447324,
+    1.096707785140529,
+    0.5503161960085716,
+    4.0,
+    29.0
+   ],
+   "topology": "skin+clamp+uv+tether",
+   "mask": 29,
+   "R_pess": 0.986211417844422,
+   "Emax": 3.358041003360137e-05,
+   "Emax_any": 6.6126094311570425,
+   "mass": 4.126641958657659,
+   "obj": [
+    -0.986211417844422,
+    0.8203728721819045,
+    4.126641958657659,
+    8.8
+   ],
+   "spec": {
+    "R_series_ohm": 85788802.40201259,
+    "R_sq_ohm_sq": 1512112.2934142041,
+    "t_s_m": 2e-08,
+    "D_layer_m": 0.01578015030062216,
+    "d_clamp_m": 0.00016236455131670075,
+    "r_tip_m": 0.00020516879660661497,
+    "V_clamp_V": 444.82241561447324,
+    "P_uv_W": 1.096707785140529,
+    "L_wand_m": 0.5503161960085716,
+    "n_cart": 4,
+    "mask": 29,
+    "topology": "skin+clamp+uv+tether",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond"
+    ]
+   }
+  },
+  {
+   "genes": [
+    428821145.6222544,
+    4703325.887248433,
+    4.4649161534004226e-08,
+    0.01774130423894061,
+    0.0001477399636441953,
+    0.00022529076121325384,
+    375.87460444762564,
+    0.09571347534413116,
+    0.8488387959339811,
+    4.0,
+    31.0
+   ],
+   "topology": "skin+cart+clamp+uv+tether",
+   "mask": 31,
+   "R_pess": 0.984375,
+   "Emax": 7.248454873874269e-07,
+   "Emax_any": 2.0409582042068304,
+   "mass": 6.273203430602522,
+   "obj": [
+    -0.984375,
+    -6.139754560500274,
+    6.273203430602522,
+    23.34326044090507
+   ],
+   "spec": {
+    "R_series_ohm": 428821145.6222544,
+    "R_sq_ohm_sq": 4703325.887248433,
+    "t_s_m": 4.4649161534004226e-08,
+    "D_layer_m": 0.01774130423894061,
+    "d_clamp_m": 0.0001477399636441953,
+    "r_tip_m": 0.00022529076121325384,
+    "V_clamp_V": 375.87460444762564,
+    "P_uv_W": 0.09571347534413116,
+    "L_wand_m": 0.8488387959339811,
+    "n_cart": 4,
+    "mask": 31,
+    "topology": "skin+cart+clamp+uv+tether",
+    "modules": [
+     "dissipative skin",
+     "swap cartridge",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond"
+    ]
+   }
+  },
+  {
+   "genes": [
+    103423141.54861479,
+    4466044.145295099,
+    2.3313910439566806e-08,
+    0.015216342785607356,
+    0.00010891944435391135,
+    0.0003324951826350372,
+    505.47456100207245,
+    1.2027003881503768,
+    0.7466827030434634,
+    4.0,
+    31.0
+   ],
+   "topology": "skin+cart+clamp+uv+tether",
+   "mask": 31,
+   "R_pess": 0.984375,
+   "Emax": 1.434237522938453e-06,
+   "Emax_any": 2.0409582042068304,
+   "mass": 5.856181800236835,
+   "obj": [
+    -0.984375,
+    -5.843378919547352,
+    5.856181800236835,
+    23.34326044090507
+   ],
+   "spec": {
+    "R_series_ohm": 103423141.54861479,
+    "R_sq_ohm_sq": 4466044.145295099,
+    "t_s_m": 2.3313910439566806e-08,
+    "D_layer_m": 0.015216342785607356,
+    "d_clamp_m": 0.00010891944435391135,
+    "r_tip_m": 0.0003324951826350372,
+    "V_clamp_V": 505.47456100207245,
+    "P_uv_W": 1.2027003881503768,
+    "L_wand_m": 0.7466827030434634,
+    "n_cart": 4,
+    "mask": 31,
+    "topology": "skin+cart+clamp+uv+tether",
+    "modules": [
+     "dissipative skin",
+     "swap cartridge",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond"
+    ]
+   }
+  },
+  {
+   "genes": [
+    85788802.40201259,
+    1512112.2934142041,
+    2.720720323993709e-08,
+    0.01578015030062216,
+    0.00016236455131670075,
+    0.00041033759321322993,
+    444.82241561447324,
+    1.096707785140529,
+    0.5503161960085716,
+    4.0,
+    29.0
+   ],
+   "topology": "skin+clamp+uv+tether",
+   "mask": 29,
+   "R_pess": 0.984375,
+   "Emax": 8.403963857682955e-06,
+   "Emax_any": 2.0409582042068304,
+   "mass": 4.108624739845013,
+   "obj": [
+    -0.984375,
+    -5.075515824000807,
+    4.108624739845013,
+    18.95483146021291
+   ],
+   "spec": {
+    "R_series_ohm": 85788802.40201259,
+    "R_sq_ohm_sq": 1512112.2934142041,
+    "t_s_m": 2.720720323993709e-08,
+    "D_layer_m": 0.01578015030062216,
+    "d_clamp_m": 0.00016236455131670075,
+    "r_tip_m": 0.00041033759321322993,
+    "V_clamp_V": 444.82241561447324,
+    "P_uv_W": 1.096707785140529,
+    "L_wand_m": 0.5503161960085716,
+    "n_cart": 4,
+    "mask": 29,
+    "topology": "skin+clamp+uv+tether",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond"
+    ]
+   }
+  },
+  {
+   "genes": [
+    4888422.188845913,
+    3926451.497275454,
+    2.280176688860209e-08,
+    0.01700136750100414,
+    0.000176582249611385,
+    0.0013889390762093785,
+    125.60336721418938,
+    2.444262096634835,
+    1.4816226647206792,
+    1.0,
+    149.0
+   ],
+   "topology": "skin+clamp+tether+reuse",
+   "mask": 149,
+   "R_pess": 0.984375,
+   "Emax": 1.1204357286595923e-05,
+   "Emax_any": 4.86721070796435,
+   "mass": 4.4746644603740195,
+   "obj": [
+    -0.984375,
+    -4.950613050765728,
+    4.4746644603740195,
+    18.165227545
+   ],
+   "spec": {
+    "R_series_ohm": 4888422.188845913,
+    "R_sq_ohm_sq": 3926451.497275454,
+    "t_s_m": 2.280176688860209e-08,
+    "D_layer_m": 0.01700136750100414,
+    "d_clamp_m": 0.000176582249611385,
+    "r_tip_m": 0.0013889390762093785,
+    "V_clamp_V": 125.60336721418938,
+    "P_uv_W": 2.444262096634835,
+    "L_wand_m": 1.4816226647206792,
+    "n_cart": 1,
+    "mask": 149,
+    "topology": "skin+clamp+tether+reuse",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "wand/tether bond",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    3307402.7495110766,
+    1409760.0016531171,
+    2.0000000000000004e-08,
+    0.008762798877106372,
+    6.63059999907469e-05,
+    0.0023187418377363417,
+    100.00000000000004,
+    2.6326877187052267,
+    1.0531768534548176,
+    4.0,
+    173.0
+   ],
+   "topology": "skin+clamp+uv+rail+reuse",
+   "mask": 173,
+   "R_pess": 0.984375,
+   "Emax": 2.640323084837622e-05,
+   "Emax_any": 4.86721070796435,
+   "mass": 3.6289856852606435,
+   "obj": [
+    -0.984375,
+    -4.578342927154028,
+    3.6289856852606435,
+    22.293940547691264
+   ],
+   "spec": {
+    "R_series_ohm": 3307402.7495110766,
+    "R_sq_ohm_sq": 1409760.0016531171,
+    "t_s_m": 2.0000000000000004e-08,
+    "D_layer_m": 0.008762798877106372,
+    "d_clamp_m": 6.63059999907469e-05,
+    "r_tip_m": 0.0023187418377363417,
+    "V_clamp_V": 100.00000000000004,
+    "P_uv_W": 2.6326877187052267,
+    "L_wand_m": 1.0531768534548176,
+    "n_cart": 4,
+    "mask": 173,
+    "topology": "skin+clamp+uv+rail+reuse",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "lander-side contacts",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    1198635.0665367157,
+    19899240.372067947,
+    1.820983559144909e-07,
+    0.02765975130083294,
+    9.51834092624402e-05,
+    0.002245924508251786,
+    682.7523481653591,
+    2.9074424060215316,
+    0.8654731390584944,
+    1.0,
+    197.0
+   ],
+   "topology": "skin+clamp+contactor+reuse",
+   "mask": 197,
+   "R_pess": 0.9791666666666666,
+   "Emax": 5.2166122464029945e-06,
+   "Emax_any": 4.86721070796435,
+   "mass": 14.224069775319958,
+   "obj": [
+    -0.9791666666666666,
+    -5.282611443420612,
+    14.224069775319958,
+    21.649057025592708
+   ],
+   "spec": {
+    "R_series_ohm": 1198635.0665367157,
+    "R_sq_ohm_sq": 19899240.372067947,
+    "t_s_m": 1.820983559144909e-07,
+    "D_layer_m": 0.02765975130083294,
+    "d_clamp_m": 9.51834092624402e-05,
+    "r_tip_m": 0.002245924508251786,
+    "V_clamp_V": 682.7523481653591,
+    "P_uv_W": 2.9074424060215316,
+    "L_wand_m": 0.8654731390584944,
+    "n_cart": 1,
+    "mask": 197,
+    "topology": "skin+clamp+contactor+reuse",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "plasma contactor",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    23430632.02317226,
+    7563659.23872348,
+    2.1446272172743677e-06,
+    0.0018631572505625883,
+    3.643027061450261e-05,
+    0.0024535128397906916,
+    509.12010237614237,
+    1.6837191023614442,
+    2.224849955697953,
+    6.0,
+    215.0
+   ],
+   "topology": "skin+cart+clamp+tether+contactor+reuse",
+   "mask": 215,
+   "R_pess": 0.9791666666666666,
+   "Emax": 8.793366594010652e-06,
+   "Emax_any": 4.86721070796435,
+   "mass": 12.349682318660403,
+   "obj": [
+    -0.9791666666666666,
+    -5.0558448207987805,
+    12.349682318660403,
+    25.90890504457912
+   ],
+   "spec": {
+    "R_series_ohm": 23430632.02317226,
+    "R_sq_ohm_sq": 7563659.23872348,
+    "t_s_m": 2.1446272172743677e-06,
+    "D_layer_m": 0.0018631572505625883,
+    "d_clamp_m": 3.643027061450261e-05,
+    "r_tip_m": 0.0024535128397906916,
+    "V_clamp_V": 509.12010237614237,
+    "P_uv_W": 1.6837191023614442,
+    "L_wand_m": 2.224849955697953,
+    "n_cart": 6,
+    "mask": 215,
+    "topology": "skin+cart+clamp+tether+contactor+reuse",
+    "modules": [
+     "dissipative skin",
+     "swap cartridge",
+     "field-emission clamp",
+     "wand/tether bond",
+     "plasma contactor",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    9318093847.67235,
+    2300500.1412994796,
+    8.897216296359873e-08,
+    0.006638750192511909,
+    3.894986134059898e-05,
+    0.0002940068289137323,
+    2534.0133307992974,
+    0.39729322086637225,
+    1.3813381888328442,
+    2.0,
+    223.0
+   ],
+   "topology": "skin+cart+clamp+uv+tether+contactor+reuse",
+   "mask": 223,
+   "R_pess": 0.96875,
+   "Emax": 1.2254961890257822e-05,
+   "Emax_any": 4.754211632158573,
+   "mass": 11.328335709340722,
+   "obj": [
+    -0.96875,
+    -4.911688034952618,
+    11.328335709340722,
+    27.49582920425018
+   ],
+   "spec": {
+    "R_series_ohm": 9318093847.67235,
+    "R_sq_ohm_sq": 2300500.1412994796,
+    "t_s_m": 8.897216296359873e-08,
+    "D_layer_m": 0.006638750192511909,
+    "d_clamp_m": 3.894986134059898e-05,
+    "r_tip_m": 0.0002940068289137323,
+    "V_clamp_V": 2534.0133307992974,
+    "P_uv_W": 0.39729322086637225,
+    "L_wand_m": 1.3813381888328442,
+    "n_cart": 2,
+    "mask": 223,
+    "topology": "skin+cart+clamp+uv+tether+contactor+reuse",
+    "modules": [
+     "dissipative skin",
+     "swap cartridge",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond",
+     "plasma contactor",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    2897522847.3891683,
+    2999009.952322512,
+    3.566932415462058e-07,
+    0.006191641361654132,
+    3.73261770012427e-05,
+    0.000631839236596859,
+    2059.4811244441717,
+    0.4903153826818817,
+    1.5235813630259123,
+    3.0,
+    189.0
+   ],
+   "topology": "skin+clamp+uv+tether+rail+reuse",
+   "mask": 189,
+   "R_pess": 0.96875,
+   "Emax": 2.482975575518372e-05,
+   "Emax_any": 4.754211632158573,
+   "mass": 3.284274710777088,
+   "obj": [
+    -0.96875,
+    -4.6050275524831985,
+    3.284274710777088,
+    23.1985946560322
+   ],
+   "spec": {
+    "R_series_ohm": 2897522847.3891683,
+    "R_sq_ohm_sq": 2999009.952322512,
+    "t_s_m": 3.566932415462058e-07,
+    "D_layer_m": 0.006191641361654132,
+    "d_clamp_m": 3.73261770012427e-05,
+    "r_tip_m": 0.000631839236596859,
+    "V_clamp_V": 2059.4811244441717,
+    "P_uv_W": 0.4903153826818817,
+    "L_wand_m": 1.5235813630259123,
+    "n_cart": 3,
+    "mask": 189,
+    "topology": "skin+clamp+uv+tether+rail+reuse",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond",
+     "lander-side contacts",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    1655527377.9057386,
+    1485771.272738815,
+    7.465848610033397e-08,
+    0.010617886386959681,
+    3.837848672119183e-05,
+    0.00022236799401189318,
+    6312.419527050834,
+    0.6245044223684817,
+    1.0899181010462344,
+    2.0,
+    213.0
+   ],
+   "topology": "skin+clamp+tether+contactor+reuse",
+   "mask": 213,
+   "R_pess": 0.96875,
+   "Emax": 9.845167655934846e-05,
+   "Emax_any": 4.754211632158573,
+   "mass": 11.107148706480512,
+   "obj": [
+    -0.96875,
+    -4.006776883748576,
+    11.107148706480512,
+    22.955050884456508
+   ],
+   "spec": {
+    "R_series_ohm": 1655527377.9057386,
+    "R_sq_ohm_sq": 1485771.272738815,
+    "t_s_m": 7.465848610033397e-08,
+    "D_layer_m": 0.010617886386959681,
+    "d_clamp_m": 3.837848672119183e-05,
+    "r_tip_m": 0.00022236799401189318,
+    "V_clamp_V": 6312.419527050834,
+    "P_uv_W": 0.6245044223684817,
+    "L_wand_m": 1.0899181010462344,
+    "n_cart": 2,
+    "mask": 213,
+    "topology": "skin+clamp+tether+contactor+reuse",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "wand/tether bond",
+     "plasma contactor",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    3064502424.2519674,
+    200137.34969008726,
+    6.359153728243952e-08,
+    0.004806204898143568,
+    3.6640153823294944e-05,
+    0.0005424790391708396,
+    1923.6172688873305,
+    0.04187695270996944,
+    1.5330202406025473,
+    3.0,
+    220.0
+   ],
+   "topology": "clamp+uv+tether+contactor+reuse",
+   "mask": 220,
+   "R_pess": 0.9635416666666666,
+   "Emax": 2.1170040789925013e-08,
+   "Emax_any": 6.89706827035159,
+   "mass": 8.737442755421634,
+   "obj": [
+    -0.9635416666666666,
+    -7.674278305191628,
+    8.737442755421634,
+    22.46653073723671
+   ],
+   "spec": {
+    "R_series_ohm": 3064502424.2519674,
+    "R_sq_ohm_sq": 200137.34969008726,
+    "t_s_m": 6.359153728243952e-08,
+    "D_layer_m": 0.004806204898143568,
+    "d_clamp_m": 3.6640153823294944e-05,
+    "r_tip_m": 0.0005424790391708396,
+    "V_clamp_V": 1923.6172688873305,
+    "P_uv_W": 0.04187695270996944,
+    "L_wand_m": 1.5330202406025473,
+    "n_cart": 3,
+    "mask": 220,
+    "topology": "clamp+uv+tether+contactor+reuse",
+    "modules": [
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond",
+     "plasma contactor",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    12654776.297358457,
+    1716523995.100075,
+    8.389797381344544e-07,
+    0.0019879653893782735,
+    4.127752705344272e-05,
+    0.0003561665621039698,
+    1385.4431599361926,
+    1.3424808493999343,
+    2.5,
+    1.0,
+    222.0
+   ],
+   "topology": "cart+clamp+uv+tether+contactor+reuse",
+   "mask": 222,
+   "R_pess": 0.9635416666666666,
+   "Emax": 1.0137491490357431e-07,
+   "Emax_any": 4.003255280940757,
+   "mass": 9.559248084939993,
+   "obj": [
+    -0.9635416666666666,
+    -6.994069497337371,
+    9.559248084939993,
+    24.20647396006031
+   ],
+   "spec": {
+    "R_series_ohm": 12654776.297358457,
+    "R_sq_ohm_sq": 1716523995.100075,
+    "t_s_m": 8.389797381344544e-07,
+    "D_layer_m": 0.0019879653893782735,
+    "d_clamp_m": 4.127752705344272e-05,
+    "r_tip_m": 0.0003561665621039698,
+    "V_clamp_V": 1385.4431599361926,
+    "P_uv_W": 1.3424808493999343,
+    "L_wand_m": 2.5,
+    "n_cart": 1,
+    "mask": 222,
+    "topology": "cart+clamp+uv+tether+contactor+reuse",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond",
+     "plasma contactor",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    364601454.7017667,
+    16732652.671788175,
+    2.8120643962559565e-05,
+    0.0016723902316928335,
+    5.5728058280812575e-05,
+    0.00034279176306072523,
+    135.34808391007863,
+    3.0,
+    1.8557237971234821,
+    6.0,
+    150.0
+   ],
+   "topology": "cart+clamp+tether+reuse",
+   "mask": 150,
+   "R_pess": 0.9635416666666666,
+   "Emax": 1.7783949533981144e-07,
+   "Emax_any": 3.755423863874396,
+   "mass": 3.513930949280871,
+   "obj": [
+    -0.9635416666666666,
+    -6.7499717827171075,
+    3.513930949280871,
+    16.72682645463356
+   ],
+   "spec": {
+    "R_series_ohm": 364601454.7017667,
+    "R_sq_ohm_sq": 16732652.671788175,
+    "t_s_m": 2.8120643962559565e-05,
+    "D_layer_m": 0.0016723902316928335,
+    "d_clamp_m": 5.5728058280812575e-05,
+    "r_tip_m": 0.00034279176306072523,
+    "V_clamp_V": 135.34808391007863,
+    "P_uv_W": 3.0,
+    "L_wand_m": 1.8557237971234821,
+    "n_cart": 6,
+    "mask": 150,
+    "topology": "cart+clamp+tether+reuse",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "wand/tether bond",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    254883841.96088248,
+    1960621.9948197806,
+    1.5214337757775892e-05,
+    0.001853173903405073,
+    7.691280643558006e-05,
+    0.00021448702858283716,
+    197.53761121103472,
+    1.6818744354277895,
+    1.5880810985741503,
+    6.0,
+    134.0
+   ],
+   "topology": "cart+clamp+reuse",
+   "mask": 134,
+   "R_pess": 0.9635416666666666,
+   "Emax": 2.1195729407025871e-07,
+   "Emax_any": 3.755423863874396,
+   "mass": 3.0500000000000003,
+   "obj": [
+    -0.9635416666666666,
+    -6.673751633495585,
+    3.0500000000000003,
+    15.604580237959757
+   ],
+   "spec": {
+    "R_series_ohm": 254883841.96088248,
+    "R_sq_ohm_sq": 1960621.9948197806,
+    "t_s_m": 1.5214337757775892e-05,
+    "D_layer_m": 0.001853173903405073,
+    "d_clamp_m": 7.691280643558006e-05,
+    "r_tip_m": 0.00021448702858283716,
+    "V_clamp_V": 197.53761121103472,
+    "P_uv_W": 1.6818744354277895,
+    "L_wand_m": 1.5880810985741503,
+    "n_cart": 6,
+    "mask": 134,
+    "topology": "cart+clamp+reuse",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    9904388829.055649,
+    301417266.44484866,
+    0.0020000000000000005,
+    0.027148651099391758,
+    4.21740048227691e-05,
+    0.0009950511604314065,
+    530.0029955320457,
+    1.7398009247844723,
+    1.189695246059694,
+    2.0,
+    158.0
+   ],
+   "topology": "cart+clamp+uv+tether+reuse",
+   "mask": 158,
+   "R_pess": 0.9635416666666666,
+   "Emax": 2.9565492252041465e-07,
+   "Emax_any": 4.166867973555925,
+   "mass": 1.7214039039933708,
+   "obj": [
+    -0.9635416666666666,
+    -6.529214885798459,
+    1.7214039039933708,
+    19.89394054769126
+   ],
+   "spec": {
+    "R_series_ohm": 9904388829.055649,
+    "R_sq_ohm_sq": 301417266.44484866,
+    "t_s_m": 0.0020000000000000005,
+    "D_layer_m": 0.027148651099391758,
+    "d_clamp_m": 4.21740048227691e-05,
+    "r_tip_m": 0.0009950511604314065,
+    "V_clamp_V": 530.0029955320457,
+    "P_uv_W": 1.7398009247844723,
+    "L_wand_m": 1.189695246059694,
+    "n_cart": 2,
+    "mask": 158,
+    "topology": "cart+clamp+uv+tether+reuse",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    1691314555.6075282,
+    580989823551.4941,
+    1.953527986724955e-05,
+    0.009464352569515114,
+    5.4114357643641926e-05,
+    0.0007370455401798692,
+    1311.7601504719132,
+    2.644200265256201,
+    2.3166476857540306,
+    6.0,
+    14.0
+   ],
+   "topology": "cart+clamp+uv",
+   "mask": 14,
+   "R_pess": 0.9635416666666666,
+   "Emax": 3.60553200323169e-07,
+   "Emax_any": 6.89706827035159,
+   "mass": 3.3144200265256205,
+   "obj": [
+    -0.9635416666666666,
+    -6.443030645224333,
+    3.3144200265256205,
+    19.34361091711963
+   ],
+   "spec": {
+    "R_series_ohm": 1691314555.6075282,
+    "R_sq_ohm_sq": 580989823551.4941,
+    "t_s_m": 1.953527986724955e-05,
+    "D_layer_m": 0.009464352569515114,
+    "d_clamp_m": 5.4114357643641926e-05,
+    "r_tip_m": 0.0007370455401798692,
+    "V_clamp_V": 1311.7601504719132,
+    "P_uv_W": 2.644200265256201,
+    "L_wand_m": 2.3166476857540306,
+    "n_cart": 6,
+    "mask": 14,
+    "topology": "cart+clamp+uv",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "UV photoemission bleed"
+    ]
+   }
+  },
+  {
+   "genes": [
+    2766675365.6319947,
+    4057926.406353497,
+    1.852103379560256e-07,
+    0.011172296445490785,
+    6.512783518056808e-05,
+    0.00114514700242549,
+    209.62020298595402,
+    0.648335037639995,
+    0.3,
+    5.0,
+    222.0
+   ],
+   "topology": "cart+clamp+uv+tether+contactor+reuse",
+   "mask": 222,
+   "R_pess": 0.9635416666666666,
+   "Emax": 8.114178230465464e-07,
+   "Emax_any": 5.1966289481406855,
+   "mass": 10.739833503764,
+   "obj": [
+    -0.9635416666666666,
+    -6.090755457112646,
+    10.739833503764,
+    25.006473960060312
+   ],
+   "spec": {
+    "R_series_ohm": 2766675365.6319947,
+    "R_sq_ohm_sq": 4057926.406353497,
+    "t_s_m": 1.852103379560256e-07,
+    "D_layer_m": 0.011172296445490785,
+    "d_clamp_m": 6.512783518056808e-05,
+    "r_tip_m": 0.00114514700242549,
+    "V_clamp_V": 209.62020298595402,
+    "P_uv_W": 0.648335037639995,
+    "L_wand_m": 0.3,
+    "n_cart": 5,
+    "mask": 222,
+    "topology": "cart+clamp+uv+tether+contactor+reuse",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond",
+     "plasma contactor",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    2766675365.6319947,
+    4057926.406353497,
+    1.852103379560256e-07,
+    0.010167146778883626,
+    6.512783518056808e-05,
+    0.00114514700242549,
+    209.62020298595402,
+    0.648335037639995,
+    0.3,
+    5.0,
+    222.0
+   ],
+   "topology": "cart+clamp+uv+tether+contactor+reuse",
+   "mask": 222,
+   "R_pess": 0.9635416666666666,
+   "Emax": 8.114178230465464e-07,
+   "Emax_any": 5.1966289481406855,
+   "mass": 10.739833503764,
+   "obj": [
+    -0.9635416666666666,
+    -6.090755457112646,
+    10.739833503764,
+    25.006473960060312
+   ],
+   "spec": {
+    "R_series_ohm": 2766675365.6319947,
+    "R_sq_ohm_sq": 4057926.406353497,
+    "t_s_m": 1.852103379560256e-07,
+    "D_layer_m": 0.010167146778883626,
+    "d_clamp_m": 6.512783518056808e-05,
+    "r_tip_m": 0.00114514700242549,
+    "V_clamp_V": 209.62020298595402,
+    "P_uv_W": 0.648335037639995,
+    "L_wand_m": 0.3,
+    "n_cart": 5,
+    "mask": 222,
+    "topology": "cart+clamp+uv+tether+contactor+reuse",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond",
+     "plasma contactor",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    558902308.9186203,
+    14254.353656188421,
+    0.0020000000000000005,
+    0.0099317280448156,
+    0.00015219896502373316,
+    0.0007771877602030046,
+    2677.325918308496,
+    0.23655934118679983,
+    2.060958667287985,
+    4.0,
+    22.0
+   ],
+   "topology": "cart+clamp+tether",
+   "mask": 22,
+   "R_pess": 0.9635416666666666,
+   "Emax": 3.0074565918306384e-06,
+   "Emax_any": 4.166867973555925,
+   "mass": 2.6652396668219964,
+   "obj": [
+    -0.9635416666666666,
+    -5.521800632338732,
+    2.6652396668219964,
+    15.587944980508645
+   ],
+   "spec": {
+    "R_series_ohm": 558902308.9186203,
+    "R_sq_ohm_sq": 14254.353656188421,
+    "t_s_m": 0.0020000000000000005,
+    "D_layer_m": 0.0099317280448156,
+    "d_clamp_m": 0.00015219896502373316,
+    "r_tip_m": 0.0007771877602030046,
+    "V_clamp_V": 2677.325918308496,
+    "P_uv_W": 0.23655934118679983,
+    "L_wand_m": 2.060958667287985,
+    "n_cart": 4,
+    "mask": 22,
+    "topology": "cart+clamp+tether",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "wand/tether bond"
+    ]
+   }
+  },
+  {
+   "genes": [
+    9363974539.398638,
+    644196219009.9238,
+    4.699086869737273e-05,
+    0.010575812507053223,
+    0.00011676008831990845,
+    0.0029308344269940063,
+    100.00000000000004,
+    1.8945082917177412,
+    0.6480448979897959,
+    5.0,
+    6.0
+   ],
+   "topology": "C",
+   "mask": 6,
+   "R_pess": 0.9635416666666666,
+   "Emax": 6.67467510514876e-06,
+   "Emax_any": 4.166867973555925,
+   "mass": 2.6,
+   "obj": [
+    -0.9635416666666666,
+    -5.175569869060782,
+    2.6,
+    14.438445170295225
+   ],
+   "spec": {
+    "R_series_ohm": 9363974539.398638,
+    "R_sq_ohm_sq": 644196219009.9238,
+    "t_s_m": 4.699086869737273e-05,
+    "D_layer_m": 0.010575812507053223,
+    "d_clamp_m": 0.00011676008831990845,
+    "r_tip_m": 0.0029308344269940063,
+    "V_clamp_V": 100.00000000000004,
+    "P_uv_W": 1.8945082917177412,
+    "L_wand_m": 0.6480448979897959,
+    "n_cart": 5,
+    "mask": 6,
+    "topology": "C",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp"
+    ]
+   }
+  },
+  {
+   "genes": [
+    2001200653.2844207,
+    903826.0720093632,
+    1.1980585720530672e-07,
+    0.0076794943719533364,
+    0.00013585454277656195,
+    0.0022979856132020254,
+    165.39412532622055,
+    1.6069272677868525,
+    1.0142416577404538,
+    3.0,
+    134.0
+   ],
+   "topology": "cart+clamp+reuse",
+   "mask": 134,
+   "R_pess": 0.9635416666666666,
+   "Emax": 7.085094590081832e-06,
+   "Emax_any": 3.755423863874396,
+   "mass": 1.7000000000000002,
+   "obj": [
+    -0.9635416666666666,
+    -5.149654347297063,
+    1.7000000000000002,
+    15.004580237959757
+   ],
+   "spec": {
+    "R_series_ohm": 2001200653.2844207,
+    "R_sq_ohm_sq": 903826.0720093632,
+    "t_s_m": 1.1980585720530672e-07,
+    "D_layer_m": 0.0076794943719533364,
+    "d_clamp_m": 0.00013585454277656195,
+    "r_tip_m": 0.0022979856132020254,
+    "V_clamp_V": 165.39412532622055,
+    "P_uv_W": 1.6069272677868525,
+    "L_wand_m": 1.0142416577404538,
+    "n_cart": 3,
+    "mask": 134,
+    "topology": "cart+clamp+reuse",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    2506956.2633285024,
+    423713479.29478604,
+    7.303650617685839e-07,
+    0.004192257024515835,
+    5.351617192671468e-05,
+    0.0004200169388040975,
+    1333.7640597821628,
+    0.8863208600925512,
+    2.5,
+    2.0,
+    182.0
+   ],
+   "topology": "cart+clamp+tether+rail+reuse",
+   "mask": 182,
+   "R_pess": 0.9635416666666666,
+   "Emax": 1.7199724673766767e-05,
+   "Emax_any": 4.003255280940757,
+   "mass": 2.775,
+   "obj": [
+    -0.9635416666666666,
+    -4.764478505047151,
+    2.775,
+    18.1042715367933
+   ],
+   "spec": {
+    "R_series_ohm": 2506956.2633285024,
+    "R_sq_ohm_sq": 423713479.29478604,
+    "t_s_m": 7.303650617685839e-07,
+    "D_layer_m": 0.004192257024515835,
+    "d_clamp_m": 5.351617192671468e-05,
+    "r_tip_m": 0.0004200169388040975,
+    "V_clamp_V": 1333.7640597821628,
+    "P_uv_W": 0.8863208600925512,
+    "L_wand_m": 2.5,
+    "n_cart": 2,
+    "mask": 182,
+    "topology": "cart+clamp+tether+rail+reuse",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "wand/tether bond",
+     "lander-side contacts",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    1822201173.3251064,
+    6683557343.855538,
+    2.332804189559755e-06,
+    0.010190765859428156,
+    0.00016526209355685094,
+    0.004959520229333274,
+    220.45538786313162,
+    1.4961954440939553,
+    0.6038625073898143,
+    4.0,
+    14.0
+   ],
+   "topology": "cart+clamp+uv",
+   "mask": 14,
+   "R_pess": 0.9635416666666666,
+   "Emax": 2.26274796654612e-05,
+   "Emax_any": 4.166867973555925,
+   "mass": 2.2996195444093956,
+   "obj": [
+    -0.9635416666666666,
+    -4.64536381671867,
+    2.2996195444093956,
+    18.94361091711963
+   ],
+   "spec": {
+    "R_series_ohm": 1822201173.3251064,
+    "R_sq_ohm_sq": 6683557343.855538,
+    "t_s_m": 2.332804189559755e-06,
+    "D_layer_m": 0.010190765859428156,
+    "d_clamp_m": 0.00016526209355685094,
+    "r_tip_m": 0.004959520229333274,
+    "V_clamp_V": 220.45538786313162,
+    "P_uv_W": 1.4961954440939553,
+    "L_wand_m": 0.6038625073898143,
+    "n_cart": 4,
+    "mask": 14,
+    "topology": "cart+clamp+uv",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "UV photoemission bleed"
+    ]
+   }
+  },
+  {
+   "genes": [
+    1699331361.8090591,
+    233754825783.11652,
+    2.7664800383468853e-06,
+    0.012886341256368674,
+    3.2528923285843285e-05,
+    0.0004593771993224648,
+    1420.7190908832274,
+    2.931089338318544,
+    2.0038034279326773,
+    6.0,
+    30.0
+   ],
+   "topology": "cart+clamp+uv+tether",
+   "mask": 30,
+   "R_pess": 0.9583333333333334,
+   "Emax": 8.120052350795562e-08,
+   "Emax_any": 6.89706827035159,
+   "mass": 3.844059790815024,
+   "obj": [
+    -0.9583333333333334,
+    -7.090441170809521,
+    3.844059790815024,
+    20.555531875011315
+   ],
+   "spec": {
+    "R_series_ohm": 1699331361.8090591,
+    "R_sq_ohm_sq": 233754825783.11652,
+    "t_s_m": 2.7664800383468853e-06,
+    "D_layer_m": 0.012886341256368674,
+    "d_clamp_m": 3.2528923285843285e-05,
+    "r_tip_m": 0.0004593771993224648,
+    "V_clamp_V": 1420.7190908832274,
+    "P_uv_W": 2.931089338318544,
+    "L_wand_m": 2.0038034279326773,
+    "n_cart": 6,
+    "mask": 30,
+    "topology": "cart+clamp+uv+tether",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond"
+    ]
+   }
+  },
+  {
+   "genes": [
+    1184875603.84921,
+    6512137.274143926,
+    1.6268342920719565e-05,
+    0.0018461611422585945,
+    3.760842928415351e-05,
+    0.0007865774205562257,
+    116.58784847730112,
+    2.887088696250152,
+    2.185416307380926,
+    5.0,
+    142.0
+   ],
+   "topology": "cart+clamp+uv+reuse",
+   "mask": 142,
+   "R_pess": 0.9583333333333334,
+   "Emax": 1.8584970812114581e-07,
+   "Emax_any": 3.755423863874396,
+   "mass": 2.8887088696250154,
+   "obj": [
+    -0.9583333333333334,
+    -6.730838116631614,
+    2.8887088696250154,
+    19.38606645193775
+   ],
+   "spec": {
+    "R_series_ohm": 1184875603.84921,
+    "R_sq_ohm_sq": 6512137.274143926,
+    "t_s_m": 1.6268342920719565e-05,
+    "D_layer_m": 0.0018461611422585945,
+    "d_clamp_m": 3.760842928415351e-05,
+    "r_tip_m": 0.0007865774205562257,
+    "V_clamp_V": 116.58784847730112,
+    "P_uv_W": 2.887088696250152,
+    "L_wand_m": 2.185416307380926,
+    "n_cart": 5,
+    "mask": 142,
+    "topology": "cart+clamp+uv+reuse",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    1124331025.6245792,
+    1357979539.557543,
+    2.0000000000000004e-08,
+    0.0010000000000000002,
+    3.485085052661971e-05,
+    0.00019999999999999985,
+    463.05699510837263,
+    2.31007768092168,
+    1.6553296603186636,
+    4.0,
+    150.0
+   ],
+   "topology": "cart+clamp+tether+reuse",
+   "mask": 150,
+   "R_pess": 0.953125,
+   "Emax": 4.0579507837471634e-08,
+   "Emax_any": 5.1966289481406855,
+   "mass": 2.563832415079666,
+   "obj": [
+    -0.953125,
+    0.7157217082548468,
+    2.563832415079666,
+    15.3
+   ],
+   "spec": {
+    "R_series_ohm": 1124331025.6245792,
+    "R_sq_ohm_sq": 1357979539.557543,
+    "t_s_m": 2.0000000000000004e-08,
+    "D_layer_m": 0.0010000000000000002,
+    "d_clamp_m": 3.485085052661971e-05,
+    "r_tip_m": 0.00019999999999999985,
+    "V_clamp_V": 463.05699510837263,
+    "P_uv_W": 2.31007768092168,
+    "L_wand_m": 1.6553296603186636,
+    "n_cart": 4,
+    "mask": 150,
+    "topology": "cart+clamp+tether+reuse",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "wand/tether bond",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    2936546118.6107874,
+    994291.0155912514,
+    4.902882659147233e-07,
+    0.005674162247598057,
+    3.7524600828836575e-05,
+    0.0006181392692108075,
+    3185.0661231039344,
+    0.7236661026253097,
+    1.525515814224281,
+    3.0,
+    181.0
+   ],
+   "topology": "skin+clamp+tether+rail+reuse",
+   "mask": 181,
+   "R_pess": 0.9479166666666666,
+   "Emax": 0.0002450855838243917,
+   "Emax_any": 4.754211632158573,
+   "mass": 3.1328070622922226,
+   "obj": [
+    -0.9479166666666666,
+    -3.6106822336261284,
+    3.1328070622922226,
+    20.74542368332582
+   ],
+   "spec": {
+    "R_series_ohm": 2936546118.6107874,
+    "R_sq_ohm_sq": 994291.0155912514,
+    "t_s_m": 4.902882659147233e-07,
+    "D_layer_m": 0.005674162247598057,
+    "d_clamp_m": 3.7524600828836575e-05,
+    "r_tip_m": 0.0006181392692108075,
+    "V_clamp_V": 3185.0661231039344,
+    "P_uv_W": 0.7236661026253097,
+    "L_wand_m": 1.525515814224281,
+    "n_cart": 3,
+    "mask": 181,
+    "topology": "skin+clamp+tether+rail+reuse",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "wand/tether bond",
+     "lander-side contacts",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    365622412.9001905,
+    13719527.560072463,
+    2.4253368200362404e-05,
+    0.0016800784581611754,
+    5.5753219987315466e-05,
+    0.00031771002468140115,
+    144.8162399920868,
+    2.6896665341760233,
+    1.8557641509814446,
+    6.0,
+    149.0
+   ],
+   "topology": "skin+clamp+tether+reuse",
+   "mask": 149,
+   "R_pess": 0.9479166666666666,
+   "Emax": 0.0003264365871836348,
+   "Emax_any": 3.755423863874396,
+   "mass": 1.523637461981013,
+   "obj": [
+    -0.9479166666666666,
+    -3.486201171237203,
+    1.523637461981013,
+    19.165227545
+   ],
+   "spec": {
+    "R_series_ohm": 365622412.9001905,
+    "R_sq_ohm_sq": 13719527.560072463,
+    "t_s_m": 2.4253368200362404e-05,
+    "D_layer_m": 0.0016800784581611754,
+    "d_clamp_m": 5.5753219987315466e-05,
+    "r_tip_m": 0.00031771002468140115,
+    "V_clamp_V": 144.8162399920868,
+    "P_uv_W": 2.6896665341760233,
+    "L_wand_m": 1.8557641509814446,
+    "n_cart": 6,
+    "mask": 149,
+    "topology": "skin+clamp+tether+reuse",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "wand/tether bond",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    11506697.18347798,
+    19081934.94189624,
+    1.8030865503098653e-05,
+    0.0013074019059472251,
+    9.420415975827658e-05,
+    0.000261543599175287,
+    143.66939943677602,
+    2.208968984157013,
+    1.7002011055413182,
+    6.0,
+    133.0
+   ],
+   "topology": "skin+clamp+reuse",
+   "mask": 133,
+   "R_pess": 0.9322916666666666,
+   "Emax": 0.0008529952891344107,
+   "Emax_any": 3.755423863874396,
+   "mass": 0.98529941173216,
+   "obj": [
+    -0.9322916666666666,
+    -3.0690533673185025,
+    0.98529941173216,
+    18.04108605907406
+   ],
+   "spec": {
+    "R_series_ohm": 11506697.18347798,
+    "R_sq_ohm_sq": 19081934.94189624,
+    "t_s_m": 1.8030865503098653e-05,
+    "D_layer_m": 0.0013074019059472251,
+    "d_clamp_m": 9.420415975827658e-05,
+    "r_tip_m": 0.000261543599175287,
+    "V_clamp_V": 143.66939943677602,
+    "P_uv_W": 2.208968984157013,
+    "L_wand_m": 1.7002011055413182,
+    "n_cart": 6,
+    "mask": 133,
+    "topology": "skin+clamp+reuse",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    56868445.12940501,
+    7811649.574579118,
+    7.125699813937387e-07,
+    0.0010000000000000002,
+    0.00012089236216021083,
+    0.00031016623206587765,
+    130.02003881819402,
+    2.5268261457134784,
+    1.7541429652126792,
+    6.0,
+    133.0
+   ],
+   "topology": "skin+clamp+reuse",
+   "mask": 133,
+   "R_pess": 0.9270833333333334,
+   "Emax": 0.005490394592675697,
+   "Emax_any": 3.755423863874396,
+   "mass": 0.9239331054687501,
+   "obj": [
+    -0.9270833333333334,
+    -2.2603964418407316,
+    0.9239331054687501,
+    18.04108605907406
+   ],
+   "spec": {
+    "R_series_ohm": 56868445.12940501,
+    "R_sq_ohm_sq": 7811649.574579118,
+    "t_s_m": 7.125699813937387e-07,
+    "D_layer_m": 0.0010000000000000002,
+    "d_clamp_m": 0.00012089236216021083,
+    "r_tip_m": 0.00031016623206587765,
+    "V_clamp_V": 130.02003881819402,
+    "P_uv_W": 2.5268261457134784,
+    "L_wand_m": 1.7541429652126792,
+    "n_cart": 6,
+    "mask": 133,
+    "topology": "skin+clamp+reuse",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    2018527067.6848004,
+    46243055.577100396,
+    5.66344199096263e-08,
+    0.010461284593871946,
+    0.00010775597647511565,
+    0.00019999999999999985,
+    881.6318083790277,
+    0.8275231449339109,
+    0.9022224367291303,
+    4.0,
+    13.0
+   ],
+   "topology": "skin+clamp+uv",
+   "mask": 13,
+   "R_pess": 0.9166666666666666,
+   "Emax": 5.576015628377069e-07,
+   "Emax_any": 2.0409582042068304,
+   "mass": 2.886275478934759,
+   "obj": [
+    -0.9166666666666666,
+    -6.253676017673962,
+    2.886275478934759,
+    17.836523689083634
+   ],
+   "spec": {
+    "R_series_ohm": 2018527067.6848004,
+    "R_sq_ohm_sq": 46243055.577100396,
+    "t_s_m": 5.66344199096263e-08,
+    "D_layer_m": 0.010461284593871946,
+    "d_clamp_m": 0.00010775597647511565,
+    "r_tip_m": 0.00019999999999999985,
+    "V_clamp_V": 881.6318083790277,
+    "P_uv_W": 0.8275231449339109,
+    "L_wand_m": 0.9022224367291303,
+    "n_cart": 4,
+    "mask": 13,
+    "topology": "skin+clamp+uv",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "UV photoemission bleed"
+    ]
+   }
+  },
+  {
+   "genes": [
+    4040756.8373957924,
+    102434490903.99977,
+    3.4274122095071274e-05,
+    0.011580111522720178,
+    2.7295628054623982e-05,
+    0.0002771292745585515,
+    895.2620029472099,
+    2.1189006018301226,
+    1.5780640381691446,
+    4.0,
+    150.0
+   ],
+   "topology": "cart+clamp+tether+reuse",
+   "mask": 150,
+   "R_pess": 0.8854166666666666,
+   "Emax": 3.449201807812285e-08,
+   "Emax_any": 4.166867973555925,
+   "mass": 2.544516009542286,
+   "obj": [
+    -0.8854166666666666,
+    -7.462281394946825,
+    2.544516009542286,
+    16.32682645463356
+   ],
+   "spec": {
+    "R_series_ohm": 4040756.8373957924,
+    "R_sq_ohm_sq": 102434490903.99977,
+    "t_s_m": 3.4274122095071274e-05,
+    "D_layer_m": 0.011580111522720178,
+    "d_clamp_m": 2.7295628054623982e-05,
+    "r_tip_m": 0.0002771292745585515,
+    "V_clamp_V": 895.2620029472099,
+    "P_uv_W": 2.1189006018301226,
+    "L_wand_m": 1.5780640381691446,
+    "n_cart": 4,
+    "mask": 150,
+    "topology": "cart+clamp+tether+reuse",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "wand/tether bond",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    9547918.241974834,
+    162006.39167931135,
+    2.1430896746731183e-06,
+    0.002557578880266333,
+    3.260781558708362e-05,
+    0.0003403729217771486,
+    514.5014735780761,
+    3.0,
+    0.3,
+    6.0,
+    52.0
+   ],
+   "topology": "clamp+tether+rail",
+   "mask": 52,
+   "R_pess": 0.8854166666666666,
+   "Emax": 6.385498787321391e-06,
+   "Emax_any": 4.003255280940757,
+   "mass": 1.325,
+   "obj": [
+    -0.8854166666666666,
+    -5.19480517324462,
+    1.325,
+    14.409063108817485
+   ],
+   "spec": {
+    "R_series_ohm": 9547918.241974834,
+    "R_sq_ohm_sq": 162006.39167931135,
+    "t_s_m": 2.1430896746731183e-06,
+    "D_layer_m": 0.002557578880266333,
+    "d_clamp_m": 3.260781558708362e-05,
+    "r_tip_m": 0.0003403729217771486,
+    "V_clamp_V": 514.5014735780761,
+    "P_uv_W": 3.0,
+    "L_wand_m": 0.3,
+    "n_cart": 6,
+    "mask": 52,
+    "topology": "clamp+tether+rail",
+    "modules": [
+     "field-emission clamp",
+     "wand/tether bond",
+     "lander-side contacts"
+    ]
+   }
+  },
+  {
+   "genes": [
+    404627.814182214,
+    43509093.92815585,
+    3.75090609329302e-06,
+    0.006431695405164297,
+    6.830090052739412e-05,
+    0.0008824524127366771,
+    337.0527801598546,
+    0.0,
+    0.9920375809522728,
+    2.0,
+    150.0
+   ],
+   "topology": "cart+clamp+tether+reuse",
+   "mask": 150,
+   "R_pess": 0.875,
+   "Emax": 6.876923153874119e-07,
+   "Emax_any": 6.89706827035159,
+   "mass": 1.4980093952380682,
+   "obj": [
+    -0.875,
+    -6.162605828651273,
+    1.4980093952380682,
+    15.926826454633561
+   ],
+   "spec": {
+    "R_series_ohm": 404627.814182214,
+    "R_sq_ohm_sq": 43509093.92815585,
+    "t_s_m": 3.75090609329302e-06,
+    "D_layer_m": 0.006431695405164297,
+    "d_clamp_m": 6.830090052739412e-05,
+    "r_tip_m": 0.0008824524127366771,
+    "V_clamp_V": 337.0527801598546,
+    "P_uv_W": 0.0,
+    "L_wand_m": 0.9920375809522728,
+    "n_cart": 2,
+    "mask": 150,
+    "topology": "cart+clamp+tether+reuse",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "wand/tether bond",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    92848484.75332673,
+    58155333.489926726,
+    4.029770183464836e-06,
+    0.0019487333098849949,
+    0.00010221046005946204,
+    0.00021369918406491815,
+    129.497322773592,
+    2.5190066742543125,
+    1.9191171506510614,
+    5.0,
+    133.0
+   ],
+   "topology": "skin+clamp+reuse",
+   "mask": 133,
+   "R_pess": 0.875,
+   "Emax": 4.326722980732182e-05,
+   "Emax_any": 3.755423863874396,
+   "mass": 1.1133276984440337,
+   "obj": [
+    -0.875,
+    -4.363840909698591,
+    1.1133276984440337,
+    17.841086059074062
+   ],
+   "spec": {
+    "R_series_ohm": 92848484.75332673,
+    "R_sq_ohm_sq": 58155333.489926726,
+    "t_s_m": 4.029770183464836e-06,
+    "D_layer_m": 0.0019487333098849949,
+    "d_clamp_m": 0.00010221046005946204,
+    "r_tip_m": 0.00021369918406491815,
+    "V_clamp_V": 129.497322773592,
+    "P_uv_W": 2.5190066742543125,
+    "L_wand_m": 1.9191171506510614,
+    "n_cart": 5,
+    "mask": 133,
+    "topology": "skin+clamp+reuse",
+    "modules": [
+     "dissipative skin",
+     "field-emission clamp",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    1579021583.9477973,
+    49125.04315837876,
+    3.6728134181164816e-08,
+    0.013683745187426847,
+    0.0006509869329960336,
+    0.003330999311464284,
+    100.00000000000004,
+    1.072169160228617,
+    1.0902837578125917,
+    2.0,
+    134.0
+   ],
+   "topology": "cart+clamp+reuse",
+   "mask": 134,
+   "R_pess": 0.8697916666666666,
+   "Emax": 0.00023581373788561578,
+   "Emax_any": 3.755423863874396,
+   "mass": 1.25,
+   "obj": [
+    -0.8697916666666666,
+    -3.62743089765432,
+    1.25,
+    14.804580237959758
+   ],
+   "spec": {
+    "R_series_ohm": 1579021583.9477973,
+    "R_sq_ohm_sq": 49125.04315837876,
+    "t_s_m": 3.6728134181164816e-08,
+    "D_layer_m": 0.013683745187426847,
+    "d_clamp_m": 0.0006509869329960336,
+    "r_tip_m": 0.003330999311464284,
+    "V_clamp_V": 100.00000000000004,
+    "P_uv_W": 1.072169160228617,
+    "L_wand_m": 1.0902837578125917,
+    "n_cart": 2,
+    "mask": 134,
+    "topology": "cart+clamp+reuse",
+    "modules": [
+     "swap cartridge",
+     "field-emission clamp",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    100000.00000000001,
+    40196051.06219234,
+    2.0000000000000004e-08,
+    0.0010000000000000002,
+    2.8137017034872216e-05,
+    0.0002046118952410199,
+    100.00000000000004,
+    2.6572598885179017,
+    1.2413858283235903,
+    2.0,
+    255.0
+   ],
+   "topology": "skin+cart+clamp+uv+tether+rail+contactor+reuse",
+   "mask": 255,
+   "R_pess": 0.8645833333333334,
+   "Emax": 4.754529226660026e-06,
+   "Emax_any": 4.166867973555925,
+   "mass": 11.297871762338938,
+   "obj": [
+    -0.8645833333333334,
+    0.619809740134625,
+    11.297871762338938,
+    27.4
+   ],
+   "spec": {
+    "R_series_ohm": 100000.00000000001,
+    "R_sq_ohm_sq": 40196051.06219234,
+    "t_s_m": 2.0000000000000004e-08,
+    "D_layer_m": 0.0010000000000000002,
+    "d_clamp_m": 2.8137017034872216e-05,
+    "r_tip_m": 0.0002046118952410199,
+    "V_clamp_V": 100.00000000000004,
+    "P_uv_W": 2.6572598885179017,
+    "L_wand_m": 1.2413858283235903,
+    "n_cart": 2,
+    "mask": 255,
+    "topology": "skin+cart+clamp+uv+tether+rail+contactor+reuse",
+    "modules": [
+     "dissipative skin",
+     "swap cartridge",
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond",
+     "lander-side contacts",
+     "plasma contactor",
+     "reusable interface"
+    ]
+   }
+  },
+  {
+   "genes": [
+    100000.00000000001,
+    77952521.07651488,
+    3.894772004025209e-06,
+    0.0030294836074364778,
+    6.089720889037209e-05,
+    0.0007411849818045824,
+    287.4904194329804,
+    0.14695607155354287,
+    0.8488159191800833,
+    2.0,
+    156.0
+   ],
+   "topology": "clamp+uv+tether+reuse",
+   "mask": 156,
+   "R_pess": 0.84375,
+   "Emax": 3.561970088241644e-07,
+   "Emax_any": 6.89706827035159,
+   "mass": 0.576899586950375,
+   "obj": [
+    -0.84375,
+    -6.448309731859339,
+    0.576899586950375,
+    17.730037093162725
+   ],
+   "spec": {
+    "R_series_ohm": 100000.00000000001,
+    "R_sq_ohm_sq": 77952521.07651488,
+    "t_s_m": 3.894772004025209e-06,
+    "D_layer_m": 0.0030294836074364778,
+    "d_clamp_m": 6.089720889037209e-05,
+    "r_tip_m": 0.0007411849818045824,
+    "V_clamp_V": 287.4904194329804,
+    "P_uv_W": 0.14695607155354287,
+    "L_wand_m": 0.8488159191800833,
+    "n_cart": 2,
+    "mask": 156,
+    "topology": "clamp+uv+tether+reuse",
+    "modules": [
+     "field-emission clamp",
+     "UV photoemission bleed",
+     "wand/tether bond",
+     "reusable interface"
+    ]
+   }
+  }
+ ]
+}
