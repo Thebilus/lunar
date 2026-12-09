@@ -1,0 +1,10 @@
+2026-12-09T08:44:22Z round 1 R_pess=0.9829 Emax_dev=3.458e-05 topo=skin+clamp+tether+reuse mistakes=1 gate=True
+2026-12-09T08:44:35Z round 2 R_pess=0.9836 Emax_dev=2.970e-05 topo=skin+clamp+tether+reuse mistakes=1 gate=True
+2026-12-09T08:44:47Z round 3 R_pess=0.9812 Emax_dev=2.680e-05 topo=skin+clamp+tether+reuse mistakes=1 gate=True
+2026-12-09T08:44:58Z round 4 R_pess=0.9796 Emax_dev=4.228e-05 topo=skin+clamp+uv+tether mistakes=2 gate=True
+2026-12-09T08:45:10Z round 5 R_pess=0.9786 Emax_dev=4.283e-05 topo=skin+clamp+uv+tether mistakes=3 gate=True
+2026-12-09T09:18:11Z round 1 R_pess=0.9829 Emax_dev=3.458e-05 topo=skin+clamp+tether+reuse mistakes=1 gate=True
+2026-12-09T09:18:27Z round 2 R_pess=0.9836 Emax_dev=2.970e-05 topo=skin+clamp+tether+reuse mistakes=1 gate=True
+2026-12-09T09:18:43Z round 3 R_pess=0.9812 Emax_dev=2.680e-05 topo=skin+clamp+tether+reuse mistakes=1 gate=True
+2026-12-09T09:19:02Z round 4 R_pess=0.9796 Emax_dev=4.228e-05 topo=skin+clamp+uv+tether mistakes=2 gate=True
+2026-12-09T09:19:22Z round 5 R_pess=0.9786 Emax_dev=4.283e-05 topo=skin+clamp+uv+tether mistakes=3 gate=True

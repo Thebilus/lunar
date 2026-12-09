@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# `forge run|status|report|stop` wrapper. Same as `python3 forge.py ...`.
+here=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+exec python3 "$here/forge.py" "$@"
