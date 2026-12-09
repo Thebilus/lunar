@@ -155,6 +155,28 @@ details summary{cursor:pointer;color:var(--dim);font-size:11.5px;padding:4px 0}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
 
+/* ==========================================================================
+   MXENE SKIN + SWAP CARTRIDGE (additive). New classes only; every colour comes
+   from the tokens above, so the panel matches the rest of the page.
+   ========================================================================== */
+.mx-chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;margin-top:4px}
+.mx-chain span{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.mx-chain b{color:var(--dim);font-weight:400}
+.mx-quote{margin:10px 0 0;padding:9px 12px;border-left:2px solid var(--accent);background:var(--panel2);
+  border-radius:0 7px 7px 0;font-size:12.5px;color:var(--ink)}
+.mx-slider{margin:0}
+.mx-slider .mx-val{font-family:var(--mono);font-size:12px;color:var(--accent);margin-top:2px}
+.mx-assume{border:1px solid #5a4212;background:#171106;border-radius:8px;padding:9px 11px;margin-top:12px}
+.mx-assume summary{color:var(--warn)}
+#mxReadouts,#mxRegTable,#mxCompare,#mxWindow,#mxSources{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mx-limit{font-size:10.5px;color:var(--dim)}
+.mx-tag{font-size:9px;padding:1px 5px;border-radius:4px;border:1px solid;white-space:nowrap;letter-spacing:.04em}
+.mx-tag.S{color:#7ef0b0;border-color:#255c41;background:#0c1c14}
+.mx-tag.D{color:#9ad0ff;border-color:#244a68;background:#0c1620}
+.mx-tag.A{color:#ff8f9a;border-color:#5c2129;background:#1c0c10}
+.mx-not{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:8px}
+.mx-not>div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:11.5px}
+
 /* Phone layout. Desktop (>768 px) keeps the original rules untouched. */
 @media(max-width:768px){
   html,body{overflow-x:hidden;max-width:100%}
@@ -175,8 +197,8 @@ details summary{cursor:pointer;color:var(--dim);font-size:11.5px;padding:4px 0}
   .panel{padding:12px}
   .badges{margin-left:0}
   .legend{font-size:10.5px}
-  #hazardTable,#compareTable,#neutralTable,#regTable,#srcTable,#testTable,#morrisTable,#auditTable,#savedTable,#reportPreview{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  #hazardTable table,#compareTable table,#neutralTable table,#regTable table,#srcTable table,#testTable table,#morrisTable table,#auditTable table,#savedTable table{min-width:560px}
+  #hazardTable,#compareTable,#neutralTable,#regTable,#srcTable,#testTable,#morrisTable,#auditTable,#savedTable,#reportPreview,#mxReadouts,#mxRegTable,#mxCompare,#mxWindow{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #hazardTable table,#compareTable table,#neutralTable table,#regTable table,#srcTable table,#testTable table,#morrisTable table,#auditTable table,#savedTable table,#mxReadouts table,#mxRegTable table,#mxCompare table,#mxWindow table{min-width:560px}
   #testSummary{font-size:11.5px}
 }
 @media(max-width:480px){
@@ -383,6 +405,7 @@ footer .disclaimer{color:#c3d2e6;font-size:11.5px}
   <button class="tab" role="tab" aria-selected="false" data-tab="learn">Learn</button>
   <button class="tab" role="tab" aria-selected="true"  data-tab="run">Scenario &amp; Run</button>
   <button class="tab" role="tab" aria-selected="false" data-tab="results">Results</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="mxene">MXene cartridge</button>
   <button class="tab" role="tab" aria-selected="false" data-tab="sensitivity">Sweep &amp; Sensitivity</button>
   <button class="tab" role="tab" aria-selected="false" data-tab="report">Report</button>
   <button class="tab" role="tab" aria-selected="false" data-tab="tests">Self-Test</button>
@@ -427,6 +450,21 @@ footer .disclaimer{color:#c3d2e6;font-size:11.5px}
         <span class="pill" id="modCount">0 / 3 selected</span>
         <button class="small ghost" id="clearMods">Clear</button>
         <button class="small" id="loadExample">Load example concept</button>
+      </div>
+      <!-- ADDED: selector entry for the new single concept. It is a separate
+           card, not a module: selecting it never changes the Monte Carlo. -->
+      <div class="sep"></div>
+      <div class="mod" id="mxCard">
+        <div class="row between" style="align-items:flex-start">
+          <div>
+            <div class="nm">MXene skin + swap cartridge</div>
+            <div class="d">Conductive MXene skin, a socket, and a replaceable plate + resistor + voltage sensor on a wand. Opens its own design panel.</div>
+          </div>
+          <span class="pill">1 concept</span>
+        </div>
+        <div class="btnrow">
+          <button class="small" id="mxSelect" aria-pressed="false" aria-controls="pane-mxene">Select concept</button>
+        </div>
       </div>
       <details style="margin-top:10px">
         <summary>Concept JSON (import / export)</summary>
@@ -566,6 +604,130 @@ footer .disclaimer{color:#c3d2e6;font-size:11.5px}
       <section class="panel"><h2>Hazard assessment</h2><div id="hazardTable"></div></section>
       <section class="panel"><h2>Baseline vs my concept</h2><div id="compareTable"></div></section>
       <section class="panel"><h2>Time to safe voltage</h2><div id="neutralTable"></div></section>
+    </div>
+
+    <div class="tabpane" id="pane-mxene" hidden>
+      <section class="panel" id="mxCardPanel">
+        <div class="row between"><h2 style="margin:0">MXene skin + swap cartridge</h2><span class="pill">concept card</span></div>
+        <div class="mx-chain">
+          <span>astronaut</span><b>→</b><span>MXene skin</span><b>→</b><span>socket</span><b>→</b>
+          <span>swap cartridge (plate + resistor + voltage sensor)</span><b>→</b><span>extendable wand</span><b>→</b><span>lander ground point</span>
+        </div>
+        <blockquote class="mx-quote">“The MXene skin makes the whole suit one voltage. The cartridge is a replaceable plate with a very large resistor, so charge drains slowly and safely into the lander. The plate is a controlled drain, not a storage tank, because a neutral plate only shares charge: it takes Cp/(Cs+Cp) of it.”</blockquote>
+        <div class="hint">Lumped RC model. The lander is held at +100 V. Every number below comes from a sourced value, an input, or the formula printed next to it.</div>
+      </section>
+
+      <section class="panel">
+        <div class="row between"><h2 style="margin:0">Verdict</h2><span class="pill" id="mxPresetNote">NASA design case</span></div>
+        <div class="verdict none" id="mxVerdict" role="status" aria-live="polite"><b>NO VALUE</b><span> — the banner updates when a control changes.</span></div>
+        <div class="tiny muted" id="mxVerdictWhy" style="margin-top:6px"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Controls</h2>
+        <div class="row" style="margin-bottom:8px">
+          <button class="small" data-mxpreset="100">NASA design case · 100 kV</button>
+          <button class="small" data-mxpreset="3">Solar storm · 3 kV</button>
+          <button class="small" data-mxpreset="0.3">Shadowed crater · 0.3 kV</button>
+        </div>
+        <div class="grid2">
+          <div class="mx-slider">
+            <label for="mxV0">Astronaut potential V0 <span class="mx-tag S">S</span></label>
+            <input type="range" id="mxV0" min="0.3" max="100" step="0.1" value="100">
+            <div class="mx-val" id="mxV0v">100 kV</div>
+          </div>
+          <div class="mx-slider">
+            <label for="mxCs">Suit capacitance Cs <span class="mx-tag S">S</span></label>
+            <input type="range" id="mxCs" min="100" max="400" step="5" value="200">
+            <div class="mx-val" id="mxCsv">200 pF</div>
+          </div>
+          <div class="mx-slider">
+            <label for="mxR">Cartridge resistor R <span class="mx-tag A">A</span></label>
+            <input type="range" id="mxR" min="0" max="1000" step="1" value="389">
+            <div class="mx-val" id="mxRv">600 MΩ</div>
+          </div>
+          <div class="mx-slider">
+            <label for="mxSigma">MXene conductivity <span class="mx-tag S">S</span></label>
+            <select id="mxSigma">
+              <option value="4500" selected>typical · 4,500 S/cm</option>
+              <option value="20000">best · 20,000 S/cm</option>
+              <option value="315">oxidized · 315 S/cm (7 % of typical)</option>
+            </select>
+            <div class="mx-val" id="mxSigmav">4,500 S/cm</div>
+          </div>
+        </div>
+        <div class="tiny muted" style="margin-top:8px">Lander held at +100 V (S) · safe-to-touch Vth and the resistor working gradient are editable assumptions below.</div>
+        <details class="mx-assume">
+          <summary>Assumptions — visible and editable (A)</summary>
+          <div class="grid2" style="margin-top:8px">
+            <div><label for="mxRp">Plate radius rp (cm) <span class="mx-tag A">A</span></label><input type="number" id="mxRp" value="15" min="5" max="30" step="1"></div>
+            <div><label for="mxVth">Safe-to-touch threshold Vth (V) <span class="mx-tag A">A</span></label><input type="number" id="mxVth" value="100" min="10" max="2000" step="10"></div>
+            <div><label for="mxGrad">Resistor working gradient (kV/cm) <span class="mx-tag A">A</span></label><input type="number" id="mxGrad" value="5" min="0.5" max="20" step="0.5"></div>
+            <div><label for="mxThick">Skin film thickness (µm) <span class="mx-tag A">A</span></label><input type="number" id="mxThick" value="1" min="0.1" max="5" step="0.1"></div>
+            <div><label for="mxSquares">Skin path squares (1) <span class="mx-tag A">A</span></label><input type="number" id="mxSquares" value="10" min="1" max="100" step="1"></div>
+            <div><label for="mxDensity">Skin density (kg/m³) <span class="mx-tag A">A</span></label><input type="number" id="mxDensity" value="4000" min="1000" max="8000" step="100"></div>
+            <div><label for="mxNCart">Cartridges carried (1) <span class="mx-tag A">A</span></label><input type="number" id="mxNCart" value="4" min="1" max="8" step="1"></div>
+            <div><label for="mxCartMass">Mass per cartridge (kg) <span class="mx-tag A">A</span></label><input type="number" id="mxCartMass" value="0.2" min="0.05" max="1" step="0.05"></div>
+            <div><label for="mxWandMass">Wand mass (kg) <span class="mx-tag A">A</span></label><input type="number" id="mxWandMass" value="1.5" min="0.2" max="5" step="0.1"></div>
+            <div><label for="mxSensorMass">Voltage sensor mass (kg) <span class="mx-tag A">A</span></label><input type="number" id="mxSensorMass" value="0.5" min="0" max="2" step="0.1"></div>
+          </div>
+          <div class="tiny" style="margin-top:6px">Editable assumptions: rp, Vth, gradient, film thickness, squares, density, and every mass item. Nothing here changes an existing concept or its results.</div>
+        </details>
+      </section>
+
+      <section class="panel">
+        <h2>Suit potential vs time (log time axis, 1 ms to 100 s)</h2>
+        <canvas id="mxPotential" width="900" height="280" aria-label="Suit potential versus time"></canvas>
+        <div class="legend"><span><i style="background:#39d3ff"></i>suit potential (kV)</span><span><i style="background:#7ef0b0"></i>lander at +100 V</span><span><i style="background:#ffb020"></i>settle marker</span></div>
+      </section>
+
+      <section class="panel">
+        <h2>Current vs time (log time axis, 1 ms to 100 s)</h2>
+        <canvas id="mxCurrent" width="900" height="280" aria-label="Cartridge current versus time"></canvas>
+        <div class="legend"><span><i style="background:#39d3ff"></i>current (mA)</span><span><i style="background:#ff4d5e"></i>1.0 mA limit</span><span><i style="background:#ffb020"></i>0.2 mA target</span><span><i style="background:#8ea1b6"></i>30 s limit and settle</span></div>
+      </section>
+
+      <section class="panel">
+        <h2>Readouts</h2>
+        <div class="grid4">
+          <div class="stat"><div class="lbl">Peak current</div><div class="val" id="mxKpiI">—</div><div class="sub">limit 1.0 mA · target 0.2 mA</div></div>
+          <div class="stat"><div class="lbl">Settle time</div><div class="val" id="mxKpiT">—</div><div class="sub">time to fall below Vth</div></div>
+          <div class="stat"><div class="lbl">Stored energy</div><div class="val" id="mxKpiE">—</div><div class="sub" id="mxKpiEspark">½ Cs ΔV²</div></div>
+          <div class="stat"><div class="lbl">Mass</div><div class="val" id="mxKpiM">—</div><div class="sub">limit: under 20 kg</div></div>
+        </div>
+        <div id="mxWindow" style="margin-top:12px"></div>
+        <div id="mxReadouts" style="margin-top:12px"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Concept comparison</h2>
+        <div id="mxCompare"></div>
+        <div class="tiny muted" style="margin-top:6px">Bare touch and passive plate are the same model with the cartridge removed: no limiter, and no resistor. Values are live and use the controls above.</div>
+      </section>
+
+      <section class="panel">
+        <h2>MXene registry</h2>
+        <div class="row between" style="margin-bottom:6px"><span class="tiny muted">Every value this concept uses, tagged <b>S</b> sourced, <b>D</b> derived, <b>A</b> assumption.</span></div>
+        <div id="mxRegTable"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Not modeled</h2>
+        <div class="tiny muted">These effects are outside this lumped RC model. They can change the answer and are not hidden inside a fudge factor.</div>
+        <div class="mx-not">
+          <div><b>Arcing</b> — no spark, pre-breakdown or gap breakdown is solved, so the model cannot show an arc at the plate or the wand.</div>
+          <div><b>Field emission</b> — sharp edges and the wand tip do not emit; only the resistor sets the current.</div>
+          <div><b>Dust</b> — no dust adhesion, charging or cover on the skin or plate.</div>
+          <div><b>Contact resistance</b> — the wand-to-lander touch is ideal; a real connector adds resistance and can limit current further.</div>
+          <div><b>Temperature</b> — no temperature dependence of the MXene, the resistor or the suit.</div>
+          <div><b>UV and radiation aging</b> — no photoemission, UV exposure or radiation damage over the 4 EVAs in 10 days.</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Sources</h2>
+        <div id="mxSources"></div>
+      </section>
     </div>
 
     <div class="tabpane" id="pane-sensitivity" hidden>
@@ -2964,6 +3126,25 @@ return API;
 /*>>>CORE*/
 LGS_CORE_FACTORY(window);
 </script>
+<script>
+/* ADDED: MXene source entries. Kept outside the CORE block so the core
+   bytes, their digest and every existing result stay byte-identical. */
+(function(){
+  Object.assign(window.LGS.SRC, {
+  /* ADDED: sources for the MXene skin + swap cartridge concept. Values are
+     supplied with the concept brief; they were not re-read for this build, so
+     each is flagged UNVERIFIED and the concept is labelled engineering-only. */
+  NEOTEO_CHALLENGE: {cite:'Neoteo (2026) "NASA opened the Lunar Grounding Challenge for suit safety concepts"', url:'https://www.neoteo.com/en/nasa-opened-the-lunar-grounding-challenge-for-suit-safety-concepts', verified:false, note:'Challenge framing: a suited astronaut can charge to kilovolts and the lander is slightly positive. Not re-read for this build.'},
+  NEWSPACE_CHALLENGE: {cite:'New Space Economy (2026) "How can NASA Lunar Grounding Challenge protect astronauts at the lander?"', url:'https://newspaceeconomy.ca/2026/10/08/how-can-nasas-lunar-grounding-challenge-protect-astronauts-at-the-lander/', verified:false, note:'Challenge description: controlled discharge path, mass and EVA constraints. Not re-read for this build.'},
+  ARTEMIS_PLASMA_WP: {cite:'NASA Artemis white paper, plasma and lunar surface charging (NTRS 20205007101)', url:'https://ntrs.nasa.gov/api/citations/20205007101/downloads/Artemis_WhitePaper_Plasma_HH_v1.docx', verified:false, note:'Polar surface potentials: a few hundred volts negative, several thousand volts during solar storms. Value quoted from the concept brief.'},
+  NTRS_20240006152: {cite:'NASA NTRS 20240006152 (lunar ESD and human safety)', url:'https://ntrs.nasa.gov/citations/20240006152', verified:false, note:'A painful spark is about 15 to 20 mJ; the 20 mJ multiple uses 20 mJ. Not re-read for this build.'},
+  MXENE_SPRINGER2024: {cite:'MXene conductivity review, Springer (2024)', url:'https://link.springer.com/article/10.1007/s41127-024-00076-8', verified:false, note:'MXene conductivity: 4,500 S/cm typical and 20,000 S/cm best. Values quoted from the concept brief.'},
+  MXENE_RSC2025: {cite:'MXene conductivity, RSC Nanoscale Advances (2025)', url:'https://pubs.rsc.org/en/content/articlehtml/2025/na/d5na00662g', verified:false, note:'Second conductivity source for the same 4,500 / 20,000 S/cm range.'},
+  MXENE_OXIDATION2019: {cite:'MXene oxidation in air, npj 2D Materials and Applications (2019)', url:'https://link.springer.com/10.1038/s41699-019-0089-3', verified:false, note:'About 7 % of the conductivity remains after 27 days in air; 315 S/cm is 7 % of 4,500 S/cm.'}
+  });
+})();
+</script>
+
 
 <script>
 /* ============================================================================
@@ -6191,5 +6372,414 @@ drawScene($('sceneCanvas'), 0, 0);
 })();
 })();
 </script>
+<script>
+/* ============================================================================
+   MXENE SKIN + SWAP CARTRIDGE — additive concept.
+   This block does not touch the Monte Carlo core, its registry, its presets or
+   any existing result. Every number is sourced (S), derived (D) or an editable
+   assumption (A), and the formulas are printed beside the readouts.
+   ========================================================================== */
+/*<<<MXENE*/
+function LGS_MXENE_CALC(global){
+'use strict';
+var EPS0 = 8.8541878128e-12;
+var VL_V = 100;
+var DEFAULTS = {V0_kV:100, Cs_pF:200, R_Mohm:600, rp_cm:15, sigma_S_cm:4500,
+  Vth_V:100, gradient_kV_cm:5, thickness_um:1, squares:10, density_kg_m3:4000,
+  n_cart:4, cart_kg:0.2, wand_kg:1.5, sensor_kg:0.5, area_m2:2};
+var LIMITS = {I_max_A:1e-3, I_target_A:2e-4, t_limit_s:30, mass_limit_kg:20,
+  I_tol:1.005, spark_J:0.02};
+function pick(v, d){ return (typeof v === 'number' && isFinite(v)) ? v : d; }
+function compute(inp){
+  var i = {}, k;
+  for (k in DEFAULTS){ i[k] = pick(inp ? inp[k] : undefined, DEFAULTS[k]); }
+  var V0 = i.V0_kV * 1000, Cs = i.Cs_pF * 1e-12, R = i.R_Mohm * 1e6;
+  var Vth = i.Vth_V, rp = i.rp_cm / 100, sigma = i.sigma_S_cm * 100;
+  var thick = i.thickness_um * 1e-6;
+  var dV = V0 + VL_V;
+  var tau = R * Cs;
+  var ratio = (Vth > 0) ? dV / Vth : Infinity;
+  var lnRatio = (ratio > 1) ? Math.log(ratio) : 0;
+  var settle = (dV <= Vth) ? 0 : tau * lnRatio;
+  var peakI = dV / R;
+  var Q = Cs * V0;
+  var E = 0.5 * Cs * dV * dV;
+  var Ppeak = dV * dV / R;
+  var Rmin1 = dV / LIMITS.I_max_A;
+  var Rmin02 = dV / LIMITS.I_target_A;
+  var Rmax30 = (dV <= Vth) ? Infinity : LIMITS.t_limit_s / (Cs * lnRatio);
+  var resistorLength_m = V0 / (i.gradient_kV_cm * 1e5);
+  var Cp = 8 * EPS0 * rp;
+  var share = Cp / (Cs + Cp);
+  var plates = (V0 > Vth && Vth > 0) ? Math.ceil(Math.log(V0 / Vth) / Math.log((Cs + Cp) / Cs)) : 0;
+  var Rs = 1 / (sigma * thick);
+  var skinPath = Rs * i.squares;
+  var skinMass = i.area_m2 * thick * i.density_kg_m3;
+  var itemsMass = i.n_cart * i.cart_kg + i.wand_kg + i.sensor_kg;
+  var mass = itemsMass + skinMass;
+  var fails = [], fixes = [];
+  if (peakI > LIMITS.I_max_A * LIMITS.I_tol){
+    fails.push('peak current is ' + (peakI * 1000).toFixed(3) + ' mA, above the 1.0 mA suit-interface limit');
+    fixes.push('raise the cartridge resistor to at least ' + (Rmin1 / 1e6).toFixed(1) + ' MΩ');
+  }
+  if (settle > LIMITS.t_limit_s){
+    fails.push('settle time is ' + settle.toFixed(1) + ' s, above the 30 s limit');
+    fixes.push('lower the resistor to at most ' + (Rmax30 / 1e9).toFixed(2) + ' GΩ');
+  }
+  if (mass >= LIMITS.mass_limit_kg){
+    fails.push('mass is ' + mass.toFixed(2) + ' kg, at or above the 20 kg limit');
+    fixes.push('cut mass by ' + (mass - LIMITS.mass_limit_kg + 0.01).toFixed(2) + ' kg; the resistor does not change mass');
+  }
+  var missesTarget = (peakI > LIMITS.I_target_A);
+  var level = fails.length ? 'fail' : (missesTarget ? 'target' : 'pass');
+  return {input:i, V0:V0, VL:VL_V, Cs:Cs, R:R, Vth:Vth, rp:rp, sigma:sigma,
+    dV:dV, tau:tau, settle:settle, peakI:peakI, Q:Q, E:E, Ppeak:Ppeak,
+    Rmin1:Rmin1, Rmin02:Rmin02, Rmax30:Rmax30, resistorLength_m:resistorLength_m,
+    Cp:Cp, share:share, plates:plates, Rs:Rs, skinPath:skinPath,
+    skinMass:skinMass, itemsMass:itemsMass, mass:mass,
+    level:level, fails:fails, fixes:fixes, missesTarget:missesTarget,
+    sparkMultiple:E / LIMITS.spark_J};
+}
+var api = {compute:compute, DEFAULTS:DEFAULTS, LIMITS:LIMITS, VL_V:VL_V, EPS0:EPS0};
+if (global){ global.MXENE = api; }
+return api;
+}
+/*>>>MXENE*/
+</script>
+<script>
+/* MXene panel UI. Reuses the page's existing banner, stat, table and tag styles. */
+(function(){
+'use strict';
+var C = window.LGS_MXENE_CALC(window);
+var LIM = C.LIMITS;
+var $ = function(id){ return document.getElementById(id); };
+function fx(x, d){
+  if (x === Infinity){ return '∞'; }
+  if (!isFinite(x)){ return '—'; }
+  var a = Math.abs(x);
+  if (a !== 0 && (a < 1e-3 || a >= 1e5)){ return x.toExponential(d === undefined ? 2 : d); }
+  return x.toFixed(d === undefined ? 2 : d);
+}
+function sliderToR(s){ return 50 * Math.pow(30e9 / 50e6, s / 1000); }
+function rToSlider(R){ return 1000 * Math.log(R / 50e6) / Math.log(30e9 / 50e6); }
+function val(id){ var e = $(id); return e ? parseFloat(e.value) : NaN; }
+function read(){
+  return {V0_kV:val('mxV0'), Cs_pF:val('mxCs'), R_Mohm:sliderToR(val('mxR')),
+    rp_cm:val('mxRp'), sigma_S_cm:val('mxSigma'), Vth_V:val('mxVth'),
+    gradient_kV_cm:val('mxGrad'), thickness_um:val('mxThick'),
+    squares:val('mxSquares'), density_kg_m3:val('mxDensity'),
+    n_cart:val('mxNCart'), cart_kg:val('mxCartMass'),
+    wand_kg:val('mxWandMass'), sensor_kg:val('mxSensorMass')};
+}
+function tag(t){ return '<span class="mx-tag ' + t + '">' + t + '</span>'; }
+function render(){
+  var r = C.compute(read());
+  $('mxV0v').textContent = fx(r.V0 / 1000, 1) + ' kV';
+  $('mxCsv').textContent = fx(r.Cs * 1e12, 0) + ' pF';
+  $('mxRv').textContent = (r.R >= 1e9) ? fx(r.R / 1e9, 1) + ' GΩ' : fx(r.R / 1e6, 1) + ' MΩ';
+  $('mxSigmav').textContent = fx(r.sigma / 100, 0) + ' S/cm';
+  paintVerdict(r);
+  paintReadouts(r);
+  paintCompare(r);
+  paintRegistry(r);
+  drawPotential(r);
+  drawCurrent(r);
+}
+function paintVerdict(r){
+  var box = $('mxVerdict'), why = $('mxVerdictWhy');
+  var label, reason, cls;
+  if (r.level === 'fail'){
+    label = 'FAIL';
+    cls = 'unsafe';
+    reason = ' ' + r.fails.join('; ') + '. Fix: ' + r.fixes.join('; ') + '.';
+  } else if (r.level === 'target'){
+    label = 'PASS ON LIMITS · MISSES 0.2 mA TARGET';
+    cls = 'marginal';
+    reason = ' peak current is ' + fx(r.peakI * 1000, 3) + ' mA: under the 1.0 mA limit and above the 0.2 mA target. Raise the resistor to at least ' + fx(r.Rmin02 / 1e6, 1) + ' MΩ to meet the target.';
+  } else {
+    label = 'PASS';
+    cls = 'safe';
+    reason = ' peak current is ' + fx(r.peakI * 1000, 3) + ' mA (limit 1.0 mA, target 0.2 mA), settle time is ' + fx(r.settle, 2) + ' s (limit 30 s), and mass is ' + fx(r.mass, 2) + ' kg (limit under 20 kg).';
+  }
+  box.className = 'verdict ' + cls;
+  box.setAttribute('aria-live', 'polite');
+  box.innerHTML = '<b>' + label + '</b><span>' + reason + '</span>';
+  why.textContent = 'Checked: peak current > 1.0 mA (with a 0.5 % comparison tolerance, an assumption), settle time > 30 s, mass ≥ 20 kg. The 0.2 mA target is reported but does not fail the design.';
+}
+function paintReadouts(r){
+  $('mxKpiI').innerHTML = fx(r.peakI * 1000, 3) + ' <small>mA</small>';
+  $('mxKpiT').innerHTML = fx(r.settle, 2) + ' <small>s</small>';
+  $('mxKpiE').innerHTML = fx(r.E, 3) + ' <small>J</small>';
+  $('mxKpiM').innerHTML = fx(r.mass, 2) + ' <small>kg</small>';
+  $('mxKpiEspark').textContent = fx(r.E * 1000, 0) + ' mJ = ' + fx(r.sparkMultiple, 1) + '× a 20 mJ painful spark';
+  var rows = [
+    ['dV = V0 + VL', fx(r.dV, 0) + ' V', 'D', 'The voltage the resistor sees: astronaut plus lander.'],
+    ['Time constant τ = R·Cs', fx(r.tau, 4) + ' s', 'D', ''],
+    ['Peak current I(0) = dV/R', fx(r.peakI * 1000, 4) + ' mA', 'D', 'Compared with the 1.0 mA limit and 0.2 mA target.'],
+    ['Settle time = τ·ln(dV/Vth)', fx(r.settle, 3) + ' s', 'D', 'Time to fall below ' + fx(r.Vth, 0) + ' V; 0 if dV ≤ Vth.'],
+    ['Charge Q = Cs·V0', fx(r.Q * 1e6, 2) + ' µC', 'D', ''],
+    ['Stored energy E = ½·Cs·dV²', fx(r.E, 3) + ' J', 'D', 'Also ' + fx(r.E * 1000, 1) + ' mJ, or ' + fx(r.sparkMultiple, 1) + '× a 20 mJ spark.'],
+    ['Peak resistor power = dV²/R', fx(r.Ppeak, 1) + ' W', 'D', ''],
+    ['Plate capacitance Cp = 8·ε0·rp', fx(r.Cp * 1e12, 2) + ' pF', 'D', 'A neutral conducting disc.'],
+    ['Charge share per plate = Cp/(Cs+Cp)', fx(r.share * 100, 2) + ' %', 'D', 'One plate only shares this fraction of the suit charge.'],
+    ['Plates needed', fx(r.plates, 0) + ' plates', 'D', 'ln(V0/Vth) / ln((Cs+Cp)/Cs), rounded up. Passive plates do not drain; they step the voltage down.'],
+    ['Resistor length = V0/gradient', fx(r.resistorLength_m * 100, 1) + ' cm', 'D', 'At ' + fx(r.input.gradient_kV_cm, 1) + ' kV/cm working gradient (A).'],
+    ['Skin sheet resistance = 1/(σ·t)', fx(r.Rs, 2) + ' Ω/sq', 'D', 'σ = ' + fx(r.sigma / 100, 0) + ' S/cm, t = ' + fx(r.input.thickness_um, 1) + ' µm.'],
+    ['Skin path = Rs × squares', fx(r.skinPath, 2) + ' Ω', 'D', fx(r.input.squares, 0) + ' squares.'],
+    ['Skin path vs cartridge', fx(r.skinPath / r.R * 100, 6) + ' %', 'D', 'The skin is ' + (r.skinPath < r.R ? 'negligible beside' : 'comparable to') + ' the cartridge resistor; the suit still behaves as one voltage.'],
+    ['Mass = items + skin', fx(r.mass, 3) + ' kg', 'D', fx(r.input.n_cart, 0) + ' × ' + fx(r.input.cart_kg, 2) + ' kg cartridges + ' + fx(r.input.wand_kg, 2) + ' kg wand + ' + fx(r.input.sensor_kg, 2) + ' kg sensor + ' + fx(r.skinMass, 4) + ' kg skin (2 m² × 1 µm × 4000 kg/m³).']
+  ];
+  var html = '<table><thead><tr><th>Quantity and formula</th><th>Value</th><th>Tag</th><th>Note</th></tr></thead><tbody>';
+  for (var i = 0; i < rows.length; i++){
+    html += '<tr><td>' + rows[i][0] + '</td><td class="num">' + rows[i][1] + '</td><td>' + tag(rows[i][2]) + '</td><td class="tiny muted">' + rows[i][3] + '</td></tr>';
+  }
+  html += '</tbody></table>';
+  $('mxReadouts').innerHTML = html;
+
+  var w = '<table><thead><tr><th>Resistor window</th><th>Value</th><th>Meaning</th></tr></thead><tbody>' +
+    '<tr><td>Smallest R for 1.0 mA</td><td class="num">' + fx(r.Rmin1 / 1e6, 1) + ' MΩ</td><td class="tiny muted">R ≥ this keeps peak current at or below 1.0 mA.</td></tr>' +
+    '<tr><td>Smallest R for 0.2 mA</td><td class="num">' + fx(r.Rmin02 / 1e6, 1) + ' MΩ</td><td class="tiny muted">R ≥ this meets the 0.2 mA target.</td></tr>' +
+    '<tr><td>Largest R for 30 s</td><td class="num">' + fx(r.Rmax30 / 1e9, 2) + ' GΩ</td><td class="tiny muted">R ≤ this settles below Vth within 30 s.</td></tr>' +
+    '<tr><td>Selected R</td><td class="num">' + (r.R >= 1e9 ? fx(r.R / 1e9, 2) + ' GΩ' : fx(r.R / 1e6, 1) + ' MΩ') + '</td><td class="tiny muted">' +
+      (r.Rmin02 <= r.R && r.R <= r.Rmax30 ? 'Inside the window: meets the target and the 30 s limit.' : 'Outside the full window; see the verdict for the fix.') + '</td></tr>' +
+    '</tbody></table>';
+  $('mxWindow').innerHTML = w;
+}
+function paintCompare(r){
+  var thisLabel = r.level === 'pass' ? 'PASS' : (r.level === 'target' ? 'PASS ON LIMITS · MISSES TARGET' : 'FAIL');
+  var thisCls = r.level === 'fail' ? 'fail' : (r.level === 'target' ? '' : 'pass');
+  var html = '<table><thead><tr><th>Concept</th><th>What happens</th><th>Numbers</th><th>Result</th></tr></thead><tbody>' +
+    '<tr><td><b>Bare touch, no limiter</b></td>' +
+      '<td>The whole stored charge crosses the contact in one arc: no resistor, no plate.</td>' +
+      '<td class="num">' + fx(r.E, 3) + ' J released<br><span class="tiny muted">' + fx(r.sparkMultiple, 1) + '× a 20 mJ spark</span></td>' +
+      '<td class="fail">FAIL</td></tr>' +
+    '<tr><td><b>Passive plate only</b></td>' +
+      '<td>A neutral plate only shares charge. It takes Cp/(Cs+Cp) and has no path to drain it.</td>' +
+      '<td class="num">' + fx(r.share * 100, 2) + ' % per plate<br>' + fx(r.plates, 0) + ' plates needed<br><span class="tiny muted">no resistor = no drain</span></td>' +
+      '<td class="fail">FAIL</td></tr>' +
+    '<tr><td><b>This cartridge</b></td>' +
+      '<td>Plate plus a ' + (r.R >= 1e9 ? fx(r.R / 1e9, 2) + ' GΩ' : fx(r.R / 1e6, 1) + ' MΩ') + ' resistor drains the suit into the lander.</td>' +
+      '<td class="num">' + fx(r.peakI * 1000, 3) + ' mA peak<br>' + fx(r.settle, 2) + ' s settle<br>' + fx(r.mass, 2) + ' kg</td>' +
+      '<td class="' + thisCls + '">' + thisLabel + '</td></tr></tbody></table>';
+  $('mxCompare').innerHTML = html;
+}
+function paintRegistry(r){
+  var rows = [];
+  rows.push(['Astronaut potential V0 (design case)', '100 kV (slider 0.3–100 kV)', 'S', 'Challenge design condition, not a lunar measurement.']);
+  rows.push(['Lander potential VL', '+100 V', 'S', 'Design condition.']);
+  rows.push(['Suit capacitance Cs', '200 pF (slider 100–400 pF)', 'S', 'Suited astronaut.']);
+  rows.push(['MXene conductivity σ, typical', '4,500 S/cm', 'S', '']);
+  rows.push(['MXene conductivity σ, best', '20,000 S/cm', 'S', '']);
+  rows.push(['MXene conductivity σ, oxidized', '315 S/cm', 'S', '7 % of typical after 27 days in air.']);
+  rows.push(['Suit-interface current limit', '1.0 mA', 'S', 'NASA limit; 0.2 mA or less is the target.']);
+  rows.push(['Worst-case time', '30 s', 'S', '']);
+  rows.push(['Mass limit', 'under 20 kg', 'S', '']);
+  rows.push(['Cartridges and EVAs', '4 EVAs in 10 days', 'S', 'Drive the cartridge count.']);
+  rows.push(['Painful spark energy', '20 mJ (15–20 mJ)', 'S', 'Used only for the stored-energy multiple.']);
+  rows.push(['Cartridge resistor R (default)', (r.R >= 1e9 ? fx(r.R / 1e9, 2) + ' GΩ' : fx(r.R / 1e6, 1) + ' MΩ'), 'A', 'Design choice, log slider 50 MΩ to 30 GΩ.']);
+  rows.push(['Plate radius rp', fx(r.rp * 100, 0) + ' cm', 'A', 'Editable.']);
+  rows.push(['Safe-to-touch threshold Vth', fx(r.Vth, 0) + ' V', 'A', 'Editable.']);
+  rows.push(['Resistor working gradient', fx(r.input.gradient_kV_cm, 1) + ' kV/cm', 'A', 'Editable; sets the resistor length.']);
+  rows.push(['Skin film thickness', fx(r.input.thickness_um, 1) + ' µm', 'A', 'Editable.']);
+  rows.push(['Skin path squares', fx(r.input.squares, 0), 'A', 'Editable.']);
+  rows.push(['Skin density', fx(r.input.density_kg_m3, 0) + ' kg/m³', 'A', 'Editable.']);
+  rows.push(['Mass items', fx(r.input.n_cart, 0) + ' × ' + fx(r.input.cart_kg, 2) + ' kg + ' + fx(r.input.wand_kg, 2) + ' kg + ' + fx(r.input.sensor_kg, 2) + ' kg', 'A', 'Editable.']);
+  rows.push(['Verdict current tolerance', '0.5 %', 'A', 'Keeps the 1.0 mA check off a knife edge.']);
+  rows.push(['dV', fx(r.dV, 0) + ' V', 'D', 'V0 + VL.']);
+  rows.push(['Time constant τ', fx(r.tau, 4) + ' s', 'D', 'R·Cs.']);
+  rows.push(['Peak current', fx(r.peakI * 1000, 4) + ' mA', 'D', 'dV/R.']);
+  rows.push(['Settle time', fx(r.settle, 3) + ' s', 'D', 'τ·ln(dV/Vth).']);
+  rows.push(['Charge Q', fx(r.Q * 1e6, 3) + ' µC', 'D', 'Cs·V0.']);
+  rows.push(['Stored energy E', fx(r.E, 3) + ' J', 'D', '½·Cs·dV².']);
+  rows.push(['Peak resistor power', fx(r.Ppeak, 2) + ' W', 'D', 'dV²/R.']);
+  rows.push(['Resistor window', fx(r.Rmin1 / 1e6, 1) + ' MΩ / ' + fx(r.Rmin02 / 1e6, 1) + ' MΩ / ' + fx(r.Rmax30 / 1e9, 2) + ' GΩ', 'D', '1.0 mA / 0.2 mA / 30 s.']);
+  rows.push(['Resistor length', fx(r.resistorLength_m * 100, 1) + ' cm', 'D', 'V0/gradient.']);
+  rows.push(['Plate capacitance Cp', fx(r.Cp * 1e12, 3) + ' pF', 'D', '8·ε0·rp.']);
+  rows.push(['Charge share per plate', fx(r.share * 100, 3) + ' %', 'D', 'Cp/(Cs+Cp).']);
+  rows.push(['Plates needed', fx(r.plates, 0), 'D', 'ln(V0/Vth)/ln((Cs+Cp)/Cs), rounded up.']);
+  rows.push(['Skin sheet resistance', fx(r.Rs, 3) + ' Ω/sq', 'D', '1/(σ·t).']);
+  rows.push(['Skin path', fx(r.skinPath, 3) + ' Ω', 'D', 'Rs × squares.']);
+  rows.push(['Mass', fx(r.mass, 3) + ' kg', 'D', 'Items + skin.']);
+  var html = '<table><thead><tr><th>Value</th><th>Live value</th><th>Tag</th><th>Note</th></tr></thead><tbody>';
+  for (var i = 0; i < rows.length; i++){
+    html += '<tr><td>' + rows[i][0] + '</td><td class="num">' + rows[i][1] + '</td><td>' + tag(rows[i][2]) + '</td><td class="tiny muted">' + rows[i][3] + '</td></tr>';
+  }
+  html += '</tbody></table>';
+  $('mxRegTable').innerHTML = html;
+}
+function prep(cv){
+  var dpr = window.devicePixelRatio || 1;
+  var w = cv.clientWidth || (cv.dataset.logicalW ? parseInt(cv.dataset.logicalW, 10) : cv.width / dpr);
+  if (cv.clientWidth){ cv.dataset.logicalW = String(cv.clientWidth); }
+  var h = cv.dataset.logicalH ? parseInt(cv.dataset.logicalH, 10) : parseInt(cv.getAttribute('height'), 10);
+  if (!cv.dataset.logicalH){ cv.dataset.logicalH = String(h); }
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  var ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  return {ctx:ctx, w:w, h:h};
+}
+var DECADES = [[1e-3, '1 ms'], [1e-2, '10 ms'], [1e-1, '100 ms'], [1, '1 s'], [10, '10 s'], [100, '100 s']];
+function frame(ctx, w, h, pad, xOf, decadeY, yOf){
+  ctx.font = '10px ui-monospace,monospace';
+  for (var i = 0; i < DECADES.length; i++){
+    var x = xOf(DECADES[i][0]);
+    ctx.strokeStyle = '#16222f'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, h - pad.b); ctx.stroke();
+    ctx.fillStyle = '#7d8fa4'; ctx.fillText(DECADES[i][1], x + 2, h - pad.b + 13);
+  }
+  for (var j = 0; j < decadeY.length; j++){
+    var y = yOf(decadeY[j]);
+    ctx.strokeStyle = '#16222f';
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+    ctx.fillStyle = '#7d8fa4'; ctx.fillText(decadeY[j].toFixed(decadeY[j] >= 100 ? 0 : 2), 4, y + 3);
+  }
+  ctx.strokeStyle = '#2b4157';
+  ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, h - pad.b); ctx.lineTo(w - pad.r, h - pad.b); ctx.stroke();
+  ctx.fillStyle = '#8ea1b6';
+  ctx.fillText('time (log scale)', w - pad.r - 78, h - 5);
+}
+function drawPotential(r){
+  var cv = $('mxPotential');
+  if (!cv || !cv.clientWidth){ return; }
+  var g = prep(cv), ctx = g.ctx, w = g.w, h = g.h;
+  var pad = {l:42, r:12, t:24, b:30};
+  var yTop = Math.max(r.VL / 1000 * 1.4, r.V0 / 1000 * 0.02, 0.1);
+  var yBot = -r.V0 / 1000;
+  if (yTop <= yBot){ yTop = yBot + 1; }
+  function X(t){ return pad.l + (Math.log10(t) + 3) / 5 * (w - pad.l - pad.r); }
+  function Y(v){ return pad.t + (yTop - v) / (yTop - yBot) * (h - pad.t - pad.b); }
+  frame(ctx, w, h, pad, X, [yBot, yBot / 2, 0, yTop], Y);
+  ctx.fillStyle = '#8ea1b6'; ctx.font = '10px ui-monospace,monospace';
+  ctx.fillText('suit potential (kV)', 4, 12);
+  /* lander line */
+  var ly = Y(r.VL / 1000);
+  ctx.strokeStyle = '#7ef0b0'; ctx.setLineDash([5, 3]); ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(pad.l, ly); ctx.lineTo(w - pad.r, ly); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = '#7ef0b0'; ctx.fillText('lander +100 V', pad.l + 4, Math.max(10, ly - 4));
+  /* curve */
+  ctx.beginPath();
+  for (var i = 0; i <= 240; i++){
+    var t = Math.pow(10, -3 + 5 * i / 240);
+    var v = (r.VL + (-r.V0 - r.VL) * Math.exp(-t / r.tau)) / 1000;
+    if (i === 0){ ctx.moveTo(X(t), Y(v)); } else { ctx.lineTo(X(t), Y(v)); }
+  }
+  ctx.strokeStyle = '#39d3ff'; ctx.lineWidth = 2; ctx.stroke();
+  /* settle marker */
+  if (r.settle >= 1e-3 && r.settle <= 100){
+    var sx = X(r.settle);
+    ctx.strokeStyle = '#ffb020'; ctx.setLineDash([4, 3]); ctx.beginPath();
+    ctx.moveTo(sx, pad.t); ctx.lineTo(sx, h - pad.b); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#ffb020';
+    var tx = Math.min(sx + 4, w - pad.r - 96);
+    ctx.fillText('settle ' + fx(r.settle, 2) + ' s', tx, pad.t + 10);
+  }
+  ctx.fillStyle = '#5f7288'; ctx.font = '9px ui-monospace,monospace';
+  ctx.fillText('start ' + fx(r.V0 / 1000, 1) + ' kV', pad.l + 4, h - pad.b - 6);
+}
+function drawCurrent(r){
+  var cv = $('mxCurrent');
+  if (!cv || !cv.clientWidth){ return; }
+  var g = prep(cv), ctx = g.ctx, w = g.w, h = g.h;
+  var pad = {l:42, r:12, t:24, b:30};
+  var peakmA = r.peakI * 1000;
+  var yMax = Math.max(peakmA * 1.12, 1.05);
+  function X(t){ return pad.l + (Math.log10(t) + 3) / 5 * (w - pad.l - pad.r); }
+  function Y(v){ return pad.t + (yMax - v) / yMax * (h - pad.t - pad.b); }
+  frame(ctx, w, h, pad, X, [0, 0.2, 0.5, 1.0, yMax], Y);
+  ctx.fillStyle = '#8ea1b6'; ctx.font = '10px ui-monospace,monospace';
+  ctx.fillText('current (mA)', 4, 12);
+  var lines = [[1.0, '#ff4d5e', '1.0 mA limit'], [0.2, '#ffb020', '0.2 mA target']];
+  for (var k = 0; k < lines.length; k++){
+    var y = Y(lines[k][0]);
+    ctx.strokeStyle = lines[k][1]; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = lines[k][1]; ctx.fillText(lines[k][2], w - pad.r - 78, y - 3);
+  }
+  ctx.beginPath();
+  for (var i = 0; i <= 240; i++){
+    var t = Math.pow(10, -3 + 5 * i / 240);
+    var mA = peakmA * Math.exp(-t / r.tau);
+    if (i === 0){ ctx.moveTo(X(t), Y(mA)); } else { ctx.lineTo(X(t), Y(mA)); }
+  }
+  ctx.strokeStyle = '#39d3ff'; ctx.lineWidth = 2; ctx.stroke();
+  var sx = X(r.settle);
+  if (r.settle >= 1e-3 && r.settle <= 100){
+    ctx.strokeStyle = '#ffb020'; ctx.setLineDash([2, 3]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(sx, pad.t); ctx.lineTo(sx, h - pad.b); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#ffb020'; ctx.font = '9px ui-monospace,monospace';
+    ctx.fillText('settle ' + fx(r.settle, 2) + ' s', Math.min(sx + 3, w - pad.r - 90), pad.t + 21);
+  }
+  var lx = X(30);
+  ctx.strokeStyle = '#8ea1b6'; ctx.setLineDash([6, 4]); ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(lx, pad.t); ctx.lineTo(lx, h - pad.b); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = '#8ea1b6'; ctx.font = '9px ui-monospace,monospace';
+  ctx.fillText('30 s limit', Math.min(lx + 3, w - pad.r - 55), pad.t + 10);
+}
+function renderSources(){
+  var src = [
+    ['NASA Lunar Grounding Challenge — concept framing', 'https://www.neoteo.com/en/nasa-opened-the-lunar-grounding-challenge-for-suit-safety-concepts'],
+    ['How the challenge protects astronauts at the lander', 'https://newspaceeconomy.ca/2026/10/08/how-can-nasas-lunar-grounding-challenge-protect-astronauts-at-the-lander/'],
+    ['Artemis plasma white paper — polar potentials (few hundred V, several thousand V in solar storms)', 'https://ntrs.nasa.gov/api/citations/20205007101/downloads/Artemis_WhitePaper_Plasma_HH_v1.docx'],
+    ['NTRS 20240006152 — painful spark about 15 to 20 mJ', 'https://ntrs.nasa.gov/citations/20240006152'],
+    ['MXene conductivity review (Springer, 2024)', 'https://link.springer.com/article/10.1007/s41127-024-00076-8'],
+    ['MXene conductivity (RSC Nanoscale Advances, 2025)', 'https://pubs.rsc.org/en/content/articlehtml/2025/na/d5na00662g'],
+    ['MXene oxidation: about 7 % conductivity left after 27 days in air', 'https://link.springer.com/10.1038/s41699-019-0089-3']
+  ];
+  var html = '<table><thead><tr><th>Source</th><th>Link</th></tr></thead><tbody>';
+  for (var i = 0; i < src.length; i++){
+    html += '<tr><td>' + src[i][0] + '</td><td class="tiny"><a href="' + src[i][1] + '" target="_blank" rel="noopener">' + src[i][1] + '</a></td></tr>';
+  }
+  html += '</tbody></table>';
+  $('mxSources').innerHTML = html;
+}
+function init(){
+  renderSources();
+  var host = $('pane-mxene');
+  if (!host){ return; }
+  var fields = host.querySelectorAll('input, select');
+  for (var i = 0; i < fields.length; i++){
+    fields[i].addEventListener('input', render);
+    fields[i].addEventListener('change', render);
+  }
+  var presets = host.querySelectorAll('[data-mxpreset]');
+  for (var j = 0; j < presets.length; j++){
+    presets[j].addEventListener('click', function(){
+      var kV = parseFloat(this.getAttribute('data-mxpreset'));
+      $('mxV0').value = String(kV);
+      $('mxPresetNote').textContent = this.textContent;
+      render();
+    });
+  }
+  var sel = $('mxSelect');
+  if (sel){
+    sel.addEventListener('click', function(){
+      var on = sel.getAttribute('aria-pressed') !== 'true';
+      sel.setAttribute('aria-pressed', on ? 'true' : 'false');
+      sel.textContent = on ? 'Concept selected' : 'Select concept';
+      $('mxCard').className = 'mod' + (on ? ' sel' : '');
+      if (on){
+        var tab = document.querySelector('.tab[data-tab="mxene"]');
+        if (tab){ tab.click(); }
+      }
+    });
+  }
+  var tabBtn = document.querySelector('.tab[data-tab="mxene"]');
+  if (tabBtn){ tabBtn.addEventListener('click', function(){ setTimeout(render, 0); }); }
+  var rz;
+  window.addEventListener('resize', function(){
+    clearTimeout(rz);
+    rz = setTimeout(function(){ if ($('pane-mxene') && !$('pane-mxene').hidden){ render(); } }, 180);
+  });
+  render();
+}
+if (document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+})();
+</script>
+
 </body>
 </html>
