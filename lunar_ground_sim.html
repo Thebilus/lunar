@@ -169,6 +169,8 @@ details summary{cursor:pointer;color:var(--dim);font-size:11.5px;padding:4px 0}
 .mx-assume{border:1px solid #5a4212;background:#171106;border-radius:8px;padding:9px 11px;margin-top:12px}
 .mx-assume summary{color:var(--warn)}
 #mxReadouts,#mxRegTable,#mxCompare,#mxWindow,#mxSources{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#mxCompare table{width:100%}
+#mxCompare td,#mxCompare th{overflow-wrap:break-word}
 .mx-limit{font-size:10.5px;color:var(--dim)}
 .mx-tag{font-size:9px;padding:1px 5px;border-radius:4px;border:1px solid;white-space:nowrap;letter-spacing:.04em}
 .mx-tag.S{color:#7ef0b0;border-color:#255c41;background:#0c1c14}
@@ -198,7 +200,13 @@ details summary{cursor:pointer;color:var(--dim);font-size:11.5px;padding:4px 0}
   .badges{margin-left:0}
   .legend{font-size:10.5px}
   #hazardTable,#compareTable,#neutralTable,#regTable,#srcTable,#testTable,#morrisTable,#auditTable,#savedTable,#reportPreview,#mxReadouts,#mxRegTable,#mxCompare,#mxWindow{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  #hazardTable table,#compareTable table,#neutralTable table,#regTable table,#srcTable table,#testTable table,#morrisTable table,#auditTable table,#savedTable table,#mxReadouts table,#mxRegTable table,#mxCompare table,#mxWindow table{min-width:560px}
+  #hazardTable table,#compareTable table,#neutralTable table,#regTable table,#srcTable table,#testTable table,#morrisTable table,#auditTable table,#savedTable table,#mxReadouts table,#mxRegTable table,#mxWindow table{min-width:560px}
+  /* These tables have short columns and can wrap: no sideways scroll, no split words. */
+  #mxCompare table,#mxWindow table{min-width:0}
+  #mxCompare td,#mxCompare th,#mxWindow td,#mxWindow th{overflow-wrap:break-word;word-break:normal}
+  /* The long readout and registry tables keep their own scroll, but a shorter
+     one, so the value column is visible without a long drag. */
+  #mxReadouts table,#mxRegTable table,#mxSources table{min-width:430px}
   #testSummary{font-size:11.5px}
 }
 @media(max-width:480px){
@@ -210,7 +218,22 @@ details summary{cursor:pointer;color:var(--dim);font-size:11.5px;padding:4px 0}
   .btnrow button{width:100%}
   .kv{grid-template-columns:1fr auto}
   #hazardTable table,#compareTable table,#neutralTable table,#regTable table,#srcTable table,#testTable table,#morrisTable table,#auditTable table,#savedTable table{min-width:520px}
+  #mxCompare table,#mxWindow table{min-width:0}
   .verdict{font-size:12.5px}
+  /* On a phone these wide tables stack: no clipping, no sideways scroll. */
+  #mxCompare table,#mxCompare tbody,#mxCompare tr,#mxCompare td,
+  #mxReadouts table,#mxReadouts tbody,#mxReadouts tr,#mxReadouts td,
+  #mxRegTable table,#mxRegTable tbody,#mxRegTable tr,#mxRegTable td{display:block;width:auto}
+  #mxCompare thead,#mxReadouts thead,#mxRegTable thead{display:none}
+  #mxCompare tr,#mxReadouts tr,#mxRegTable tr{border-bottom:1px solid var(--line);padding:6px 0}
+  #mxCompare td,#mxReadouts td,#mxRegTable td{border:0;padding:2px 0;text-align:left}
+  #mxCompare td:first-child,#mxReadouts td:first-child,#mxRegTable td:first-child{font-size:13px}
+  #mxCompare td[data-label]::before,#mxReadouts td[data-label]::before,#mxRegTable td[data-label]::before{
+    content:attr(data-label);display:block;font-size:9.5px;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--dim);margin-top:5px}
+  #mxReadouts table,#mxRegTable table{min-width:0}
+  /* No empty NOTE label when a row has no note. */
+  #mxReadouts td[data-label="Note"]:empty,#mxRegTable td[data-label="Note"]:empty{display:none}
 }
 /* ==========================================================================
    MISSION-CONTROL LAYER (immersive overhaul). The palette keeps the existing
@@ -595,6 +618,11 @@ footer .disclaimer{color:#c3d2e6;font-size:11.5px}
         <div class="tiny muted" id="saveMsg" style="margin-top:6px">The baseline is always in the chart. Up to three saved runs.</div>
         <canvas id="compareCanvas" width="900" height="340" style="margin-top:10px"></canvas>
         <div id="savedTable" style="margin-top:10px"></div>
+        <div class="mx-cmp-slot">
+          <div class="row between" style="margin:14px 0 6px"><h3 style="margin:0;font-size:13px">MXene skin + swap cartridge</h3><span class="pill">RC cases</span></div>
+          <div id="mxCompare"></div>
+          <div class="tiny muted" style="margin-top:6px">Bare touch and passive plate are the same model with the cartridge removed: no limiter, and no resistor. Values are live and use the controls in the MXene cartridge tab.</div>
+        </div>
         <div class="tiny muted" style="margin-top:6px">Bars are grouped by metric and each group has its own scale, printed under it. Whiskers are p5–p95 where the stored percentiles allow it. The ignition-margin group is drawn on a log scale so that a 10 000× margin does not flatten the others; the bar label is the real value.</div>
       </section>
       <section class="panel">
@@ -697,12 +725,6 @@ footer .disclaimer{color:#c3d2e6;font-size:11.5px}
         </div>
         <div id="mxWindow" style="margin-top:12px"></div>
         <div id="mxReadouts" style="margin-top:12px"></div>
-      </section>
-
-      <section class="panel">
-        <h2>Concept comparison</h2>
-        <div id="mxCompare"></div>
-        <div class="tiny muted" style="margin-top:6px">Bare touch and passive plate are the same model with the cartridge removed: no limiter, and no resistor. Values are live and use the controls above.</div>
       </section>
 
       <section class="panel">
@@ -6531,7 +6553,7 @@ function paintReadouts(r){
   ];
   var html = '<table><thead><tr><th>Quantity and formula</th><th>Value</th><th>Tag</th><th>Note</th></tr></thead><tbody>';
   for (var i = 0; i < rows.length; i++){
-    html += '<tr><td>' + rows[i][0] + '</td><td class="num">' + rows[i][1] + '</td><td>' + tag(rows[i][2]) + '</td><td class="tiny muted">' + rows[i][3] + '</td></tr>';
+    html += '<tr><td>' + rows[i][0] + '</td><td class="num" data-label="Value">' + rows[i][1] + '</td><td data-label="Tag">' + tag(rows[i][2]) + '</td><td class="tiny muted" data-label="Note">' + rows[i][3] + '</td></tr>';
   }
   html += '</tbody></table>';
   $('mxReadouts').innerHTML = html;
@@ -6550,17 +6572,17 @@ function paintCompare(r){
   var thisCls = r.level === 'fail' ? 'fail' : (r.level === 'target' ? '' : 'pass');
   var html = '<table><thead><tr><th>Concept</th><th>What happens</th><th>Numbers</th><th>Result</th></tr></thead><tbody>' +
     '<tr><td><b>Bare touch, no limiter</b></td>' +
-      '<td>The whole stored charge crosses the contact in one arc: no resistor, no plate.</td>' +
-      '<td class="num">' + fx(r.E, 3) + ' J released<br><span class="tiny muted">' + fx(r.sparkMultiple, 1) + '× a 20 mJ spark</span></td>' +
-      '<td class="fail">FAIL</td></tr>' +
+      '<td data-label="What happens">The whole stored charge crosses the contact in one arc: no resistor, no plate.</td>' +
+      '<td class="num" data-label="Numbers">' + fx(r.E, 3) + ' J released<br><span class="tiny muted">' + fx(r.sparkMultiple, 1) + '× a 20 mJ spark</span></td>' +
+      '<td class="fail" data-label="Result">FAIL</td></tr>' +
     '<tr><td><b>Passive plate only</b></td>' +
-      '<td>A neutral plate only shares charge. It takes Cp/(Cs+Cp) and has no path to drain it.</td>' +
-      '<td class="num">' + fx(r.share * 100, 2) + ' % per plate<br>' + fx(r.plates, 0) + ' plates needed<br><span class="tiny muted">no resistor = no drain</span></td>' +
-      '<td class="fail">FAIL</td></tr>' +
+      '<td data-label="What happens">A neutral plate only shares charge. It takes Cp/(Cs+Cp) and has no path to drain it.</td>' +
+      '<td class="num" data-label="Numbers">' + fx(r.share * 100, 2) + ' % per plate<br>' + fx(r.plates, 0) + ' plates needed<br><span class="tiny muted">no resistor = no drain</span></td>' +
+      '<td class="fail" data-label="Result">FAIL</td></tr>' +
     '<tr><td><b>This cartridge</b></td>' +
-      '<td>Plate plus a ' + (r.R >= 1e9 ? fx(r.R / 1e9, 2) + ' GΩ' : fx(r.R / 1e6, 1) + ' MΩ') + ' resistor drains the suit into the lander.</td>' +
-      '<td class="num">' + fx(r.peakI * 1000, 3) + ' mA peak<br>' + fx(r.settle, 2) + ' s settle<br>' + fx(r.mass, 2) + ' kg</td>' +
-      '<td class="' + thisCls + '">' + thisLabel + '</td></tr></tbody></table>';
+      '<td data-label="What happens">Plate plus a ' + (r.R >= 1e9 ? fx(r.R / 1e9, 2) + ' GΩ' : fx(r.R / 1e6, 1) + ' MΩ') + ' resistor drains the suit into the lander.</td>' +
+      '<td class="num" data-label="Numbers">' + fx(r.peakI * 1000, 3) + ' mA peak<br>' + fx(r.settle, 2) + ' s settle<br>' + fx(r.mass, 2) + ' kg</td>' +
+      '<td class="' + thisCls + '" data-label="Result">' + thisLabel + '</td></tr></tbody></table>';
   $('mxCompare').innerHTML = html;
 }
 function paintRegistry(r){
@@ -6602,7 +6624,7 @@ function paintRegistry(r){
   rows.push(['Mass', fx(r.mass, 3) + ' kg', 'D', 'Items + skin.']);
   var html = '<table><thead><tr><th>Value</th><th>Live value</th><th>Tag</th><th>Note</th></tr></thead><tbody>';
   for (var i = 0; i < rows.length; i++){
-    html += '<tr><td>' + rows[i][0] + '</td><td class="num">' + rows[i][1] + '</td><td>' + tag(rows[i][2]) + '</td><td class="tiny muted">' + rows[i][3] + '</td></tr>';
+    html += '<tr><td>' + rows[i][0] + '</td><td class="num" data-label="Value">' + rows[i][1] + '</td><td data-label="Tag">' + tag(rows[i][2]) + '</td><td class="tiny muted" data-label="Note">' + rows[i][3] + '</td></tr>';
   }
   html += '</tbody></table>';
   $('mxRegTable').innerHTML = html;
@@ -6614,6 +6636,9 @@ function prep(cv){
   var h = cv.dataset.logicalH ? parseInt(cv.dataset.logicalH, 10) : parseInt(cv.getAttribute('height'), 10);
   if (!cv.dataset.logicalH){ cv.dataset.logicalH = String(h); }
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  /* Pin the CSS height: without it the new bitmap height changes the element's
+     aspect ratio and the browser squashes the plot to fit the width. */
+  cv.style.height = h + 'px';
   var ctx = cv.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
@@ -6626,14 +6651,23 @@ function frame(ctx, w, h, pad, xOf, decadeY, yOf){
     var x = xOf(DECADES[i][0]);
     ctx.strokeStyle = '#16222f'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, h - pad.b); ctx.stroke();
-    ctx.fillStyle = '#7d8fa4'; ctx.fillText(DECADES[i][1], x + 2, h - pad.b + 13);
+    /* Keep the first and last time labels inside the canvas. */
+    ctx.textAlign = (i === 0) ? 'left' : (i === DECADES.length - 1 ? 'right' : 'center');
+    ctx.fillStyle = '#7d8fa4';
+    ctx.fillText(DECADES[i][1], i === 0 ? x + 2 : (i === DECADES.length - 1 ? x - 2 : x), h - pad.b + 13);
   }
+  ctx.font = '9px ui-monospace,monospace';
   for (var j = 0; j < decadeY.length; j++){
     var y = yOf(decadeY[j]);
     ctx.strokeStyle = '#16222f';
     ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
-    ctx.fillStyle = '#7d8fa4'; ctx.fillText(decadeY[j].toFixed(decadeY[j] >= 100 ? 0 : 2), 4, y + 3);
+    /* Right-align the value labels against the axis so nothing runs off the left edge. */
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#7d8fa4';
+    var n = Math.abs(decadeY[j]);
+    ctx.fillText(decadeY[j].toFixed(n >= 100 ? 0 : (n >= 1 ? 2 : 2)), pad.l - 5, y + 3);
   }
+  ctx.textAlign = 'left';
   ctx.strokeStyle = '#2b4157';
   ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, h - pad.b); ctx.lineTo(w - pad.r, h - pad.b); ctx.stroke();
   ctx.fillStyle = '#8ea1b6';
@@ -6643,20 +6677,23 @@ function drawPotential(r){
   var cv = $('mxPotential');
   if (!cv || !cv.clientWidth){ return; }
   var g = prep(cv), ctx = g.ctx, w = g.w, h = g.h;
-  var pad = {l:42, r:12, t:24, b:30};
+  var pad = {l:46, r:12, t:24, b:30};
   var yTop = Math.max(r.VL / 1000 * 1.4, r.V0 / 1000 * 0.02, 0.1);
   var yBot = -r.V0 / 1000;
   if (yTop <= yBot){ yTop = yBot + 1; }
   function X(t){ return pad.l + (Math.log10(t) + 3) / 5 * (w - pad.l - pad.r); }
   function Y(v){ return pad.t + (yTop - v) / (yTop - yBot) * (h - pad.t - pad.b); }
-  frame(ctx, w, h, pad, X, [yBot, yBot / 2, 0, yTop], Y);
+  /* Evenly spaced ticks: the lander line sits close to 0 kV, so fixed
+     quarter points keep every label apart on a narrow canvas. */
+  frame(ctx, w, h, pad, X, [0, yBot / 3, 2 * yBot / 3, yBot], Y);
   ctx.fillStyle = '#8ea1b6'; ctx.font = '10px ui-monospace,monospace';
   ctx.fillText('suit potential (kV)', 4, 12);
   /* lander line */
   var ly = Y(r.VL / 1000);
   ctx.strokeStyle = '#7ef0b0'; ctx.setLineDash([5, 3]); ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(pad.l, ly); ctx.lineTo(w - pad.r, ly); ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle = '#7ef0b0'; ctx.fillText('lander +100 V', pad.l + 4, Math.max(10, ly - 4));
+  /* Label under the dashed line, so the dashes do not cross the words. */
+  ctx.fillStyle = '#7ef0b0'; ctx.fillText('lander +100 V', pad.l + 4, Math.min(ly + 13, h - pad.b - 4));
   /* curve */
   ctx.beginPath();
   for (var i = 0; i <= 240; i++){
@@ -6674,19 +6711,26 @@ function drawPotential(r){
     var tx = Math.min(sx + 4, w - pad.r - 96);
     ctx.fillText('settle ' + fx(r.settle, 2) + ' s', tx, pad.t + 10);
   }
+  /* The curve is flat at the start voltage in the bottom-left corner, so the
+     label goes bottom-right, where the plot is empty. */
   ctx.fillStyle = '#5f7288'; ctx.font = '9px ui-monospace,monospace';
-  ctx.fillText('start ' + fx(r.V0 / 1000, 1) + ' kV', pad.l + 4, h - pad.b - 6);
+  ctx.textAlign = 'right';
+  ctx.fillText('start ' + fx(r.V0 / 1000, 1) + ' kV', w - pad.r - 4, h - pad.b - 6);
+  ctx.textAlign = 'left';
 }
 function drawCurrent(r){
   var cv = $('mxCurrent');
   if (!cv || !cv.clientWidth){ return; }
   var g = prep(cv), ctx = g.ctx, w = g.w, h = g.h;
-  var pad = {l:42, r:12, t:24, b:30};
+  var pad = {l:46, r:12, t:24, b:30};
   var peakmA = r.peakI * 1000;
   var yMax = Math.max(peakmA * 1.12, 1.05);
   function X(t){ return pad.l + (Math.log10(t) + 3) / 5 * (w - pad.l - pad.r); }
   function Y(v){ return pad.t + (yMax - v) / yMax * (h - pad.t - pad.b); }
-  frame(ctx, w, h, pad, X, [0, 0.2, 0.5, 1.0, yMax], Y);
+  var ticks = [0, 0.2, 0.5, 1.0];
+  /* Only add the axis top when it would not collide with the 1.0 mA label. */
+  if (yMax > 1.12){ ticks.push(yMax); }
+  frame(ctx, w, h, pad, X, ticks, Y);
   ctx.fillStyle = '#8ea1b6'; ctx.font = '10px ui-monospace,monospace';
   ctx.fillText('current (mA)', 4, 12);
   var lines = [[1.0, '#ff4d5e', '1.0 mA limit'], [0.2, '#ffb020', '0.2 mA target']];
@@ -6694,7 +6738,8 @@ function drawCurrent(r){
     var y = Y(lines[k][0]);
     ctx.strokeStyle = lines[k][1]; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = lines[k][1]; ctx.fillText(lines[k][2], w - pad.r - 78, y - 3);
+    /* Label on the left, above the line, so it cannot meet the settle or 30 s text. */
+    ctx.fillStyle = lines[k][1]; ctx.fillText(lines[k][2], pad.l + 4, y - 3);
   }
   ctx.beginPath();
   for (var i = 0; i <= 240; i++){
@@ -6708,13 +6753,14 @@ function drawCurrent(r){
     ctx.strokeStyle = '#ffb020'; ctx.setLineDash([2, 3]); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(sx, pad.t); ctx.lineTo(sx, h - pad.b); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = '#ffb020'; ctx.font = '9px ui-monospace,monospace';
-    ctx.fillText('settle ' + fx(r.settle, 2) + ' s', Math.min(sx + 3, w - pad.r - 90), pad.t + 21);
+    ctx.fillText('settle ' + fx(r.settle, 2) + ' s', Math.min(sx + 3, w - pad.r - 70), pad.t + 26);
   }
   var lx = X(30);
   ctx.strokeStyle = '#8ea1b6'; ctx.setLineDash([6, 4]); ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(lx, pad.t); ctx.lineTo(lx, h - pad.b); ctx.stroke(); ctx.setLineDash([]);
+  /* Bottom of the plot, where the curve has already settled. */
   ctx.fillStyle = '#8ea1b6'; ctx.font = '9px ui-monospace,monospace';
-  ctx.fillText('30 s limit', Math.min(lx + 3, w - pad.r - 55), pad.t + 10);
+  ctx.fillText('30 s limit', Math.min(lx + 3, w - pad.r - 50), h - pad.b - 6);
 }
 function renderSources(){
   var src = [
