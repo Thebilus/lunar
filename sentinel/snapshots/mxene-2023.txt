@@ -1,0 +1,12 @@
+SOURCE: Shankar et al. 2023, 2D Materials 10 044001, Ti3C2Tx MXene film stability (PMC10373437).
+URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC10373437/
+TYPE: extracted excerpt read by this project.
+
+EXCERPT (sheet resistance and aging):
+  Sheet resistance values reported include 0.37, 2.21 and 58.1 ohm/sq.
+  Resistance changed by a factor of 5 to 32 after 30 days of aging.
+
+WHY IT IS STORED:
+  It sets the measured upper bound on dissipative sheet resistance (58.1 ohm/sq).
+  The design range of interest (1e4 to 1e12 ohm/sq) is NOT measured, which is data
+  gap GAP-01 and a warning from the Sentinel, never a silent assumption.

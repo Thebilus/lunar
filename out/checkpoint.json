@@ -1,6 +1,6 @@
 {
  "round": 5,
- "time": "2026-12-09T09:19:22Z",
+ "time": "2026-12-10T02:02:44Z",
  "best": {
   "genes": [
    4888422.188845913,
@@ -41,8 +41,8 @@
  "history": [
   {
    "round": 1,
-   "time": "2026-12-09T09:18:11Z",
-   "seconds": 17.3,
+   "time": "2026-12-10T02:01:48Z",
+   "seconds": 13.6,
    "R_pess": 0.9829230230519929,
    "ci": [
     0.9786165877372173,
@@ -59,12 +59,15 @@
    "gate": true,
    "regressions": 1.0,
    "archive": 24,
-   "evals": 448
+   "evals": 448,
+   "seed": 20261210,
+   "n": 3072,
+   "prior": "pessimistic"
   },
   {
    "round": 2,
-   "time": "2026-12-09T09:18:27Z",
-   "seconds": 16.4,
+   "time": "2026-12-10T02:02:00Z",
+   "seconds": 12.6,
    "R_pess": 0.9835538235966365,
    "ci": [
     0.9789319755783353,
@@ -81,12 +84,15 @@
    "gate": true,
    "regressions": 1.0,
    "archive": 40,
-   "evals": 453
+   "evals": 453,
+   "seed": 20261211,
+   "n": 3072,
+   "prior": "pessimistic"
   },
   {
    "round": 3,
-   "time": "2026-12-09T09:18:43Z",
-   "seconds": 16.2,
+   "time": "2026-12-10T02:02:15Z",
+   "seconds": 14.6,
    "R_pess": 0.9812394737335863,
    "ci": [
     0.9766220760587013,
@@ -103,12 +109,15 @@
    "gate": true,
    "regressions": 1.0,
    "archive": 40,
-   "evals": 452
+   "evals": 452,
+   "seed": 20261212,
+   "n": 3072,
+   "prior": "pessimistic"
   },
   {
    "round": 4,
-   "time": "2026-12-09T09:19:02Z",
-   "seconds": 18.1,
+   "time": "2026-12-10T02:02:29Z",
+   "seconds": 14.1,
    "R_pess": 0.9796002794454453,
    "ci": [
     0.9755010804719998,
@@ -125,12 +134,15 @@
    "gate": true,
    "regressions": 1.0,
    "archive": 40,
-   "evals": 453
+   "evals": 453,
+   "seed": 20261213,
+   "n": 3072,
+   "prior": "pessimistic"
   },
   {
    "round": 5,
-   "time": "2026-12-09T09:19:22Z",
-   "seconds": 20.4,
+   "time": "2026-12-10T02:02:44Z",
+   "seconds": 15.4,
    "R_pess": 0.9786470257435286,
    "ci": [
     0.9752939161321154,
@@ -147,14 +159,17 @@
    "gate": true,
    "regressions": 1.0,
    "archive": 40,
-   "evals": 449
+   "evals": 449,
+   "seed": 20261214,
+   "n": 3072,
+   "prior": "pessimistic"
   }
  ],
  "mistakes": [
   {
    "id": "MISTAKE-000",
    "round": 1,
-   "time": "2026-12-09T09:18:06Z",
+   "time": "2026-12-10T02:01:44Z",
    "mask": 149,
    "topology": "skin+clamp+tether+reuse",
    "what": "bare-metal touch releases the whole 200 pF (no device in the path)",
@@ -172,7 +187,7 @@
   {
    "id": "MISTAKE-002",
    "round": 4,
-   "time": "2026-12-09T09:18:57Z",
+   "time": "2026-12-10T02:02:25Z",
    "mask": 29,
    "topology": "skin+clamp+uv+tether",
    "what": "single-discharge energy above the criterion",
@@ -198,7 +213,7 @@
   {
    "id": "MISTAKE-003",
    "round": 5,
-   "time": "2026-12-09T09:19:16Z",
+   "time": "2026-12-10T02:02:40Z",
    "mask": 29,
    "topology": "skin+clamp+uv+tether",
    "what": "single-discharge energy above the criterion",
@@ -310,7 +325,7 @@
   }
  ],
  "gate": {
-  "time": "2026-12-09T09:19:17Z",
+  "time": "2026-12-10T02:02:41Z",
   "round": 5,
   "passed": true,
   "results": [

@@ -143,7 +143,8 @@ class Forge:
             "mass": best_est["mass"], "mistakes": len(self.mistakes),
             "new_mistakes": found, "gate": gate.passed,
             "regressions": pass_rate, "archive": len(self.archive.items),
-            "evals": ev.count,
+            "evals": ev.count, "seed": self.opts["seed"] + rnd,
+            "n": self.opts["final_n"], "prior": "pessimistic",
         }
         self.history.append(line)
         self.save()
@@ -306,10 +307,20 @@ class Forge:
         ratio_crit = self.reg.value("E_crit") / e if e > 0 else float("inf")
         ratio_ign = self.reg.value("E_ign_lo") / e if e > 0 else float("inf")
         return ("round %2d | R_pess %5.1f%% [%.1f-%.1f] | E_dev %.2e J "
-                "(%.2fx below 100uJ, %.0fx below 9mJ) | %-18s | mistakes %d (+%d) | %.0fs"
+                "(%.2fx below 100uJ, %.0fx below 9mJ) | %-18s | mistakes %d (+%d) | "
+                "%.0fs | sentinel %s"
                 % (rnd, 100 * h["R_pess"], 100 * h["ci"][0], 100 * h["ci"][1], e,
                    ratio_crit, ratio_ign, h["topology"], h["mistakes"],
-                   h["new_mistakes"], h["seconds"]))
+                   h["new_mistakes"], h["seconds"], self.sentinel_verdict()))
+
+    @staticmethod
+    def sentinel_verdict():
+        """Read the supervisor's published verdict. The loop never writes it."""
+        try:
+            with open(os.path.join(OUT, "sentinel_last.json"), encoding="utf-8") as fh:
+                return json.load(fh).get("verdict", "none")
+        except Exception:
+            return "none"
 
     def should_stop(self):
         if os.path.exists(os.path.join(OUT, "STOP")):
@@ -335,6 +346,10 @@ class Forge:
             raise SystemExit("validation gate failed: the run is aborted, as required")
         while True:
             self.round_once()
+            if self.sentinel_verdict() == "RED":
+                raise SystemExit(
+                    "sentinel RED: the supervisor halted the run. See "
+                    "out/ROLLBACK_REQUEST.json and out/sentinel_ALERT.txt.")
             why = self.should_stop()
             if why:
                 print("STOPPED: %s" % why)

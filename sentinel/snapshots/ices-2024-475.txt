@@ -1,0 +1,10 @@
+SOURCE: Campbell et al. 2024, ICES-2024-475, "ESD in Spacesuits", NASA NTRS 20240006152.
+URL: https://ntrs.nasa.gov/api/citations/20240006152/downloads/ICES-2024-475%20-%20ESD%20in%20Spacesuits%20-%20Final.pdf
+TYPE: extracted excerpt read by this project, not the full document.
+
+EXCERPT (ignition context, oxygen-enriched test atmosphere):
+  Test atmosphere 16.5 psia, 100 % oxygen. Cotton textile ignited with 9 to 20 mJ.
+
+WHY IT IS STORED:
+  It is the lowest cited ignition energy for a suit-relevant textile. Every result
+  reports its margin to 9 mJ (the low end of this range).

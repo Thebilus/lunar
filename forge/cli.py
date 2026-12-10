@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 
 from . import estimate as est
 from . import model as md
@@ -20,6 +21,18 @@ OUT = os.path.join(ROOT, "out")
 DOCS = os.path.join(ROOT, "report")
 
 PHYSICS_REV = "forge-1.0"
+SENTINEL_LAST = os.path.join(OUT, "sentinel_last.json")
+SENTINEL_GREEN = os.path.join(ROOT, "sentinel", "state", "green.json")
+ROLLBACK = os.path.join(OUT, "ROLLBACK_REQUEST.json")
+
+
+def sentinel_verdict():
+    """Read the supervisor's published verdict. One-way: the Sentinel is never called."""
+    try:
+        with open(SENTINEL_LAST, encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:
+        return None
 
 
 def _opts(args):
@@ -89,6 +102,7 @@ def _payload(f, reg):
         "registry": reg.data_rows(), "tier_counts": reg.counts(),
         "registry_digest": reg.digest(), "data_gaps": reg.data_gaps,
         "registry_version": reg.version, "code_side": rep.CODE_SIDE,
+        "sentinel": rep.read_sentinel(),
         "E_crit": reg.value("E_crit"), "E_ign": reg.value("E_ign_lo"),
         "physics_rev": PHYSICS_REV,
         "seeds": "run %d, explore %d, final %d" % (f.opts["seed"], f.opts["explore_n"], f.opts["final_n"]),
@@ -120,6 +134,24 @@ def main(argv=None):
     cmd = argv[0]
     args = argv[1:]
 
+    if cmd == "rollback":
+        if "--yes" not in args:
+            print("rollback restores the last GREEN checkpoint from the Sentinel store.")
+            print("it overwrites out/checkpoint.json. Re-run with: forge rollback --yes")
+            return 1
+        if not os.path.exists(SENTINEL_GREEN):
+            print("no GREEN checkpoint from the Sentinel; nothing to restore")
+            return 1
+        with open(SENTINEL_GREEN, encoding="utf-8") as fh:
+            green = json.load(fh)
+        with open(os.path.join(OUT, "checkpoint.json"), "w", encoding="utf-8") as fh:
+            json.dump(green["checkpoint"], fh, indent=1)
+        with open(os.path.join(OUT, "ROLLBACK_APPLIED.json"), "w", encoding="utf-8") as fh:
+            json.dump({"time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                       "restored_round": green.get("round")}, fh, indent=1)
+        print("restored the GREEN checkpoint of round %s" % green.get("round"))
+        return 0
+
     if cmd == "stop":
         os.makedirs(OUT, exist_ok=True)
         with open(os.path.join(OUT, "STOP"), "w", encoding="utf-8") as fh:
@@ -129,6 +161,17 @@ def main(argv=None):
 
     reg = registry.load()
     opts = _opts(args)
+
+    rec = sentinel_verdict()
+    if rec:
+        print("sentinel: %s (round %s)" % (rec.get("verdict"), rec.get("round")))
+    if cmd == "run" and os.path.exists(ROLLBACK):
+        with open(ROLLBACK, encoding="utf-8") as fh:
+            rb = json.load(fh)
+        print("REFUSED: the Sentinel raised RED at round %s" % rb.get("round"))
+        print("  reason: %s" % rb.get("reason"))
+        print("  a human must review, then run: python3 forge.py rollback --yes")
+        return 1
 
     if cmd == "status":
         path = os.path.join(OUT, "checkpoint.json")

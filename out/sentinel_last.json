@@ -1,0 +1,95 @@
+{
+ "time": "2026-12-10T02:02:45Z",
+ "round": 5,
+ "verdict": "AMBER",
+ "audits": [
+  {
+   "id": "A0",
+   "name": "hash lock",
+   "status": "pass",
+   "detail": "charter and sentinel code match the lock"
+  },
+  {
+   "id": "A0b",
+   "name": "log chain",
+   "status": "pass",
+   "detail": "chain of 4 records is intact"
+  },
+  {
+   "id": "A1",
+   "name": "provenance",
+   "status": "pass",
+   "detail": "67 entries, 57 model keys, all inside range, no T3 basis (tiers A=42, T1=20, T2=5)"
+  },
+  {
+   "id": "A2",
+   "name": "citation integrity",
+   "status": "warn",
+   "detail": "4 stored snapshots match their hash and tokens; online check was not run (offline machine); 10 cited entries have no stored snapshot: eps0, e_charge, C_lander, A_suit, q_step, tau_dissipation_lit +4"
+  },
+  {
+   "id": "A3",
+   "name": "physics invariants",
+   "status": "pass",
+   "detail": "E_max 4.28e-05 J vs stored-energy bound 2.49e+01 J; RC energy balance 0.0008 % , C_sheet 7.30e-14 F"
+  },
+  {
+   "id": "A4",
+   "name": "regression",
+   "status": "pass",
+   "detail": "seed numbers reproduced; gate passed; Paschen min 327.0 V at 0.700 Torr cm; 2 permanent regression tests, 0 failed"
+  },
+  {
+   "id": "A5",
+   "name": "anti-gaming",
+   "status": "warn",
+   "detail": "R_sq 3.93e+06 ohm/sq is above the highest measured value 58.1 ohm/sq; the design rests on an unmeasured material (GAP-01)"
+  },
+  {
+   "id": "A6",
+   "name": "statistical hygiene",
+   "status": "pass",
+   "detail": "5 rounds, contiguous, intervals cover the point estimate"
+  },
+  {
+   "id": "A7",
+   "name": "charter drift",
+   "status": "pass",
+   "detail": "E_crit, the four NASA limits and the three priors match the charter"
+  },
+  {
+   "id": "A8",
+   "name": "claim language",
+   "status": "pass",
+   "detail": "no blocked claim outside a negation; 'model-conditional' is present"
+  },
+  {
+   "id": "A9",
+   "name": "progress",
+   "status": "warn",
+   "detail": "plateau: last 4 rounds moved R by less than 0.5 points"
+  }
+ ],
+ "reasons": [
+  "A2 citation integrity: 4 stored snapshots match their hash and tokens; online check was not run (offline machine); 10 cited entries have no stored snapshot: eps0, e_charge, C_lander, A_suit, q_step, tau_dissipation_lit +4",
+  "A5 anti-gaming: R_sq 3.93e+06 ohm/sq is above the highest measured value 58.1 ohm/sq; the design rests on an unmeasured material (GAP-01)",
+  "A9 progress: plateau: last 4 rounds moved R by less than 0.5 points"
+ ],
+ "advisory": [],
+ "metrics": {
+  "R_pess": 0.9786470257435286,
+  "Emax": 4.283238346631331e-05,
+  "mass": 4.127788508945738,
+  "seconds": 15.4,
+  "seed": 20261214,
+  "n": 3072,
+  "topology": "skin+clamp+uv+tether"
+ },
+ "hashes": {
+  "charter_sha256": "d3f3834c567cb2096249f481d781669c0248f6e3f1bc714f4aa1c79550523b8c",
+  "sentinel_py_sha256": "7bf07c21e90e47a4dfe23a379e5f622a52067f68435ab00856950893925a91bf"
+ },
+ "seq": 4,
+ "prev": "daf515c1ef07cab27d0a2345ae234466237edd6b6a8352bd2498d7f6729e0ef1",
+ "hash": "2597646e38bb92f8a3c6e443060fc5bcd3419a8ad145bc11086c9bcde85c3345"
+}

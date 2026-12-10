@@ -501,7 +501,65 @@ def build_html(payload):
         p.append("<li>%s</li>" % _esc(l))
     p.append("</ul>")
 
-    p.append("<h2>14. Reproducibility</h2>")
+    # Sentinel
+    sent = g.get("sentinel") or {}
+    p.append("<h2>14. Sentinel (independent supervisor)</h2>")
+    if sent.get("available"):
+        recs = sent["records"]
+        last = sent.get("last") or recs[-1]
+        p.append("<p>The Sentinel is a separate process and a separate codebase. It does not "
+                 "import the optimizer. It reads the registry, the checkpoint and this report, "
+                 "and it writes only its own files. One verdict is issued per round.</p>")
+        rows = [["%s" % r.get("round", "?"), _esc(r.get("time", "")),
+                 (r.get("verdict", "?"), "good" if r.get("verdict") == "GREEN" else
+                  ("warn" if r.get("verdict") == "AMBER" else "bad")),
+                 _esc(", ".join(a["id"] for a in r.get("audits", [])
+                              if a.get("status") == "fail") or "none"),
+                 _esc((r.get("reasons") or ["-"])[0])]
+                for r in recs[-12:]]
+        p.append(_table(["round", "time", "verdict", "failed audits", "first reason"], rows))
+        p.append("<p><b>Latest verdict: %s</b> at round %s. Hash lock %s. Log chain %s.</p>"
+                 % (_esc(last.get("verdict", "?")), _esc(last.get("round", "?")),
+                    _esc("verified" if any(a["id"] == "A0" and a["status"] == "pass"
+                                           for a in last.get("audits", [])) else "NOT verified"),
+                    _esc("verified" if any(a["id"] == "A0b" and a["status"] == "pass"
+                                           for a in last.get("audits", [])) else "NOT verified")))
+        if sent.get("rollback"):
+            rb = sent["rollback"]
+            p.append("<p class='bad'><b>Veto in force.</b> %s The last GREEN checkpoint is "
+                     "round %s and is stored by the Sentinel.</p>"
+                     % (_esc(rb.get("reason", "")), _esc(rb.get("roll_back_to_round"))))
+        p.append("<h3>Audits in the latest round</h3>")
+        rows = [[a["id"], _esc(a["name"]),
+                 (a["status"].upper(), "good" if a["status"] == "pass" else
+                  ("warn" if a["status"] == "warn" else "bad")),
+                 _esc(a["detail"])] for a in last.get("audits", [])]
+        p.append(_table(["id", "audit", "result", "detail"], rows))
+        vetoes = [r for r in recs if r.get("verdict") == "RED"]
+        p.append("<h3>Veto history</h3>")
+        if vetoes:
+            rows = [["%s" % r.get("round"), _esc(r.get("time", "")),
+                     _esc("; ".join(r.get("reasons", [])[:2]))] for r in vetoes]
+            p.append(_table(["round", "time", "reason"], rows))
+        else:
+            p.append("<p>No veto yet. %d verdicts recorded: %s.</p>"
+                     % (len(recs), _esc(", ".join("%s %d" % (v, sum(1 for r in recs if r.get("verdict") == v))
+                                                    for v in ("GREEN", "AMBER", "RED")))))
+        if last.get("advisory"):
+            p.append("<p class='small'><b>Advisory only, never decisive:</b> %s</p>"
+                     % _esc("; ".join(last["advisory"])))
+        p.append("<p class='small muted'>Charter version %s. The Sentinel does not decide "
+                 "whether the physics is right. It checks that the run follows the plan.</p>"
+                 % _esc(sent.get("charter_version", "n/a")))
+    else:
+        p.append("<p class='warn'>No Sentinel verdict is recorded for this run. Start it with "
+                 "<code>bin/sentinel watch</code> before the next round.</p>")
+    p.append("<h3>What the Sentinel cannot verify</h3><ul>")
+    for c in (sent.get("cannot_verify") or []):
+        p.append("<li>%s</li>" % _esc(c))
+    p.append("</ul>")
+
+    p.append("<h2>15. Reproducibility</h2>")
     p.append("<p class='small'>%s</p>" % _esc(g["repro"]))
     p.append("<footer>LunarGround-Forge. Engineering model, not flight-certified. "
              "No claimed proof, no claimed zero spark, no guarantee.</footer></main></body></html>")
@@ -572,6 +630,53 @@ REPRO = ("python3 forge.py run --hours H --resume ; python3 forge.py status ; "
          "python3 forge.py report --now ; python3 forge.py stop. Fixed seeds in every phase; "
          "checkpoint in out/checkpoint.json; full round log in out/rounds.csv; registry digest and "
          "physics revision printed above and in out/summary.json.")
+
+
+def read_sentinel(root=None):
+    """Read the supervisor's published log and latest verdict (read-only)."""
+    root = root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out = os.path.join(root, "out")
+    records = []
+    path = os.path.join(out, "sentinel_log.jsonl")
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    records.append(json.loads(line))
+                except Exception:
+                    records.append({"verdict": "BROKEN", "round": -1,
+                                    "reasons": ["unreadable log line"], "audits": []})
+    last = None
+    p2 = os.path.join(out, "sentinel_last.json")
+    if os.path.exists(p2):
+        try:
+            with open(p2, "r", encoding="utf-8") as fh:
+                last = json.load(fh)
+        except Exception:
+            last = None
+    rollback = None
+    p3 = os.path.join(out, "ROLLBACK_REQUEST.json")
+    if os.path.exists(p3):
+        try:
+            with open(p3, "r", encoding="utf-8") as fh:
+                rollback = json.load(fh)
+        except Exception:
+            rollback = None
+    charter = {}
+    cp = os.path.join(root, "sentinel", "charter.json")
+    if os.path.exists(cp):
+        try:
+            with open(cp, "r", encoding="utf-8") as fh:
+                charter = json.load(fh)
+        except Exception:
+            charter = {}
+    return {"available": bool(records), "records": records, "last": last,
+            "rollback": rollback,
+            "cannot_verify": charter.get("cannot_verify", []),
+            "charter_version": charter.get("charter_version", "n/a")}
 
 
 def write(payload, outdir, also=None):

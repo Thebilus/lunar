@@ -1,0 +1,54 @@
+[
+ {
+  "id": "ICES-2024-475",
+  "url": "https://ntrs.nasa.gov/api/citations/20240006152/downloads/ICES-2024-475%20-%20ESD%20in%20Spacesuits%20-%20Final.pdf",
+  "file": "ices-2024-475.txt",
+  "load_bearing": true,
+  "tokens": [
+   "9",
+   "20",
+   "mJ",
+   "16.5",
+   "psia",
+   "cotton"
+  ],
+  "note": "Lowest cited ignition energy. Stored as an extracted excerpt, not the full PDF.",
+  "sha256": "c3e64a54d30e2d9be8fac3c011c7059d4f77fe020a7a4251a693fda8f615bc34"
+ },
+ {
+  "id": "NASA-HDBK-4007",
+  "url": "https://standards.nasa.gov/sites/default/files/standards/NASA/B/0/2022-06-07-NASA-HDBK-4002B-Approved.pdf",
+  "file": "nasa-hdbk-4007.txt",
+  "load_bearing": true,
+  "tokens": [
+   "327",
+   "0.7",
+   "Torr"
+  ],
+  "note": "Paschen minimum of air, gate check V05.",
+  "sha256": "35d9d69952a089d07f493b83362bd2404cefb6c228fa08cc719417ef451c4061"
+ },
+ {
+  "id": "PMC10373437",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10373437/",
+  "file": "mxene-2023.txt",
+  "load_bearing": true,
+  "tokens": [
+   "0.37",
+   "2.21",
+   "58.1",
+   "ohm/sq"
+  ],
+  "note": "Measured sheet resistance of MXene films and 30-day aging.",
+  "sha256": "a3db55be63e0c3696d316c29c2cd846ae59cfdc0f2ce63da144946520b15d4b5"
+ },
+ {
+  "id": "LGC-challenge",
+  "url": "https://work.crowdplat.com/challenge/lunar-grounding-challenge",
+  "file": "lunar-grounding-challenge.txt",
+  "load_bearing": true,
+    "tokens": ["200 pF", "100 kV", "20 kg", "30 s", "1.0 mA", "Four EVAs"],
+  "note": "Design case and the NASA limits.",
+  "sha256": "bad19089b4d550bbff29f4af961d077af14d94f97471ae64a4e784e09b04512a"
+ }
+]
