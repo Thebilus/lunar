@@ -124,6 +124,38 @@ did **not** confirm the seed concept: a dissipative skin alone fails, because a 
 suit layer cannot stand off 100 kV, and a tether alone fails, because it bleeds only
 after contact. Preconditioning is what moves the answer.
 
+## Sentinel (independent supervisor)
+
+A separate process and a separate codebase. It does not import the optimizer, and
+it reads the registry, the checkpoint and the report read-only.
+
+```bash
+bin/sentinel watch &            # one verdict per round, in its own process
+bin/sentinel status             # latest verdict
+bin/sentinel audit --round 5    # audit one round by hand
+bin/sentinel verify             # hash lock, log chain, snapshots
+bin/sentinel lock --accept      # human re-lock after a charter edit
+python3 forge.py rollback --yes # restore the last GREEN checkpoint (human)
+```
+
+| file | role |
+|---|---|
+| `sentinel/charter.json` | the plan and vision: mission, six hard rules, limits, priors, seed numbers, claim wording, design bounds, human gates |
+| `sentinel/lock.json` | SHA-256 of the charter and of `sentinel.py`. A mismatch is RED before any audit |
+| `sentinel/snapshots/` | extracted source excerpts with their hashes and required tokens |
+| `out/sentinel_log.jsonl` | append-only, hash-chained verdict log |
+| `out/sentinel_last.json` | latest verdict, read by the loop for its progress line |
+| `sentinel/state/green.json` | copy of the last GREEN checkpoint |
+
+Nine audits run every round: provenance, citation integrity, physics invariants,
+regression, anti-gaming, statistical hygiene, charter drift, claim language and
+progress. A failed audit is RED; a warning is AMBER. RED writes
+`out/ROLLBACK_REQUEST.json` and stops the loop. The anomaly detector is advisory
+only. Changing `E_crit`, a NASA limit or the charter needs a human.
+
+The Sentinel cannot verify that the model matches real physics. It checks that the
+run follows the plan.
+
 ## Tests
 
 ```bash

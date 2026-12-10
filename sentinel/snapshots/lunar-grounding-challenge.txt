@@ -1,0 +1,11 @@
+SOURCE: NASA Tournament Lab, Lunar Grounding Challenge page.
+URL: https://work.crowdplat.com/challenge/lunar-grounding-challenge
+TYPE: extracted excerpt read by this project.
+
+EXCERPT (design case and limits):
+  Suit potential -100 kV or greater. Suit capacitance 200 pF.
+  Discharge current limit 1.0 mA (target 0.2 mA). Discharge time 30 s or less.
+  Hardware mass under 20 kg. Four EVAs over 10 days.
+
+WHY IT IS STORED:
+  These are the NASA limits and the design case that the model scores against.

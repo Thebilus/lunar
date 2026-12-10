@@ -1,0 +1,9 @@
+SOURCE: NASA-HDBK-4007 with Change 3, page 51 (spacecraft charging).
+URL: https://standards.nasa.gov/sites/default/files/standards/NASA/B/0/2022-06-07-NASA-HDBK-4002B-Approved.pdf
+TYPE: extracted excerpt read by this project.
+
+EXCERPT (Paschen minimum of air):
+  327 Vdc minimum breakdown at 0.7 Torr-cm.
+
+WHY IT IS STORED:
+  Validation gate check V05 reproduces this value from the Paschen fit.

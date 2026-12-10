@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+sentinel/state/
+out/sentinel.pid
+out/srv.log
+out/sentinel_watch.log

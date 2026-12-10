@@ -1,0 +1,6 @@
+{
+ "charter_sha256": "d3f3834c567cb2096249f481d781669c0248f6e3f1bc714f4aa1c79550523b8c",
+ "sentinel_py_sha256": "737b59d5c0138366766d2bab59d947d8a3c833920d4af08140c5bc2291fea61f",
+ "locked_at": "2026-12-10T02:05:15Z",
+ "note": "Human re-lock. Changing the charter or sentinel.py after this point raises RED until a human locks again."
+}

@@ -1,0 +1,7 @@
+#!/bin/sh
+# Independent supervisor. Run it in its own process:
+#   bin/sentinel watch &
+#   bin/sentinel status
+#   bin/sentinel audit --round 5
+#   bin/sentinel verify
+exec python3 "$(dirname "$0")/../sentinel/sentinel.py" "$@"

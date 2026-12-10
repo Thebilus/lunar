@@ -1,6 +1,6 @@
 round,R_pess,ci_lo,ci_hi,Emax,topology,mistakes,gate,seconds
-1,0.982923,0.978617,0.987134,3.457523e-05,skin+clamp+tether+reuse,1,True,17.3
-2,0.983554,0.978932,0.988177,2.970409e-05,skin+clamp+tether+reuse,1,True,16.4
-3,0.981239,0.976622,0.985835,2.679776e-05,skin+clamp+tether+reuse,1,True,16.2
-4,0.979600,0.975501,0.983735,4.228389e-05,skin+clamp+uv+tether,2,True,18.1
-5,0.978647,0.975294,0.981925,4.283238e-05,skin+clamp+uv+tether,3,True,20.4
+1,0.982923,0.978617,0.987134,3.457523e-05,skin+clamp+tether+reuse,1,True,13.6
+2,0.983554,0.978932,0.988177,2.970409e-05,skin+clamp+tether+reuse,1,True,12.6
+3,0.981239,0.976622,0.985835,2.679776e-05,skin+clamp+tether+reuse,1,True,14.6
+4,0.979600,0.975501,0.983735,4.228389e-05,skin+clamp+uv+tether,2,True,14.1
+5,0.978647,0.975294,0.981925,4.283238e-05,skin+clamp+uv+tether,3,True,15.4

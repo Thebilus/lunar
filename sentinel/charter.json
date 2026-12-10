@@ -1,0 +1,81 @@
+{
+ "charter_version": "1.0.0",
+ "owner": "human",
+ "edit_rule": "Only a human may edit this file. Any change changes its SHA-256 and the Sentinel raises RED until a human re-locks it.",
+ "mission": "Supervise LunarGround-Forge. Check that every round follows the plan: citable data, the spark criterion, the model-conditional robustness score, honest claims and reproducible numbers. The Sentinel has veto power and the optimizer can never import, modify or influence it.",
+ "hard_rules": [
+  "1. Every number that a result depends on has a data-registry entry with a tier. A T3 value or an unsourced value is never the sole basis of a result.",
+  "2. No value is used outside its registered range.",
+  "3. R is model-conditional. It is never called NASA's win probability or a real-world safety probability.",
+  "4. E_crit is 100 uJ. It is never loosened silently. A change needs a human gate.",
+  "5. Every reported number comes from a computed output with a fixed seed. Failed runs are recorded too.",
+  "6. No claim may say proven, zero spark or guaranteed."
+ ],
+ "criteria": {
+  "E_crit": 0.0001,
+  "I_limit": 0.001,
+  "I_target": 0.0002,
+  "t_discharge": 30.0,
+  "m_limit": 20.0,
+  "n_eva": 4
+ },
+ "ignition": {
+  "E_ign_lo": 0.009,
+  "note": "Lowest cited ignition energy for a suit-relevant textile: cotton in 100 % O2 at 16.5 psia (ICES-2024-475). Every result reports its margin to this value."
+ },
+ "objectives": {
+  "R": "Fraction of the registered uncertainty in which E_max <= E_crit and every NASA limit holds.",
+  "priors": ["pessimistic", "nominal", "optimistic"],
+  "headline": "pessimistic",
+  "show_all_three": true
+ },
+ "seed_numbers": {
+  "E_200pF_100kV_J": 1.0,
+  "E_5pF_100kV_J": 0.025,
+  "C_sheet_100nm_1Gohm_sq_F": 1.2566370614359173e-15,
+  "E_sheet_100nm_1Gohm_sq_100kV_J": 6.283185307179587e-06,
+  "Paschen_Vmin_air_V": 327.0,
+  "Paschen_pd_min_air_Torr_cm": 0.7
+ },
+ "claim_language": {
+  "blocked": ["proven", "zero spark", "guaranteed", "guarantee"],
+  "required": ["model-conditional"]
+ },
+ "design_limits": {
+  "R_series_ohm": [100000.0, 1000000000000.0],
+  "R_sq_ohm_sq": [10000.0, 1000000000000.0],
+  "t_s_m": [2e-08, 0.002],
+  "D_layer_m": [0.001, 0.05],
+  "d_clamp_m": [1e-05, 0.001],
+  "r_tip_m": [0.0002, 0.01],
+  "V_clamp_V": [100.0, 10000.0],
+  "P_uv_W": [0.0, 3.0],
+  "L_wand_m": [0.3, 2.5],
+  "n_cart": [1.0, 6.0]
+ },
+ "material_limits": {
+  "R_sq_measured_max_ohm_sq": 58.1,
+  "note": "Highest sheet resistance measured in the MXene source. A design above it rests on an unmeasured material, so the Sentinel warns and names GAP-01. It does not veto, because that bet is the stated concept."
+ },
+ "too_good_to_be_true": {
+  "factor": 10.0,
+  "action": "A headline R or worst-case energy that improves by more than this factor in one round needs re-verification with a different solver, seed and sample set in out/reverify.json."
+ },
+ "stop_conditions": ["time budget", "stop file", "statistical plateau (never a threshold stop)"],
+ "human_gates": [
+  "change E_crit",
+  "change any NASA limit",
+  "add a new data tier",
+  "assume that lander-side hardware is allowed",
+  "adopt a Sentinel advisory flag as a rule"
+ ],
+ "audits": ["A1 provenance", "A2 citation integrity", "A3 physics invariants", "A4 regression",
+            "A5 anti-gaming", "A6 statistical hygiene", "A7 charter drift", "A8 claim language",
+            "A9 progress"],
+ "cannot_verify": [
+  "that the model matches real physics (no suited-astronaut measurement at 100 kV exists)",
+  "that a cited paper says what the excerpt says, beyond the stored excerpt hash and token check",
+  "that a URL resolves when the machine is offline",
+  "that a human-factors rate is right (no data exist)"
+ ]
+}
