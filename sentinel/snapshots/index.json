@@ -13,7 +13,11 @@
    "cotton"
   ],
   "note": "Lowest cited ignition energy. Stored as an extracted excerpt, not the full PDF.",
-  "sha256": "c3e64a54d30e2d9be8fac3c011c7059d4f77fe020a7a4251a693fda8f615bc34"
+  "sha256": "c3e64a54d30e2d9be8fac3c011c7059d4f77fe020a7a4251a693fda8f615bc34",
+  "entries": [
+   "E_ign_lo",
+   "E_spark_train_max"
+  ]
  },
  {
   "id": "NASA-HDBK-4007",
@@ -26,7 +30,11 @@
    "Torr"
   ],
   "note": "Paschen minimum of air, gate check V05.",
-  "sha256": "35d9d69952a089d07f493b83362bd2404cefb6c228fa08cc719417ef451c4061"
+  "sha256": "35d9d69952a089d07f493b83362bd2404cefb6c228fa08cc719417ef451c4061",
+  "entries": [
+   "Paschen_Vmin_air",
+   "Paschen_pd_min_air"
+  ]
  },
  {
   "id": "PMC10373437",
@@ -40,15 +48,93 @@
    "ohm/sq"
   ],
   "note": "Measured sheet resistance of MXene films and 30-day aging.",
-  "sha256": "a3db55be63e0c3696d316c29c2cd846ae59cfdc0f2ce63da144946520b15d4b5"
+  "sha256": "a3db55be63e0c3696d316c29c2cd846ae59cfdc0f2ce63da144946520b15d4b5",
+  "entries": [
+   "f_age",
+   "R_sq_min"
+  ]
  },
  {
   "id": "LGC-challenge",
   "url": "https://work.crowdplat.com/challenge/lunar-grounding-challenge",
   "file": "lunar-grounding-challenge.txt",
   "load_bearing": true,
-    "tokens": ["200 pF", "100 kV", "20 kg", "30 s", "1.0 mA", "Four EVAs"],
+  "tokens": [
+   "200 pF",
+   "100 kV",
+   "20 kg",
+   "30 s",
+   "1.0 mA",
+   "Four EVAs"
+  ],
   "note": "Design case and the NASA limits.",
-  "sha256": "bad19089b4d550bbff29f4af961d077af14d94f97471ae64a4e784e09b04512a"
+  "sha256": "bad19089b4d550bbff29f4af961d077af14d94f97471ae64a4e784e09b04512a",
+  "entries": [
+   "I_limit",
+   "I_target",
+   "t_discharge",
+   "m_limit",
+   "n_eva",
+   "V_suit_design",
+   "V_lander",
+   "C_suit",
+   "g_lunar",
+   "T_op_lo",
+   "T_op_hi",
+   "f_dust",
+   "mass_ev_budget"
+  ]
+ },
+ {
+  "id": "Buhler-ESA-2024",
+  "url": "https://ntrs.nasa.gov/api/citations/20240006930/downloads/Buhler%20presentation%20ESA%202024v2.pdf",
+  "file": "buhler-2024-capacitance.txt",
+  "load_bearing": true,
+  "entries": [
+   "C_lander"
+  ],
+  "tokens": [
+   "100*D",
+   "pF",
+   "meters"
+  ],
+  "note": "Capacitance scaling C ~ 100 pF per metre of object size, the basis of C_lander.",
+  "source_kind": "primary",
+  "sha256": "8ada242128272f1753a92d6bad35dd7a1b0eab45911273e423b112c1919aec7c"
+ },
+ {
+  "id": "Jackson-2012",
+  "url": "https://ntrs.nasa.gov/api/citations/20120012578/downloads/20120012578.pdf",
+  "file": "jackson-2012-area.txt",
+  "load_bearing": true,
+  "entries": [
+   "A_suit"
+  ],
+  "tokens": [
+   "astronaut body radius",
+   "collecting area",
+   "1.2 m^2"
+  ],
+  "note": "Plasma-collecting area A ~ 1.2 m^2 for a suited astronaut. OCR excerpt plus a hand reading.",
+  "source_kind": "primary",
+  "sha256": "512f8eacbadeb0b9cdcd95cb58d6433c8a72ed8811f32064c281bb5cd8c0042f"
+ },
+ {
+  "id": "Chen-2016-townsend",
+  "url": "https://www.wiley.com/en-us/Principles+of+Plasma+Discharges+and+Materials+Processing%2C+2nd+Edition-p-9780471720010",
+  "file": "chen-2016-townsend.txt",
+  "load_bearing": true,
+  "entries": [
+   "Paschen_A_air"
+  ],
+  "tokens": [
+   "15",
+   "365",
+   "1/cm Torr",
+   "Air"
+  ],
+  "note": "Cross-check, not the registry's primary source: Table 4.1 gives A = 15 1/cm Torr, B = 365 V/cm Torr for air. Lieberman 2005 could not be opened here.",
+  "source_kind": "cross-check",
+  "sha256": "dc29c3bdb31905084fb2442bfa1040e9a4bb050905831226af41c91ccc68ba8f"
  }
 ]

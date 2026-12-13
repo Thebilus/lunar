@@ -1,5 +1,5 @@
 {
- "charter_version": "1.0.0",
+ "charter_version": "1.3.0",
  "owner": "human",
  "edit_rule": "Only a human may edit this file. Any change changes its SHA-256 and the Sentinel raises RED until a human re-locks it.",
  "mission": "Supervise LunarGround-Forge. Check that every round follows the plan: citable data, the spark criterion, the model-conditional robustness score, honest claims and reproducible numbers. The Sentinel has veto power and the optimizer can never import, modify or influence it.",
@@ -41,6 +41,12 @@
   "blocked": ["proven", "zero spark", "guaranteed", "guarantee"],
   "required": ["model-conditional"]
  },
+ "citations": {
+  "load_bearing_rule": "A cited entry is load-bearing when a pass/fail test or a headline number reads it: a criterion or NASA limit, or a key in the Sentinel's model-key list. A missing snapshot for such an entry is a warning. A missing snapshot for any other cited entry is coverage only, and A2 reports it without a warning.",
+  "exact_constants": ["eps0", "e_charge"],
+  "exact_constant_note": "Fixed by the 2019 SI definition, range lo == hi. No reading of a source can change a decision, so a missing snapshot is coverage only.",
+  "snapshot_match": "A snapshot covers an entry when the index item lists the entry id in 'entries', or when its URL equals the entry's source URL."
+ },
  "design_limits": {
   "R_series_ohm": [100000.0, 1000000000000.0],
   "R_sq_ohm_sq": [10000.0, 1000000000000.0],
@@ -55,11 +61,16 @@
  },
  "material_limits": {
   "R_sq_measured_max_ohm_sq": 58.1,
-  "note": "Highest sheet resistance measured in the MXene source. A design above it rests on an unmeasured material, so the Sentinel warns and names GAP-01. It does not veto, because that bet is the stated concept."
+  "advisory": true,
+  "note": "Highest sheet resistance measured in the MXene source. A design above it rests on an unmeasured material. The Sentinel records that as an advisory flag in every verdict record and names GAP-01 in the report. It is not a warning and it does not change the verdict, because the human owner accepted this bet as the stated concept (decision of 2026-12-12)."
  },
  "too_good_to_be_true": {
   "factor": 10.0,
   "action": "A headline R or worst-case energy that improves by more than this factor in one round needs re-verification with a different solver, seed and sample set in out/reverify.json."
+ },
+ "progress": {
+  "plateau_advisory": true,
+  "note": "A search that converges stops gaining R. The plateau is the normal end of the run, not a fault. The loop still stops on it (forge/rounds.py should_stop), but A9 records it as an advisory flag, not a warning, so a converged run can reach GREEN (decision of 2026-12-13). A fall of R from its peak stays a warning or a failure and is not covered by this advisory."
  },
  "stop_conditions": ["time budget", "stop file", "statistical plateau (never a threshold stop)"],
  "human_gates": [
@@ -67,7 +78,8 @@
   "change any NASA limit",
   "add a new data tier",
   "assume that lander-side hardware is allowed",
-  "adopt a Sentinel advisory flag as a rule"
+  "adopt a Sentinel advisory flag as a rule",
+  "remove or weaken a stop condition"
  ],
  "audits": ["A1 provenance", "A2 citation integrity", "A3 physics invariants", "A4 regression",
             "A5 anti-gaming", "A6 statistical hygiene", "A7 charter drift", "A8 claim language",

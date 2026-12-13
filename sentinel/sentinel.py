@@ -296,19 +296,34 @@ def a1_provenance(ctx):
                    ", ".join("%s=%d" % kv for kv in sorted(tiers.items()))))
 
 
+def _load_bearing_ids(charter):
+    """Entries that a pass/fail test or a headline number reads.
+
+    The definition is in the charter (citations.load_bearing_rule). The Sentinel
+    holds its own model-key list, so a key the optimizer starts to read becomes
+    load-bearing here without a code change in the optimizer.
+    """
+    exact = set((charter.get("citations") or {}).get("exact_constants") or [])
+    keys = set(MODEL_KEYS) | set((charter.get("criteria") or {}).keys())
+    keys.add("E_ign_lo")
+    return set(k for k in keys if k not in exact)
+
+
 def a2_citations(ctx):
     index = _read_json(os.path.join(SNAP, "index.json"), [])
-    reg = ctx["reg"]
+    reg, charter = ctx["reg"], ctx["charter"]
     if not index:
         return _res("A2", "citation integrity", FAIL, "snapshot index missing")
-    bad, covered, coverage_note = [], {}, []
+    bad, covered, by_url = [], set(), {}
     for item in index:
         path = os.path.join(SNAP, item["file"])
         if not os.path.exists(path):
             bad.append("%s: snapshot file missing" % item["id"])
             continue
         digest = _sha256_file(path)
-        covered[item["url"]] = item["id"]
+        covered.update(item.get("entries") or [])
+        if item.get("url"):
+            by_url[item["url"]] = item["id"]
         if digest != item.get("sha256", digest):
             bad.append("%s: snapshot hash changed" % item["id"])
         text = _read_text(path)
@@ -316,27 +331,32 @@ def a2_citations(ctx):
         if missing:
             bad.append("%s: token(s) not in snapshot: %s"
                        % (item["id"], ", ".join(missing)))
-    # Citations that the registry uses but that have no stored snapshot.
-    no_snap = []
-    for e in reg.get("entries", []):
-        if e.get("tier") in ("T1", "T2"):
-            url = (e.get("source") or {}).get("url") or ""
-            if not url:
-                continue
-            if url not in covered:
-                no_snap.append(e["id"])
-    if no_snap:
-        coverage_note.append("%d cited entries have no stored snapshot: %s"
-                             % (len(no_snap), ", ".join(no_snap[:6]) +
-                                (" +%d" % (len(no_snap) - 6) if len(no_snap) > 6 else "")))
+    # Cited entries with no stored snapshot, split into load-bearing and the rest.
+    load_bearing = _load_bearing_ids(charter)
+    cited = [e for e in reg.get("entries", [])
+             if e.get("tier") in ("T1", "T2")
+             and ((e.get("source") or {}).get("url") or "")]
+    no_snap = [e["id"] for e in cited
+               if e.get("id") not in covered
+               and (e["source"]["url"] not in by_url)]
+    bare = [i for i in no_snap if i in load_bearing]
+    coverage_only = [i for i in no_snap if i not in load_bearing]
     online_note = ("online check was not run (offline machine)" if not ctx["online"]
                    else "online resolution not implemented for this build")
     if bad:
         return _res("A2", "citation integrity", FAIL, "; ".join(bad[:5]))
-    status = WARN if no_snap else OK
-    detail = ("%d stored snapshots match their hash and tokens; %s; %s"
-              % (len(index), online_note, "; ".join(coverage_note) or "all cited URLs covered"))
-    return _res("A2", "citation integrity", status, detail)
+    parts = ["%d stored snapshots match their hash and tokens" % len(index),
+             online_note,
+             "%d of %d cited entries have a snapshot" % (len(cited) - len(no_snap), len(cited))]
+    if coverage_only:
+        parts.append("no snapshot, not load-bearing (coverage only): %s"
+                     % (", ".join(coverage_only[:6]) +
+                        (" +%d" % (len(coverage_only) - 6) if len(coverage_only) > 6 else "")))
+    if bare:
+        parts.append("LOAD-BEARING without a snapshot: %s"
+                     % (", ".join(bare[:6]) +
+                        (" +%d" % (len(bare) - 6) if len(bare) > 6 else "")))
+    return _res("A2", "citation integrity", WARN if bare else OK, "; ".join(parts))
 
 
 def a3_physics(ctx):
@@ -476,11 +496,14 @@ def a5_anti_gaming(ctx):
     mask = int(best.get("mask", 0))
     if not (0 <= mask <= 255):
         problems.append("topology mask %d is not a byte" % mask)
+    # The material bet is the stated concept, so the charter makes it an advisory
+    # flag (decision of 2026-12-12). It stays in the record and in the report.
+    notes = []
     measured = float(charter.get("material_limits", {}).get(
         "R_sq_measured_max_ohm_sq", 58.1))
     if float(best.get("R_sq_ohm_sq", 0)) > measured:
-        warns.append("R_sq %.2e ohm/sq is above the highest measured value %.1f ohm/sq; "
-                     "the design rests on an unmeasured material (GAP-01)"
+        notes.append("material advisory: R_sq %.2e ohm/sq is above the measured "
+                     "%.1f ohm/sq (GAP-01)"
                      % (float(best["R_sq_ohm_sq"]), measured))
     # Too-good-to-be-true: a >10x jump in one round needs independent re-verification.
     h = ckpt.get("history") or []
@@ -508,9 +531,10 @@ def a5_anti_gaming(ctx):
             warns.append("%s, re-verified with %s" % (need, rv.get("method")))
     if problems:
         return _res("A5", "anti-gaming", FAIL, "; ".join(problems[:4]))
-    return _res("A5", "anti-gaming", WARN if warns else OK,
-                "; ".join(warns) if warns else
-                "design inside physical bounds; no unverified jump")
+    detail = "; ".join(warns) if warns else "design inside physical bounds; no unverified jump"
+    if notes:
+        detail += "; " + "; ".join(notes)
+    return _res("A5", "anti-gaming", WARN if warns else OK, detail)
 
 
 def a6_statistics(ctx):
@@ -623,9 +647,18 @@ def a9_progress(ctx):
         problems.append("headline R fell %.1f points from its peak" % (100 * drop))
     elif drop > 0.01:
         warns.append("headline R fell %.1f points from its peak" % (100 * drop))
+    # A plateau is the normal end of a converged search, so the charter makes it
+    # an advisory flag (decision of 2026-12-13). The loop stop condition in
+    # forge/rounds.py still holds; only the verdict effect changes.
+    notes = []
     recent = rs[-4:] if len(rs) >= 4 else rs
+    plateau_adv = bool((charter.get("progress") or {}).get("plateau_advisory", False))
     if len(recent) >= 4 and max(recent) - min(recent) < 0.005:
-        warns.append("plateau: last %d rounds moved R by less than 0.5 points" % len(recent))
+        msg = "plateau: last %d rounds moved R by less than 0.5 points" % len(recent)
+        if plateau_adv:
+            notes.append(msg)
+        else:
+            warns.append(msg)
     secs = [float(x.get("seconds", 0)) for x in h]
     med = _med(secs)
     if med > 0 and secs[-1] > max(6 * med, 120):
@@ -633,8 +666,9 @@ def a9_progress(ctx):
                      % (secs[-1], med))
     if problems:
         return _res("A9", "progress", FAIL, "; ".join(problems[:3]))
+    parts = warns + ["plateau advisory: " + n for n in notes]
     return _res("A9", "progress", WARN if warns else OK,
-                "; ".join(warns) if warns else
+                "; ".join(parts) if parts else
                 "no stall, no runaway compute, total %.0f s" % sum(secs))
 
 
@@ -645,6 +679,38 @@ AUDITS = [a1_provenance, a2_citations, a3_physics, a4_regression, a5_anti_gaming
 # --------------------------------------------------------------------------- #
 # Advisory anomaly detector (never decisive)
 # --------------------------------------------------------------------------- #
+
+def material_advisory(ctx):
+    """The stated concept bets on an unmeasured material. The charter makes that
+    an advisory flag, so it is published but never changes the verdict."""
+    best = (ctx["ckpt"].get("best") or {}).get("spec") or {}
+    if not best:
+        return []
+    measured = float((ctx["charter"].get("material_limits") or {}).get(
+        "R_sq_measured_max_ohm_sq", 58.1))
+    rsq = float(best.get("R_sq_ohm_sq", 0) or 0)
+    if rsq > measured:
+        return ["R_sq %.2e ohm/sq is above the highest measured value %.1f ohm/sq; "
+                "the design rests on an unmeasured material (GAP-01)" % (rsq, measured)]
+    return []
+
+
+def plateau_advisory(ctx):
+    """A converged search plateaus. The charter makes that an advisory flag, so it
+    is published but never changes the verdict. The loop stop condition stands."""
+    charter = ctx["charter"]
+    if not bool((charter.get("progress") or {}).get("plateau_advisory", False)):
+        return []
+    rs = [float(x.get("R_pess", 0) or 0) for x in (ctx["ckpt"].get("history") or [])]
+    if len(rs) < 4:
+        return []
+    recent = rs[-4:]
+    if max(recent) - min(recent) < 0.005:
+        return ["the search reached a plateau: rounds %d to %d moved R by less than "
+                "0.5 points; the loop stop condition still applies, so this is an "
+                "advisory and not a warning" % (len(rs) - 3, len(rs))]
+    return []
+
 
 def anomaly_flags(ctx):
     h = ctx["ckpt"].get("history") or []
@@ -690,7 +756,7 @@ def run_round_audit(round_no, online=False, forced_reason=None):
         if h:
             metrics = {k: h[-1].get(k) for k in ("R_pess", "Emax", "mass", "seconds",
                                                  "seed", "n", "topology")}
-        flags = anomaly_flags(ctx)
+        flags = anomaly_flags(ctx) + material_advisory(ctx) + plateau_advisory(ctx)
     else:
         flags = []
 

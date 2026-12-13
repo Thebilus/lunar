@@ -99,6 +99,66 @@ class TestAudit(unittest.TestCase):
             self.assertIn(want, ids)
         self.assertTrue(rec["hash"])
 
+    def _last(self):
+        with open(os.path.join(self.dir, "out", "sentinel_last.json"),
+                  encoding="utf-8") as fh:
+            return json.load(fh)
+
+    def _a2(self, rec):
+        return [a for a in rec["audits"] if a["id"] == "A2"][0]
+
+    def test_a2_passes_when_only_non_load_bearing_citations_lack_a_snapshot(self):
+        self._run("audit", "--round", "1")
+        a2 = self._a2(self._last())
+        self.assertEqual(a2["status"], "pass", a2["detail"])
+        self.assertIn("coverage only", a2["detail"])
+
+    def test_a2_warns_when_a_load_bearing_citation_lacks_a_snapshot(self):
+        p = os.path.join(self.dir, "sentinel", "snapshots", "index.json")
+        with open(p, encoding="utf-8") as fh:
+            index = json.load(fh)
+        index = [i for i in index if "C_lander" not in (i.get("entries") or [])]
+        with open(p, "w", encoding="utf-8") as fh:
+            json.dump(index, fh, indent=1)
+        self._run("audit", "--round", "1")
+        a2 = self._a2(self._last())
+        self.assertEqual(a2["status"], "warn", a2["detail"])
+        self.assertIn("C_lander", a2["detail"])
+
+    def test_material_bet_is_an_advisory_not_a_warning(self):
+        self._run("audit", "--round", "1")
+        rec = self._last()
+        a5 = [a for a in rec["audits"] if a["id"] == "A5"][0]
+        self.assertEqual(a5["status"], "pass", a5["detail"])
+        self.assertIn("material advisory", a5["detail"])
+        self.assertTrue(any("GAP-01" in f for f in rec.get("advisory") or []),
+                        rec.get("advisory"))
+
+    def test_plateau_is_an_advisory_not_a_warning(self):
+        p = os.path.join(self.dir, "out", "checkpoint.json")
+        with open(p, encoding="utf-8") as fh:
+            ckpt = json.load(fh)
+        h = ckpt["history"]
+        last = dict(h[-1])
+        # Fill the history to four rounds with a flat R, so A9 sees a plateau.
+        while len(ckpt["history"]) < 4:
+            nxt = dict(last)
+            nxt["round"] = len(ckpt["history"]) + 1
+            nxt["R_pess"] = h[0]["R_pess"]
+            nxt["ci"] = list(h[0]["ci"])
+            nxt["seed"] = int(last.get("seed", 0)) + 1
+            ckpt["history"].append(nxt)
+        with open(p, "w", encoding="utf-8") as fh:
+            json.dump(ckpt, fh, indent=1)
+        self._run("audit", "--round", "4")
+        rec = self._last()
+        a9 = [a for a in rec["audits"] if a["id"] == "A9"][0]
+        self.assertEqual(a9["status"], "pass", a9["detail"])
+        self.assertIn("plateau advisory", a9["detail"])
+        self.assertEqual(rec["verdict"], "GREEN", rec["reasons"])
+        self.assertTrue(any("plateau" in f for f in rec.get("advisory") or []),
+                        rec.get("advisory"))
+
     def test_verify_still_ok_after_append(self):
         self._run("audit", "--round", "1")
         r = self._run("verify")

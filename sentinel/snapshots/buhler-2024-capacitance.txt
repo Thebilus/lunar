@@ -1,0 +1,13 @@
+SOURCE: Buhler, C. R. 2024, "Mitigating Electrostatics on the Moon", ESA 2024
+presentation, NASA NTRS 20240006930, slide 8.
+URL: https://ntrs.nasa.gov/api/citations/20240006930/downloads/Buhler%20presentation%20ESA%202024v2.pdf
+TYPE: extracted excerpt read by this project, not the full document.
+
+EXCERPT (slide 8, slide text as printed):
+  What if an astronaut touches this?
+  Capacitance ~ 100*D in pF
+  (where D is in meters)
+
+WHY IT IS STORED:
+  It is the scaling behind C_lander = 4e-10 F for a 4 m lander. The registry keeps
+  the range 1e-10 to 2e-9 F around it.

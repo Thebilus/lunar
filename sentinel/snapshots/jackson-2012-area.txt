@@ -1,0 +1,17 @@
+SOURCE: Jackson, T. L.; Farrell, W. M.; Zimmerman, M. I. 2012, "The discharging of
+roving objects in the lunar polar environment", NASA NTRS 20120012578,
+equivalent-circuit section, PDF page 5.
+URL: https://ntrs.nasa.gov/api/citations/20120012578/downloads/20120012578.pdf
+TYPE: extracted excerpt (PDF text layer, OCR) read by this project, not the full document.
+
+EXCERPT (PDF text as extracted, OCR errors kept):
+  The astronaut body radius is assumed to be r - I . Ill, making C - I oopr, and
+  the plasma current coll ecting area is thus A - 12 m2.
+
+READING (the OCR letters that are digits, put back by hand):
+  The astronaut body radius is assumed to be r ~ 1 m, making C ~ 100 pF, and the
+  plasma current collecting area is thus A ~ 1.2 m^2.
+
+WHY IT IS STORED:
+  It is the source of A_suit = 1.2 m^2, the plasma-collecting area. The upper bound
+  2.5 m^2 is the project's own coating-area assumption, not a measured value.

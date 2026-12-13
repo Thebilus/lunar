@@ -1,0 +1,19 @@
+SOURCE: Chen, Y. 2016, "Electrical breakdown of gases in subatmospheric pressure",
+Auburn University thesis, Table 4.1, PDF page 24.
+URL: https://etd.auburn.edu/bitstream/handle/10415/5207/Chen_Thesis%205.13.2016.pdf?sequence=2
+TYPE: extracted excerpt (PDF text layer) read by this project, not the full document.
+STATUS: cross-check only. The registry cites Lieberman and Lichtenberg 2005 for
+this value, and that book could not be opened here.
+
+EXCERPT (Table 4.1, text as extracted):
+  Table 4.1 Numerical Parameters A and B of Townsend Coefficient a
+  Gas   A, 1/cm Torr   B, V/cm Torr
+  Air   15             365
+  N2    10             310
+  He    3              34
+  Ar    12             180
+
+WHY IT IS STORED:
+  It is a readable source for the air values that the registry holds
+  (Paschen_A_air = 15 1/cm Torr, B = 365 V/cm Torr). It does not prove that the
+  registry's primary source says the same.
