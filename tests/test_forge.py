@@ -5,6 +5,8 @@ prove the pieces the gate does not cover (determinism, persistence, reporting,
 search improvement, and the invariants the report relies on).
 """
 
+import contextlib
+import io
 import json
 import math
 import os
@@ -215,6 +217,42 @@ class TestPersistenceAndReport(unittest.TestCase):
             self.assertNotIn("<script", text)
             with open(os.path.join(outdir, "summary.json"), encoding="utf-8") as fh:
                 json.load(fh)
+        finally:
+            rnd.OUT = old_out
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+class TestStopConditions(unittest.TestCase):
+    def test_plateau_stop_ends_the_run(self):
+        """The loop must stop on the plateau itself, not on the round cap."""
+        tmp = tempfile.mkdtemp()
+        old_out = rnd.OUT
+        rnd.OUT = tmp
+        try:
+            f = rnd.Forge(REG, {"hours": 0.01, "rounds": 50, "seed": 1, "pop": 8,
+                                "gens": 4, "explore_n": 32, "final_n": 128,
+                                "plateau_rounds": 2, "resume": False})
+            # One converged round moves the plateau counter up by one.
+            f.plateau = 1
+            self.assertIsNone(f.should_stop(), "stopped before the plateau limit")
+            f.plateau = 2
+            self.assertEqual(f.should_stop(),
+                             "plateau: 2 rounds without a significant gain")
+            f.plateau = 0
+            calls = []
+
+            def converged_round(verbose=True):
+                f.round += 1
+                f.plateau += 1
+                calls.append(f.round)
+                return {"round": f.round}
+
+            f.round_once = converged_round
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                f.run()
+            self.assertIn("STOPPED: plateau:", buf.getvalue())
+            self.assertEqual(len(calls), 2, calls)
         finally:
             rnd.OUT = old_out
             shutil.rmtree(tmp, ignore_errors=True)
