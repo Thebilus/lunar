@@ -248,7 +248,7 @@ details summary{cursor:pointer;color:var(--dim);font-size:11.5px;padding:4px 0}
       <h2>3 · Traverse &amp; run control</h2>
       <div id="runFields"></div>
       <label for="runs" class="tooltip" data-tip="Minimum 10,000 is required by the specification. Fewer runs are allowed for quick looks but are flagged as below-spec in the report.">Monte Carlo runs</label>
-      <input id="runs" type="number" value="10000" min="200" step="500">
+      <input id="runs" type="number" value="10000" min="200" step="100">
       <label for="seed" class="tooltip" data-tip="Single integer seeds every random draw. Same seed + same parameters = identical results.">RNG seed</label>
       <input id="seed" type="number" value="20261125" step="1">
       <div class="btnrow">
@@ -2212,8 +2212,9 @@ function axes(ctx, w, h, pad, xlab, ylab){
   ctx.strokeStyle = '#1d2a38'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, h - pad.b); ctx.lineTo(w - pad.r, h - pad.b); ctx.stroke();
   ctx.fillStyle = '#7d8fa4'; ctx.font = '10px ui-monospace,monospace';
-  ctx.fillText(xlab, w - pad.r - 90, h - 4);
-  ctx.save(); ctx.translate(10, pad.t + 80); ctx.rotate(-Math.PI / 2); ctx.fillText(ylab, 0, 0); ctx.restore();
+  ctx.textAlign = 'right'; ctx.fillText(xlab, w - pad.r, h - 4); ctx.textAlign = 'left';
+  ctx.save(); ctx.translate(10, (pad.t + h - pad.b) / 2); ctx.rotate(-Math.PI / 2);
+  ctx.textAlign = 'center'; ctx.fillText(ylab, 0, 0); ctx.textAlign = 'left'; ctx.restore();
 }
 
 function drawTrace(cv, tr, darkFrac){
@@ -2269,7 +2270,7 @@ function drawTrace(cv, tr, darkFrac){
 
 function drawHist(cv, a, b, threshold){
   var g = prep(cv), ctx = g.ctx, w = g.w, h = g.h, i;
-  var pad = {l:46, r:14, t:12, b:22};
+  var pad = {l:46, r:14, t:12, b:32};
   var all = [];
   for (i = 0; i < a.length; i += Math.max(1, Math.floor(a.length / 4000))){ all.push(a[i]); }
   if (b){ for (i = 0; i < b.length; i += Math.max(1, Math.floor(b.length / 4000))){ all.push(b[i]); } }
@@ -2302,8 +2303,8 @@ function drawHist(cv, a, b, threshold){
     ctx.fillText('HBM ' + threshold + ' V', tx + 4, pad.t + 10);
   }
   ctx.fillStyle = '#8ea1b6'; ctx.font = '10px ui-monospace,monospace';
-  ctx.fillText(num(mn, 0), pad.l + 2, h - 6);
-  ctx.fillText(num(mx, 0) + ' V', w - pad.r - 50, h - 6);
+  ctx.fillText(num(mn, 0), pad.l + 2, h - 14);
+  ctx.fillText(num(mx, 0) + ' V', w - pad.r - 50, h - 14);
   if (b){ ctx.fillStyle = '#39d3ff'; ctx.fillText('■ baseline', pad.l + 8, pad.t + 10); ctx.fillStyle = '#7ef0b0'; ctx.fillText('■ concept', pad.l + 84, pad.t + 10); }
 }
 
@@ -2539,7 +2540,7 @@ function sweepValues(key, n){
 }
 function drawSweep(cv, data, label){
   var g = prep(cv), ctx = g.ctx, w = g.w, h = g.h;
-  var pad = {l:52, r:16, t:14, b:26};
+  var pad = {l:52, r:16, t:14, b:34};
   axes(ctx, w, h, pad, label, 'touch voltage (V)');
   if (!data || !data.length){ return; }
   var xs = data.map(function(d){ return d.x; });
@@ -2549,8 +2550,11 @@ function drawSweep(cv, data, label){
   if (mxy === 0){ mxy = 1; }
   var X = function(v){ return pad.l + (v - mnx) / (mxx - mnx || 1) * (w - pad.l - pad.r); };
   var Y = function(v){ return h - pad.b - v / mxy * (h - pad.t - pad.b); };
+  /* sweep points store the median as d.median; earlier builds read d.p50, which is
+     undefined here, so every point was NaN and the chart came out empty. */
+  var med = function(d){ return isFinite(d.p50) ? d.p50 : d.median; };
   ctx.strokeStyle = '#39d3ff'; ctx.lineWidth = 2; ctx.beginPath();
-  data.forEach(function(d, i){ if (i === 0){ ctx.moveTo(X(d.x), Y(d.p50)); } else { ctx.lineTo(X(d.x), Y(d.p50)); } });
+  data.forEach(function(d, i){ if (i === 0){ ctx.moveTo(X(d.x), Y(med(d))); } else { ctx.lineTo(X(d.x), Y(med(d))); } });
   ctx.stroke();
   ctx.strokeStyle = 'rgba(126,240,176,.8)'; ctx.setLineDash([4,3]); ctx.beginPath();
   data.forEach(function(d, i){ if (i === 0){ ctx.moveTo(X(d.x), Y(d.p95)); } else { ctx.lineTo(X(d.x), Y(d.p95)); } });
@@ -2558,8 +2562,8 @@ function drawSweep(cv, data, label){
   var hbm = L.REG.V_HBM.value;
   if (hbm < mxy){ ctx.strokeStyle = '#ff4d5e'; ctx.beginPath(); ctx.moveTo(pad.l, Y(hbm)); ctx.lineTo(w - pad.r, Y(hbm)); ctx.stroke(); ctx.fillStyle = '#ff8f9a'; ctx.font = '10px ui-monospace,monospace'; ctx.fillText('HBM 100 V', pad.l + 4, Y(hbm) - 4); }
   ctx.fillStyle = '#8ea1b6'; ctx.font = '10px ui-monospace,monospace';
-  ctx.fillText(num(mnx, 3), pad.l, h - 8);
-  ctx.fillText(num(mxx, 3), w - pad.r - 50, h - 8);
+  ctx.fillText(num(mnx, 3), pad.l, h - 16);
+  ctx.fillText(num(mxx, 3), w - pad.r - 50, h - 16);
   ctx.fillStyle = '#39d3ff'; ctx.fillText('— median', pad.l + 6, pad.t + 10);
   ctx.fillStyle = '#7ef0b0'; ctx.fillText('-- p95', pad.l + 76, pad.t + 10);
 }
