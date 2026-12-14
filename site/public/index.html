@@ -2541,14 +2541,26 @@ function sweepValues(key, n){
 function drawSweep(cv, data, label){
   var g = prep(cv), ctx = g.ctx, w = g.w, h = g.h;
   var pad = {l:52, r:16, t:14, b:34};
+  var xs = (data || []).map(function(d){ return d.x; });
+  var mnx = xs.length ? Math.min.apply(null, xs) : 0;
+  var mxx = xs.length ? Math.max.apply(null, xs) : 1;
+  /* sweepValues makes log-spaced points when the range is positive, so a linear
+     axis bunched them at the low end. A log axis puts those points at equal
+     spacing, which is how they were generated. */
+  var useLogX = mnx > 0 && mxx / mnx >= 2;
   axes(ctx, w, h, pad, label, 'touch voltage (V)');
+  if (useLogX){
+    ctx.fillStyle = '#8ea1b6'; ctx.font = '10px ui-monospace,monospace'; ctx.textAlign = 'right';
+    ctx.fillText('log x axis', w - pad.r, pad.t + 10); ctx.textAlign = 'left';
+  }
   if (!data || !data.length){ return; }
-  var xs = data.map(function(d){ return d.x; });
-  var mnx = Math.min.apply(null, xs), mxx = Math.max.apply(null, xs);
   var mxy = 0;
   data.forEach(function(d){ mxy = Math.max(mxy, d.p95); });
   if (mxy === 0){ mxy = 1; }
-  var X = function(v){ return pad.l + (v - mnx) / (mxx - mnx || 1) * (w - pad.l - pad.r); };
+  var X = function(v){
+    if (useLogX){ return pad.l + (Math.log(v) - Math.log(mnx)) / (Math.log(mxx) - Math.log(mnx)) * (w - pad.l - pad.r); }
+    return pad.l + (v - mnx) / (mxx - mnx || 1) * (w - pad.l - pad.r);
+  };
   var Y = function(v){ return h - pad.b - v / mxy * (h - pad.t - pad.b); };
   /* sweep points store the median as d.median; earlier builds read d.p50, which is
      undefined here, so every point was NaN and the chart came out empty. */
@@ -2556,6 +2568,9 @@ function drawSweep(cv, data, label){
   ctx.strokeStyle = '#39d3ff'; ctx.lineWidth = 2; ctx.beginPath();
   data.forEach(function(d, i){ if (i === 0){ ctx.moveTo(X(d.x), Y(med(d))); } else { ctx.lineTo(X(d.x), Y(med(d))); } });
   ctx.stroke();
+  /* Mark each sweep point, so the reader can see where the samples sit. */
+  ctx.fillStyle = '#39d3ff';
+  data.forEach(function(d){ ctx.beginPath(); ctx.arc(X(d.x), Y(med(d)), 2.5, 0, 6.2832); ctx.fill(); });
   ctx.strokeStyle = 'rgba(126,240,176,.8)'; ctx.setLineDash([4,3]); ctx.beginPath();
   data.forEach(function(d, i){ if (i === 0){ ctx.moveTo(X(d.x), Y(d.p95)); } else { ctx.lineTo(X(d.x), Y(d.p95)); } });
   ctx.stroke(); ctx.setLineDash([]);
